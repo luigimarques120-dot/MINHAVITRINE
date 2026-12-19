@@ -1,0 +1,21 @@
+'use client';
+import {useState} from 'react';
+const money=n=>n==null?'Sob consulta':Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const stock=n=>n==null?'Sem controle':`${n} un.`;
+const examples=['ASAD 189,90\nYARA 189,90','Remova o Asad 100 ml','Altere o preço do Yara 100 ml para R$ 179,90','Coloque 10 unidades do Asad 100 ml','Aumente todos os preços em 10%','Restaure o Asad 100 ml','Oculte os preços de todos os produtos'];
+function label(c){if(!c.before)return 'Adicionar';if(c.before.active&&!c.after.active)return 'Retirar da vitrine';if(!c.before.active&&c.after.active)return 'Reativar';return 'Atualizar';}
+export default function MerchantAiPanel({store,api,onApplied}){
+ const [prompt,setPrompt]=useState(''),[preview,setPreview]=useState(null),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
+ function change(text){setPrompt(text);setPreview(null);setMessage('');setError('');}
+ async function run(action){setBusy(true);setError('');setMessage('');try{
+  if(action==='preview'){setPreview(null);setPreview(await api('merchant_ai_preview',{store_id:store.id,prompt}));}
+  else{const result=await api('merchant_ai_apply',{store_id:store.id,id:preview.id});setPreview(null);setMessage(result.message||'Vitrine atualizada.');onApplied?.();}
+ }catch(e){setError(e.message);}finally{setBusy(false);}}
+ return <div className="merchant-ai">
+  <section className="panel ai-intro"><div className="ai-kicker">MINHAVITRINE IA</div><h2>Gerencie sua vitrine apenas digitando.</h2><p>Adicione perfumes da biblioteca, retire produtos da vitrine, altere preços e quantidades. Você confere as mudanças antes de publicar.</p><label>O que deseja alterar?<textarea rows={6} maxLength={6000} disabled={busy} value={prompt} onChange={e=>change(e.target.value)} placeholder={'Ex.:\nASAD 189,90\nYARA 189,90'}/></label><div className="line"><small>{prompt.length}/6000 caracteres</small><button className="primary" disabled={busy||!prompt.trim()} onClick={()=>run('preview')}>{busy?'Processando…':'Gerar prévia'}</button></div><small>Exemplos de comandos (clique para usar):</small><div className="ai-examples">{examples.map(x=><button key={x} disabled={busy} onClick={()=>change(x)}>{x.replace('\n',' · ')}</button>)}</div></section>
+  {error&&<p className="ai-error" role="alert">{error}</p>}{message&&<div className="panel" role="status"><b>{message}</b><a href={'/'+store.slug} target="_blank" rel="noreferrer">Abrir minha vitrine ↗</a></div>}
+  {preview&&<section className="panel"><div className="line"><h2>Prévia das alterações</h2><small>{preview.engine==='direto'?'Interpretação direta':'Assistente de IA'}</small></div><p>{preview.changes.length} volume(s) com alterações. Nada foi publicado ainda.</p>{preview.issues?.length>0&&<div className="notice"><b>Itens que precisam de atenção</b><ul>{preview.issues.map((x,i)=><li key={i}>{x}</li>)}</ul><small>Somente os itens listados abaixo serão aplicados.</small></div>}
+  {preview.changes.map(c=><article className="ai-change" key={c.variant_id}>{c.image?<img src={c.image} alt="" loading="lazy"/>:<div className="ai-no-image">Perfume</div>}<div><small>{c.brand} · {c.volume} ml</small><h3>{c.name}</h3><b>{label(c)}</b><div className="ai-diff"><div><small>Antes</small><span>{c.before?money(c.before.price):'Não cadastrado'}</span>{c.before&&<small>{stock(c.before.stock)} · {c.before.active?'Visível':'Oculto'}</small>}</div><span aria-hidden="true">→</span><div><small>Depois</small><span>{money(c.after.price)}</span><small>{stock(c.after.stock)} · {c.after.active?'Visível':'Oculto'}</small></div></div></div></article>)}
+  {preview.changes.length>0&&<div className="ai-confirm"><p>Confira preços, volumes e quantidades. Retirar um perfume não apaga seu cadastro central nem pedidos anteriores. A prévia expira em 30 minutos.</p><div className="actions"><button disabled={busy} onClick={()=>setPreview(null)}>Cancelar</button><button className="primary" disabled={busy} onClick={()=>run('apply')}>{busy?'Aplicando…':`Confirmar ${preview.changes.length} alteração(ões)`}</button></div></div>}{!preview.changes.length&&<p>Reformule o comando ou informe o nome completo e volume.</p>}</section>}
+ </div>;
+}

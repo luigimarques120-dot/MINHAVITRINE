@@ -49,3 +49,21 @@ Configure OPENAI_API_KEY e OPENAI_MODEL (modelo compatível com JSON em Chat Com
 
 ## Limitações e próximos passos
 MVP inicial, não auditado para produção. Sem cobrança automática de assinatura, editor visual de seções e seis imagens padrão definitivas, upload direto de arquivos (imagens por URL HTTPS), pagamentos, painel de marketing, webhook de entrega, reserva de estoque ou teste de integração com credenciais reais. O SQL ativa RLS sem políticas públicas; backend autenticado usa service role, valida a loja do usuário. Configure backups, testes de segurança, rate limit e monitoramento antes de comercializar. Não há dados reais no banco até executar importação autorizada.
+
+## V4 — Assistente de IA do lojista
+
+Disponível nos dois planos, no menu **Assistente de IA** de `/painel` e `/admin` (a IA administrativa anterior continua separada). Rode `supabase/20261219_merchant_ai.sql` se já possui a V3; em instalação nova rode `supabase/schema.sql` completo e siga o cadastro do administrador.
+
+Configure `OPENAI_API_KEY` e `OPENAI_MODEL` na Vercel (variáveis de servidor, nunca `NEXT_PUBLIC_`). O modelo padrão existente é `gpt-4.1-mini`. Para comandos simples, uma lista de nome e preço por linha, por exemplo `ASAD 189,90`, não usa API. Para outras operações, o GPT interpreta o texto; o servidor identifica os produtos na biblioteca Supabase e valida os valores. Não cria perfumes ausentes da biblioteca e não pesquisa fotos na internet. Informe a versão e volume se houver ambiguidade. Exemplos:
+
+- `ASAD 189,90` e `YARA 189,90` em linhas separadas.
+- `Remova o Asad 100 ml` (oculta apenas na sua loja).
+- `Altere o preço do Yara 100 ml para 179,90`.
+- `Coloque 10 unidades do Asad 100 ml`.
+- `Aumente todos os preços em 10%`.
+- `Restaure o Asad 100 ml`.
+- `Oculte todos os preços`.
+
+A prévia mostra valores anteriores e novos, fotos e volumes. Itens ambíguos ou não encontrados são sinalizados; apenas as alterações exibidas são aplicadas. O aceite utiliza uma RPC transacional, vinculada ao usuário e à loja, sem aplicação dupla e com expiração de 30 minutos. Se o preço/estoque/publicação mudou durante a prévia, gere outra. As remoções são reversíveis por reativação; produtos centrais e pedidos não são apagados. Limite técnico por prévia: 100 comandos, 500 volumes e 6.000 caracteres. Há proteção contra rajadas de uso da API (8 solicitações de IA por minuto por usuário, sem franquia mensal); listas simples não usam a API. Não há alteração dos limites de mensagens de WhatsApp. A API de IA é cobrada por uso pela OpenAI; não use uma chave no navegador.
+
+Testes locais: `npm run test:ai`. Teste também a integração com seu Supabase (duas lojas diferentes) e chave OpenAI reais antes de publicar para clientes. A atualização não modifica o sistema de assinaturas, imagens padrão ou editor de seções da V3.
