@@ -4,9 +4,16 @@ Next.js App Router + Supabase. Vitrine independente por loja, biblioteca compart
 
 ## Instalação
 1. Crie um **novo projeto Supabase** (não utilize o banco do FUTSITE). Execute `supabase/schema.sql` no SQL Editor (já inclui a migração de pedidos). Se o banco MinhaVitrine já existir, execute apenas `supabase/20261219_pedidos.sql` ou o SQL completo idempotente. Faça backup antes.
-2. Authentication > Users: crie seu usuário admin e o usuário de cada lojista, com e-mail e senha. No SQL Editor, execute `insert into public.admins(user_id) select id from auth.users where email='SEU_EMAIL';`.
+2. Configure o ADMIN conforme a seção abaixo. Crie usuários de lojistas em Authentication > Users com e-mail e senha.
 3. Copie `.env.example` para `.env.local`, informe SUPABASE_URL, SUPABASE_ANON_KEY e SUPABASE_SERVICE_ROLE_KEY. Nunca exponha a service role. Node.js 20+; `npm install`, `npm run dev`. Para Vercel, configure as mesmas variáveis no projeto. Este ZIP tem o projeto na raiz: se substituir o conteúdo da pasta antiga `minhavitrine/`, mantenha o Root Directory existente; se subir os arquivos na raiz do repositório, ajuste Root Directory para a raiz.
 4. Entre em `/admin` e abra Gerenciar lojas. Crie a loja usando o UUID do usuário lojista encontrado em Authentication > Users. O lojista entra em `/painel`; a loja fica em `/<slug>`. `/demo` exibe a estrutura sem produtos e sem pedidos reais.
+
+## Acesso ADMIN por usuário (V3)
+1. Em Supabase > Authentication > Users, crie uma conta com um e-mail seu, senha forte e Auto Confirm User. Se já existe uma conta administrativa, reutilize-a. Não publique a senha em SQL, GitHub ou variáveis de ambiente.
+2. Execute `supabase/20261219_admin.sql`, substituindo o e-mail indicado pelo e-mail exato da conta. Isso concede apenas a essa conta o papel ADMIN. Não altera os dados das lojas.
+3. Configure na Vercel (ou `.env.local`) `ADMIN_LOGIN_EMAIL` com o mesmo e-mail e `ADMIN_LOGIN_USERNAME=MINHAVITRINE`. As duas variáveis são exclusivamente do servidor. Faça novo deploy.
+4. Acesse `/admin` com o usuário MINHAVITRINE e a senha cadastrada no Supabase. O e-mail não é solicitado nesse formulário. A autenticação real e os limites de tentativas do Auth continuam a cargo do Supabase; configure também proteção antiabuso no endpoint antes da produção. O login normal dos lojistas em `/painel` continua por e-mail.
+5. Para trocar a senha, use as ferramentas de gerenciamento de usuários do Supabase Auth. Use uma senha inédita, especialmente se a senha anterior foi compartilhada. Não é preciso alterar o código.
 
 ## Biblioteca e importação
 O script `scripts/import_kassio.py` tenta consultar o catálogo público VTEX e links de produtos, **não foi validado ao vivo** neste ambiente. Solicite autorização comercial para imagens e informações, ou export oficial. Não contorna bloqueios. Não acompanha dados de produtos já extraídos, nem garante cobertura total; testa a paginação e os SKUs antes de importar em massa. Usa URLs de imagens autorizadas, não cópias locais. Produz descrições factuais simples em vez de copiar textos promocionais. A variante é o volume informado; concentrações diferentes permanecem produtos separados. Preços são ofertas disponíveis na fonte na data da coleta; nenhum preço de loja é sobrescrito.
