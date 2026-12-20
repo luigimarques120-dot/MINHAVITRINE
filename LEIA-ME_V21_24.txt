@@ -1,0 +1,8 @@
+KATALOGOFACIL V21.24 — Categorias com bolinhas e tabs
+Base: V21.23. Atualização incremental. Extraia na raiz do repositório, substituindo os arquivos da pasta minhavitrine. Root Directory da Vercel: minhavitrine. Sem SQL.
+
+Admin > Biblioteca visual > Imagem de categoria > Adicionar arte. Selecione a categoria correspondente, envie WEBP ou PNG 1:1 transparente, recomendado 600 x 600, e marque Usar como padrão para distribuir para demo e lojas sem imagem própria. Também é possível enviar várias imagens no modo Importar em massa. A cor é definida pelo tema da loja; não desenhe círculo no arquivo. Deixe o produto centralizado e ocupando a maior parte do quadrado, com margem de segurança. Imagens padrão antigas opacas são trocadas por ícone neutro; substitua imagens personalizadas opacas por transparentes. O editor visual permite personalizar por loja.
+
+A vitrine mostra categorias configuradas com produtos do gênero da tab. Body Splash e outras categorias compartilhadas filtram por gênero ao abrir; produtos sem gênero continuam acessíveis pelo menu geral, não são classificados automaticamente. Mantém as categorias existentes; não cria produtos nem novas classificações no banco.
+
+Validação: 171 testes Node; CSS em Chromium (HTML representativo, 320/390/768/1280px, duas cores). Build Next.js e deploy/serviços de produção não executados.

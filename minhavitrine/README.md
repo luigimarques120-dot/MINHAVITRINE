@@ -122,3 +122,6 @@ Base: V21.11. Atualização incremental. Extraia na raiz do repositório, manten
 - Cores escuras de fundos antigos são convertidas em tonalidades claras na exibição; a cor de destaque, logos, produtos, banners e demais dados existentes permanecem. Ao publicar, o novo esquema é salvo no JSON de configurações. A demo preserva seu fundo secundário previamente escolhido, suavizado se necessário. Não redefine banners nem a página de vendas.
 - Resoluções V21.11 e efeito do cabeçalho preservados.
 - 127 testes Node aprovados. CSS de duas cores verificado em Chromium com HTML representativo em 1280 e 390 px. Compilação Next.js e integração real em produção não realizadas.
+
+### V21.24 — Categorias com imagens sobrepostas
+A vitrine compartilhada utiliza tabs Feminino, Masculino e Unissex com categorias que têm produtos cadastrados. O círculo é CSS (`--accent`), independente da imagem. Cadastre WEBP/PNG transparente 1:1, recomendado 600 × 600, em Biblioteca visual → Imagem de categoria, marcando a arte como padrão para demo e lojas que não escolheram arte própria. O editor visual do lojista mantém personalizações. As imagens padrão antigas (opacas) são substituídas por ícone neutro até receberem arte; arquivos personalizados opacos devem ser trocados manualmente. Nenhuma migração de banco.

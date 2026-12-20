@@ -9,7 +9,7 @@ export function catalogResults(products,cats,f=emptyFilters(),sort='default',sea
  const hasRange=min!==null||max!==null;
  const result=[];
  for(const p of products){
-  if(f.brand&&p.brand!==f.brand||f.gender&&p.gender!==f.gender||f.concentration&&p.concentration!==f.concentration)continue;
+  if(f.brand&&p.brand!==f.brand||f.gender&&searchKey(p.gender)!==searchKey(f.gender)||f.concentration&&p.concentration!==f.concentration)continue;
   if(f.category&&!cats.some(c=>c.id===f.category&&c.visible!==false&&matchesCategory(p,c.id,c.name)))continue;
   const volumes=p.volumes.filter(v=>{const price=numeric(v.price);return (!f.volume||String(v.variants.volume_ml)===f.volume)&&(!hasRange||(price!==null&&(min===null||price>=min)&&(max===null||price<=max)));});
   if(!volumes.length)continue;
