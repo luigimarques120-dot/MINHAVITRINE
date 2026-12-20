@@ -1,0 +1,10 @@
+KATALOGOFÁCIL — V21.22 — Padronização visual da vitrine
+Base: V21.21. Aplicar na raiz do repositório com Root Directory = minhavitrine.
+Substituir os arquivos correspondentes. Não necessita de SQL ou dependências.
+Títulos e tabs padronizados na vitrine pública (demo e lojas), incluindo home,
+listagens, busca, recomendações, filtros, detalhes e sacola. Nomes comerciais,
+banners, página de vendas e painel administrativo não foram alterados.
+Títulos em caixa alta, alinhados à esquerda; 17–18 px mobile e 20–24 px desktop.
+Tabs com sublinhado da cor da loja e controles de navegação existentes.
+Validação: 164 testes Node; estilos computados em HTML representativo no Chromium
+(320, 390, 768 e 1280 px, com/sem demo e home). Build e deploy não executados.
