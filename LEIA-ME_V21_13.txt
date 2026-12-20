@@ -1,0 +1,22 @@
+KATALOGOFÁCIL V21.13 — IMPORTADOR ZIP DE BANNERS
+Base: V21.12, que deve estar instalada.
+
+INSTALAÇÃO
+Extraia na raiz do repositório, preservando a pasta minhavitrine (a mesma estrutura dos ZIPs anteriores). Substitua os arquivos correspondentes e faça o deploy. Se o diretório raiz do projeto Next.js no seu repositório for outro, copie o conteúdo de minhavitrine para esse diretório.
+Não há dependências adicionais nem migração SQL. Utiliza a tabela de biblioteca visual, as APIs autenticadas e o ImageKit já existentes.
+
+USO
+Admin > Biblioteca visual > Banner principal > Importar em massa.
+Clique em Selecionar ou arrastar ZIP, escolha KATALOGOFACIL_LOTE_01_20_BANNERS_WEBP.zip, revise os dez pares e clique em Cadastrar imagens pendentes. Também é possível selecionar a pasta extraída que contém PC e MOBILE. As imagens avulsas continuam disponíveis.
+Exemplo:
+PC/01-presentes-inesqueciveis-pc-1920x800.webp
+MOBILE/01-presentes-inesqueciveis-mobile-1080x1350.webp
+A associação usa o nome completo sem sufixo de versão e resolução, incluindo o número. Pastas internas são aceitas. Pares incompletos, ambiguidades e conflitos entre nome e pasta são informados e não entram automaticamente na fila de ZIP/pasta. Arquivos avulsos permitem PC sem mobile, como anteriormente. Nomes sugeridos podem ser editados antes de salvar.
+
+Por padrão, os banners são disponibilizados na biblioteca, não aplicados automaticamente às lojas. Ignorar artes ativas com o mesmo nome está marcado por padrão. O administrador pode alterar essas opções antes de cadastrar. Os uploads são individuais e sequenciais; cada par só é cadastrado após enviar as duas imagens. Em falha, a fila mantém as URLs já obtidas durante a sessão, permitindo repetir os itens pendentes sem reenviar as imagens já enviadas. A pausa termina o par em andamento. Não feche a página até concluir.
+
+LIMITES
+ZIP comum, sem senha, até 100 MB; até 300 imagens, 120 MB descompactados, 3 MB por imagem e 500 entradas totais. Métodos ZIP Stored/Deflate. Não suporta ZIP64 ou arquivos divididos. Em navegadores sem DecompressionStream deflate-raw, extraia o ZIP e selecione a pasta. A leitura ocorre localmente; o servidor valida o conteúdo das imagens e faz o upload ao ImageKit. Metadados e arquivos não-imagem são ignorados. Nenhum ZIP inteiro é enviado à Vercel.
+
+VALIDAÇÃO
+134 testes Node aprovados, incluindo 7 testes novos. JSX analisado sem erros. ZIP real lido em Chromium local: 20 imagens, 10 pares, nenhum conflito; dimensões dos 20 arquivos conferidas. Não foi executada compilação Next.js completa ou upload em produção (credenciais/ambiente de produção não utilizados).
