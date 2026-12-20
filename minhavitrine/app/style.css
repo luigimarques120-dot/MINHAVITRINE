@@ -237,11 +237,6 @@
 @container(max-width:700px){.retail-v11 .mv171-benefits{padding:6px 0 3px}.retail-v11 .mv171-benefit-stage{min-height:64px}.retail-v11 .mv171-benefit-page .mv17-benefit{padding:4px 8px}.retail-v11 .mv171-controls .mv171-arrow{display:none}}
 @media(prefers-reduced-motion:reduce){.retail-v11 .mv171-benefit-page.is-active{animation:none}.retail-v11 .mv171-benefit-page.is-leaving{animation:none;visibility:hidden;opacity:0}}
 
-/* V17.2 — no pagination dots; compact inline pause on mobile. */
-.retail-v11 .mv172-benefits{position:relative}
-@container(max-width:700px){
-.retail-v11 .mv172-benefits{padding:6px 0}
-.retail-v11 .mv172-benefits.has-pause .mv171-benefit-stage{margin-inline:30px}
-.retail-v11 .mv172-benefits .mv171-controls{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;min-height:0}
-.retail-v11 .mv172-benefits .mv171-pause{width:28px;height:32px;opacity:.65}
-}
+/* V17.3 — no mobile controls; desktop navigation remains available. */
+.retail-v11 .mv173-benefits{padding:6px 0}
+@container(max-width:700px){.retail-v11 .mv173-benefits .mv171-controls{display:none}}
