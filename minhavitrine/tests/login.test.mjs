@@ -1,0 +1,19 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const source=(await readFile(new URL('../lib/server.js',import.meta.url),'utf8')).replace("import 'server-only';",'');
+const {adminLogin,loginError}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const response=(status,body)=>new Response(JSON.stringify(body),{status});
+test('login admin e diagnósticos simulados',async()=>{
+const oldFetch=globalThis.fetch;
+Object.assign(process.env,{SUPABASE_URL:' https://test.supabase.co/ ',SUPABASE_ANON_KEY:' anon ',SUPABASE_SERVICE_ROLE_KEY:' role ',ADMIN_LOGIN_USERNAME:'MINHAVITRINE',ADMIN_LOGIN_EMAIL:' admin@example.test '});
+try{
+let count=0;globalThis.fetch=async(url,options)=>{count++;if(count===1){assert.equal(url,'https://test.supabase.co/auth/v1/token?grant_type=password');assert.equal(options.headers.apikey,'anon');assert.equal(JSON.parse(options.body).email,'admin@example.test');return response(200,{access_token:'test-token'});}if(count===2)return response(200,{id:'test-id'});return response(200,[{user_id:'test-id'}]);};
+assert.equal((await adminLogin('minhavitrine','test')).access_token,'test-token');
+await assert.rejects(adminLogin('wrong','test'),e=>e.code==='ALIAS');
+globalThis.fetch=async()=>response(400,{error_code:'invalid_credentials'});await assert.rejects(adminLogin('MINHAVITRINE','test'),e=>e.code==='CREDENCIAIS'&&loginError(e).status===401);
+globalThis.fetch=async()=>{throw new Error('network');};await assert.rejects(adminLogin('MINHAVITRINE','test'),e=>e.code==='CONEXAO_SUPABASE'&&loginError(e).status===503);
+count=0;globalThis.fetch=async()=>++count===1?response(200,{access_token:'token'}):count===2?response(200,{id:'test-id'}):response(200,[]);await assert.rejects(adminLogin('MINHAVITRINE','test'),e=>e.code==='SEM_PERMISSAO');
+count=0;globalThis.fetch=async()=>++count===1?response(200,{access_token:'token'}):count===2?response(200,{id:'test-id'}):response(403,{});await assert.rejects(adminLogin('MINHAVITRINE','test'),e=>e.code==='BANCO_403'&&loginError(e).status===503);
+}finally{globalThis.fetch=oldFetch;}
+});
