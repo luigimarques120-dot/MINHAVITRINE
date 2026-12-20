@@ -260,3 +260,34 @@
 
 /* Demo editorial polish, without overriding merchant themes. */
 .mv18-demo .section-title{color:#161616;letter-spacing:.025em}.mv18-demo .shelfcard{border-color:#e9e6e1;background:#fff}.mv18-demo .shelfcard .photo{background:#fff}.mv18-demo .mv13-tabs button[aria-pressed=true]{border-bottom-color:#947348}.mv18-demo .categories button{font-weight:500;color:#161616}.mv18-demo .brand-grid button{border-color:#e9e6e1}.mv18-demo .hero-dots button.selected{background:#947348}.mv18-demo .storebutton{background:#161616;color:#fff}.mv18-demo .mv17-benefit p{color:#5d5d5d;opacity:1}
+
+
+/* V18.1 — cabeçalho editorial, inspirado na referência mobile.
+   As dimensões seguem o contêiner da loja, inclusive na prévia do painel. */
+.retail-v181 .storehead .mv-bag-trigger{width:48px;min-width:48px;height:48px;display:grid;place-items:center;padding:0}
+.retail-v181 .mv181-bag-icon{width:31px;height:31px;flex:none}
+.retail-v181 .storehead .mv-bag-trigger .bag-count{top:1px;right:0;min-width:19px;height:19px;padding:0 4px;font-size:10px;line-height:1;border:1px solid var(--store-bg);box-shadow:none}
+.retail-v181 .is-transparent .mv-bag-trigger .bag-count{border-color:transparent;background:#fff;color:#222}
+.retail-v181 .store-search{border-radius:999px;border:1px solid color-mix(in srgb,currentColor 65%,transparent);background:transparent;min-height:44px;padding:0 12px 0 3px;gap:2px}
+.retail-v181 .store-search .search-submit{min-width:38px;width:38px;height:38px;margin:0;padding:0;background:transparent;color:inherit;flex:none}
+.retail-v181 .store-search .search-submit svg{width:19px;height:19px}
+.retail-v181 .store-search input{background:transparent;min-height:42px;padding-block:8px}
+.retail-v181 .store-search input::placeholder{color:inherit;opacity:.78}
+.retail-v181 .mv-sticky-header.is-transparent .store-search{border-color:#ffffffb3;background:#0000000c;color:white}
+@container(min-width:701px){
+ .retail-v181 .store-search-wrap{max-width:680px;justify-self:center}
+ .retail-v181 .storehead{min-height:78px}
+}
+@container(max-width:700px){
+ .retail-v181 .storehead{grid-template-columns:44px minmax(0,1fr) 48px;column-gap:4px;row-gap:6px;padding:5px 10px 9px;min-height:0;align-items:center}
+ .retail-v181 .storehead>.mobile-menu{width:44px;min-width:44px;height:48px;min-height:48px;padding:0;display:grid;place-items:center;color:inherit}
+ .retail-v181 .mv181-menu-icon{width:30px;height:30px}
+ .retail-v181 .storehead>.retail-logo{justify-content:flex-start;text-align:left;padding:0;min-width:0}
+ .store.retail-v181 .retail-logo b{font-size:clamp(18px,5.9cqw,28px);line-height:1.12;text-align:left;overflow-wrap:anywhere;letter-spacing:-.045em}
+ .retail-v181 .retail-logo .storelogo{max-height:calc(42px * var(--logo-scale,1));max-width:100%;object-fit:contain}
+ .retail-v181 .head-actions{grid-column:3;grid-row:1;justify-self:end;gap:0}
+ .retail-v181 .store-search-wrap{grid-column:1/-1;grid-row:2}
+ .retail-v181 .store-search{min-height:42px}
+ .store.retail-v181 .store-search input{font-size:15px;min-height:40px}
+ .retail-v181 .store-search .search-submit{min-width:34px;width:34px;height:36px}
+}
