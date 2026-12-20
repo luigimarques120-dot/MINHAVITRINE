@@ -1,0 +1,17 @@
+MINHAVITRINE V8 — VITRINE DE PERFUMARIA
+
+Base: MINHAVITRINE-main (2).zip fornecido pelo usuário.
+- Layout de varejo inspirado na organização da Época Cosméticos, sem copiar a marca.
+- Cabeçalho desktop com pesquisa integrada, menu horizontal e navegação mobile.
+- Categorias circulares, vitrine com 5 cards desktop / 2 mobile, carrosséis e filtros de marca/volume.
+- Preserva as cores, logos, banners, seções, produtos, preços e estoque existentes.
+- As duas árvores do projeto foram sincronizadas: raiz e minhavitrine/.
+
+INSTALAÇÃO
+Substitua o conteúdo do repositório pelos arquivos desta pasta, mantendo as variáveis da Vercel.
+Confirme Settings > General > Root Directory na Vercel. Tanto a raiz como minhavitrine apontam agora para a mesma versão. Não é necessário mudar essa configuração.
+Não é necessário executar novo SQL se a migração V7 já foi aplicada.
+Se a biblioteca global ainda estiver vazia, cadastre banners e imagens de categorias no Admin: Identidade visual padrão. O layout não inclui as campanhas da Época.
+
+VALIDAÇÃO
+34 testes Node existentes aprovados; sintaxe JavaScript/JSX e CSS verificadas. Build Next.js, renderização visual e deploy real não executados neste ambiente.

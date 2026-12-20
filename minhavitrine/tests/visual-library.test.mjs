@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defaults} from '../lib/vitrine-config.mjs';
+import {addBanner,usesDefaultBanners,applyVisualLibrary,validateAsset} from '../lib/visual-library.mjs';
+const art={id:'a',kind:'hero',title:'Campanha',image:'https://example.com/admin.webp',mobile:'https://example.com/mobile.webp',position:1,active:true,is_default:true};
+const other={...art,id:'b',image:'https://example.com/other.webp',position:2,is_default:false};
+const own={image:'https://example.com/own.webp',title:'Próprio'};
+test('default stores inherit only published default assets, with mobile version',()=>{const s=defaults();assert.equal(usesDefaultBanners(s),true);assert.deepEqual(applyVisualLibrary(s,[other,art]).banners,[{image:art.image,mobile:art.mobile,title:art.title}]);assert.equal(s.banners[0].image,'/categories/hero.webp');});
+test('own upload replaces inherited selection, can mix with library art',()=>{let s=addBanner(defaults(),own);s=addBanner(s,{image:art.image,mobile:art.mobile,title:art.title});assert.equal(s.banner_mode,'custom');assert.deepEqual(applyVisualLibrary(s,[other,art]).banners,s.banners);assert.equal(s.banners.length,2);});
+test('legacy custom banners are preserved',()=>{const s={...defaults(),banners:[own]};assert.deepEqual(applyVisualLibrary(s,[art]).banners,[own]);});
+test('explicit empty selection is not overwritten',()=>{const s={...defaults(),banner_mode:'custom',banners:[]};assert.deepEqual(applyVisualLibrary(s,[art]).banners,[]);});
+test('six banner limit',()=>{let s=defaults();for(let i=0;i<10;i++)s=addBanner(s,own);assert.equal(s.banners.length,6);});
+test('archived assets do not appear in default stores',()=>{assert.deepEqual(applyVisualLibrary(defaults(),[{...art,active:false}]).banners,defaults().banners);});
+test('asset validation enforces HTTPS and allowed type',()=>{assert.equal(validateAsset(art).image,art.image);assert.throws(()=>validateAsset({...art,image:'http://example.com/a'}));assert.throws(()=>validateAsset({...art,kind:'unknown'}));});
