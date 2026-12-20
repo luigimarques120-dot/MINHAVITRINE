@@ -1,0 +1,4 @@
+KATALOGOFÁCIL V21.27 — Espaçamento da busca mobile
+Base: V21.26. Extraia na raiz do repositório, substituindo os arquivos em minhavitrine.
+Aumenta o espaço entre as linhas do cabeçalho de 3 para 11 px apenas na home mobile (até 700 px) com banner imersivo. Preserva o desktop, a transparência, o enquadramento proporcional e a busca de 38 px. O recorte superior continua limitado pela altura do cabeçalho.
+Sem SQL ou novas dependências. 175 testes Node aprovados. CSS verificado no Chromium com HTML representativo em 320, 390, 430, 768 e 1280 px, com e sem a classe da demo. Build e deploy em produção não executados.

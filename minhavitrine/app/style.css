@@ -757,3 +757,10 @@
  .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero .hero-wrap:has(>.hero-banner:not(.hero-v11-fallback):not(.desktop-only-banner)>picture)>.hero-dots button.selected{background:#fff;width:15px;min-width:15px}
  .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero+.kf-theme-categories{padding-top:16px}
 }
+
+/* V21.27 — respiro entre a logo e a busca no cabeçalho mobile.
+   O ResizeObserver existente continua medindo o cabeçalho completo para
+   ajustar o enquadramento do banner, inclusive na transição para branco. */
+@container(max-width:700px){
+ .store.kf-v20.kf-home.mv-header-overlay .storehead{row-gap:11px}
+}
