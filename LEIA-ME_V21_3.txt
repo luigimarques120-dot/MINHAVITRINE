@@ -1,0 +1,8 @@
+KATALOGOFACIL V21.3 — IDENTIDADE ROXA
+Base: V21.2 (logo admin + demo).
+Extraia na raiz do repositório, mantendo a pasta minhavitrine; substitua os arquivos.
+Não há SQL novo. A V21.2 deve estar instalada.
+A logo padrão foi substituída pela versão branca e roxa em WEBP transparente.
+Caso exista uma logo personalizada salva no painel, ela continua prioritária: use Biblioteca visual > Página comercial > Logo da plataforma > Restaurar logo padrão e Salvar alterações, ou envie a nova imagem.
+A página comercial e /demo compartilham essa logo. A demonstração recebe fundo lavanda claro, cards brancos, roxo nos preços e botões, cabeçalho e rodapé escuros.
+As lojas reais mantêm suas configurações. Favicon padrão atualizado; favicon personalizado de cada lojista preservado. Imagens de banners, mockups enviados pelo admin, preços, produtos e configurações permanecem.

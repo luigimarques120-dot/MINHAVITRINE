@@ -24,3 +24,14 @@ test('live stores and demo use shared home and preserve store theme variables',(
  assert.match(css,/\.store\.kf-v20 \.mv191-card/);
  assert.equal(contrast(demoSettings.color),'#ffffff');
 });
+
+test('V21.3 purple theme is scoped to public platform and demo',()=>{
+ assert.equal(demoSettings.color,'#6d28d9');assert.equal(demoSettings.background,'#f7f5fc');
+ const css=read('app/style.css'),landing=read('app/landing.css'),page=read('app/page.js');
+ assert.match(css,/\.store\.kf-v20\.mv18-demo\{--kf-home-bg:#f0ecf8/);
+ assert.match(landing,/--green:#6d28d9;--green-dark:#210d42/);
+ assert.match(page,/<Mockup products=\{products\} heroImage=\{config.heroImage\} logo=\{platformLogo\(config\)\}/);
+ assert.match(page,/<footer className="kf21-footer".*<Brand dark logo=\{platformLogo\(config\)\}/);
+ assert.match(read('public/katalogofacil.svg'),/#160b29/);
+ assert.equal(readFileSync(new URL('../public/katalogofacil-header.webp',import.meta.url)).subarray(8,12).toString(),'WEBP');
+});
