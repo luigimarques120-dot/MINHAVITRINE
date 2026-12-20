@@ -1,4 +1,4 @@
-export const categoryIds=['importados-masculinos','importados-femininos','arabes-masculinos','arabes-femininos','body-splash','victorias-secret'];
+export const categoryIds=['importados-masculinos','importados-femininos','arabes-masculinos','arabes-femininos','importados-unissex','arabes-unissex','body-splash','victorias-secret'];
 export const unspecifiedGender='Não informado';
 export function bodyCategoriesOnly(ids){return Array.isArray(ids)&&ids.length>0&&ids.every(id=>id==='body-splash'||id==='victorias-secret');}
 export function validProductGender(gender,ids){return ['Masculino','Feminino','Unissex'].includes(gender)||(gender===unspecifiedGender&&bodyCategoriesOnly(ids));}

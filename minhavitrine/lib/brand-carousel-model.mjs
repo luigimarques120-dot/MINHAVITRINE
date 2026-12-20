@@ -20,8 +20,8 @@ export function brandCollections(brands=[],images=[],products=[]){
   if(!p?.brand)continue;
   const key=fold(p.brand),set=types.get(key)||new Set();
   const tags=Array.isArray(p.category_ids)?p.category_ids:[];
-  if(tags.includes('arabes-masculinos')||tags.includes('arabes-femininos'))set.add('arabic');
-  if(tags.includes('importados-masculinos')||tags.includes('importados-femininos'))set.add('international');
+  if(tags.includes('arabes-masculinos')||tags.includes('arabes-femininos')||tags.includes('arabes-unissex'))set.add('arabic');
+  if(tags.includes('importados-masculinos')||tags.includes('importados-femininos')||tags.includes('importados-unissex'))set.add('international');
   if(!tags.length&&!/body splash|body mist|fragrance mist|bruma|victoria.?s secret/.test(fold(`${p.name} ${p.brand}`)))set.add(legacyArabBrand.test(key)?'arabic':'international');
   types.set(key,set);
  }

@@ -1,0 +1,6 @@
+KATALOGOFACIL V21.21 — UNISSEX SEPARADOS
+Base: V21.20. Extraia na raiz do repositorio, sobrescrevendo os arquivos em minhavitrine/. Na Vercel, Root Directory: minhavitrine.
+
+Internacionais e Arabes: Feminino, Masculino, Unissex. Produtos unissex com tags antigas passam automaticamente para Unissex na vitrine, preservando a origem cadastrada. Body Splash continua em sua categoria. A configuracao existente e as categorias ocultas sao preservadas. As novas categorias aparecem no menu, filtros e editor; se toda a origem estiver oculta, a nova categoria tambem inicia oculta. O importador e a API aceitam os novos IDs. As imagens de categoria usam fotos dos produtos quando disponiveis e as imagens de categoria existentes como fallback.
+
+Nao exige SQL nem novas dependencias. Nao modifica diretamente os produtos existentes, precos, estoque ou logos. 162 testes Node passaram. Build completo e deploy na Vercel nao executados.

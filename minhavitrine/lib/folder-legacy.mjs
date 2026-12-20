@@ -16,7 +16,7 @@ export function adaptFolder(meta,files){
  const volume_ml=Number(v[1].replace(',','.'))*(v[2].toLowerCase()==='l'?1000:1);
  // Preserve the perfume edition/concentration and gender; remove only a confirmed trailing volume.
  const name=clean(original.replace(/\s*\[\d+\]\s*$/,'').replace(/\s*[-–—]?\s*\d+(?:[.,]\d+)?\s*(?:ml|l)\s*$/i,'')).replace(/\s*[-–—]\s*$/,'');
- const category_ids=body?[...(vs?['victorias-secret']:[]),'body-splash']:[...(gender!=='Feminino'?[`${arab?'arabes':'importados'}-masculinos`]:[]),...(gender!=='Masculino'?[`${arab?'arabes':'importados'}-femininos`]:[])];
+ const category_ids=body?[...(vs?['victorias-secret']:[]),'body-splash']:[`${arab?'arabes':'importados'}-${gender==='Unissex'?'unissex':gender==='Feminino'?'femininos':'masculinos'}`];
  const photos=[...files.keys()].filter(n=>/^foto[-_]?\d+\.webp$/i.test(n)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
  return {name,brand,gender,category_ids,description:meta.descricao||'',concentration:original.match(/\b(?:extrait de parfum|eau de parfum|eau de toilette|eau de cologne|parfum|edp|edt|edc)\b/i)?.[0]||'',variants:[{volume_ml}],files:['capa.webp',...photos.slice(0,3)]};
 }
