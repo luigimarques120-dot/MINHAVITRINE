@@ -1,0 +1,12 @@
+KATALOGOFÁCIL V21.18 — CARROSSEL DE LOGOS COM FADE
+Base: V21.17 (main 7 + atualização anterior).
+
+Extraia este ZIP na raiz do repositório, substituindo os arquivos dentro de minhavitrine/. O Root Directory da Vercel deve ser minhavitrine. Faça commit e deploy. Não necessita de SQL ou novas dependências.
+
+- Somente marcas com imagem configurada e produtos no catálogo aparecem na seção. Se não houver imagens válidas, a seção fica oculta; erros de carregamento não exibem nomes como fallback.
+- Duas logos por grupo no mobile, quatro em telas médias e sete no desktop, conforme largura da seção. Imagens preservam proporções e não têm caixas/bordas.
+- Troca automática de grupos a cada 5 segundos, fade de 420 ms; sem rolagem contínua, cópias ou controles play/pause. Deslize para trocar no celular, use setas no PC ou teclado. A rotação para enquanto houver interação, fora da área visível ou com movimento reduzido.
+- Ver todas as marcas expande somente as logos cadastradas; produtos das demais marcas permanecem no catálogo. Configurações e imagens existentes preservadas. Tabs minimalistas V21.17 preservadas.
+- Componente compartilhado pela demo e lojas dos clientes.
+
+Validação: 149 testes Node aprovados, JSX validado pelo TypeScript, CSS conferido em Chromium (HTML representativo) em 320, 390, 768 e 1280 px. Não executamos build Next.js completo nem deploy em produção.
