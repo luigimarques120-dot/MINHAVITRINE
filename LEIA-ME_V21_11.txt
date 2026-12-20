@@ -1,0 +1,27 @@
+KATALOGOFACIL V21.11 — RESOLUÇÕES DOS BANNERS
+Base: main (6) + atualização V21.10. Este ZIP é incremental sobre V21.10.
+
+NOVO PADRÃO DE BANNER PRINCIPAL
+PC: 1920 x 800 px (12:5).
+Mobile: 1080 x 1350 px (4:5).
+WEBP recomendado; PNG/JPG também aceitos (limite de 3 MB já existente).
+Deixe a parte superior da arte livre para o cabeçalho e a busca.
+
+A nova proporção é aplicada no componente compartilhado da demo, lojas e prévia do lojista.
+A galeria e os campos de upload exibem as novas medidas.
+Banners antigos continuam disponíveis: encaixe sem corte ou distorção, alinhado na base, podendo sobrar espaço.
+Quando não houver arte mobile, mantém-se o banner horizontal com espaço para o cabeçalho quando necessário.
+Banner promocional permanece 1080 x 540. Identidade, produtos, preços e dados não foram alterados.
+A importação em massa reconhece pares como banner-perfumes-pc-1920x800.webp e banner-perfumes-mobile-1080x1350.webp.
+
+INSTALAÇÃO
+1. Aplique a V21.10 se ainda não estiver instalada.
+2. Extraia este ZIP na raiz do repositório e substitua os arquivos da pasta minhavitrine.
+3. Commit e deploy na Vercel. Não é necessário SQL adicional.
+4. Admin > Biblioteca visual: envie as duas imagens novas e selecione a arte na demo.
+5. Verifique /demo e uma loja de cliente em PC e celular, inclusive a rolagem do cabeçalho.
+
+VALIDAÇÃO
+123 testes node --test aprovados no main (6) com V21.10 + V21.11.
+Teste isolado do CSS no Chromium em desktop 1280 px: proporção 12:5, imagem 1920x800 sem corte, banner promocional 2:1, sem overflow.
+Teste mobile no navegador local não concluiu (timeout). Build Next.js e deploy não realizados aqui.

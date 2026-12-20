@@ -1,4 +1,4 @@
-export const VISUAL_TYPES=[['hero','Banner principal','1920 × 700 desktop / 1080 × 810 mobile'],['category','Imagem de categoria','1080 × 1080'],['promo','Banner secundário','1080 × 540'],['brand','Logotipo de marca','600 × 300'],['logo','Logo genérica','1080 × 400'],['favicon','Favicon','512 × 512'],['share','Imagem de compartilhamento','1200 × 630'],['placeholder','Produto sem foto','1080 × 1080']];
+export const VISUAL_TYPES=[['hero','Banner principal','1920 × 800 desktop / 1080 × 1350 mobile'],['category','Imagem de categoria','1080 × 1080'],['promo','Banner secundário','1080 × 540'],['brand','Logotipo de marca','600 × 300'],['logo','Logo genérica','1080 × 400'],['favicon','Favicon','512 × 512'],['share','Imagem de compartilhamento','1200 × 630'],['placeholder','Produto sem foto','1080 × 1080']];
 const brandKey=v=>String(v||'').trim().toLocaleLowerCase('pt-BR');
 export const sameBrand=(a,b)=>brandKey(a)===brandKey(b);
 export const sortedAssets=(assets=[])=>assets.filter(x=>x.active!==false&&x.image).sort((a,b)=>a.position-b.position||String(a.id).localeCompare(String(b.id)));

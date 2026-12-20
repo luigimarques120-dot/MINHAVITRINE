@@ -11,6 +11,6 @@ export function suggestBrand(filename,brands=[]){
  if(!exact.length&&candidates.length===1)return {name:candidates[0],matched:true};
  return {name:stem.replace(/[-_]+/g,' ').trim(),matched:false};
 }
-export function bannerName(filename){const stem=fileStem(filename);const mobile=/[-_ ]mobile$/i.test(stem);return {name:stem.replace(/[-_ ](?:desktop|mobile)$/i,'').replace(/[-_]+/g,' ').trim(),mobile};}
+export function bannerName(filename){const stem=fileStem(filename).replace(/\s*\(\d+\)$/,'').replace(/[-_ ]+\d{3,4}[x×]\d{3,4}$/i,'');const mobile=/[-_ ]mobile$/i.test(stem);return {name:stem.replace(/[-_ ](?:desktop|pc|mobile)$/i,'').replace(/[-_]+/g,' ').trim(),mobile};}
 export function validFile(file){return !!file&&file.size>0&&file.size<=3*1024*1024&&/\.(jpe?g|png|webp)$/i.test(file.name);}
 export function existingAsset(assets,kind,title,target){return assets.find(a=>a.active!==false&&a.kind===kind&&textKey(kind==='brand'?a.target:a.title)===textKey(kind==='brand'?target:title));}
