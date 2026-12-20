@@ -295,7 +295,7 @@
 
 /* V18.2 — crossfade of the banner header and its controls. */
 .retail-v181 .retail-header.mv-sticky-header{
-  --mv-header-transition:400ms cubic-bezier(.22,.61,.36,1);
+  --mv-header-transition:480ms cubic-bezier(.22,.61,.36,1);
   transition:background-color var(--mv-header-transition),color var(--mv-header-transition),border-color var(--mv-header-transition),box-shadow var(--mv-header-transition),text-shadow var(--mv-header-transition);
 }
 /* Keep the gradient mounted in both states so it can actually fade out. */
@@ -514,14 +514,18 @@
 .store.retail-v181 .mv-sticky-header.is-solid .bag-count{background:var(--accent);color:var(--accent-text);border-color:#fff}
 .store.retail-v181 .mv-sticky-header.is-transparent .bag-count{background:#fff;color:#241b30;border-color:transparent}
 .store.retail-v181 .kf25-logo-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:100%;max-width:245px;height:calc(58px * var(--logo-scale,1));min-width:0}
-.store.retail-v181 .retail-logo .kf25-logo-stack .storelogo{grid-area:1/1;display:block;width:100%;height:100%;max-height:calc(58px * var(--logo-scale,1));max-width:100%;object-fit:contain;object-position:left center;transition:opacity var(--mv-header-transition)}
-/* V21.7 — same source, alpha-preserving white treatment, opacity crossfade. */
-.kf27-filter-def{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
-.kf27-logo-white{filter:brightness(0) invert(1)}
-.store.retail-v181 .retail-logo .kf25-logo-stack .kf27-logo-white{opacity:0;pointer-events:none}
-.store.retail-v181 .is-transparent .retail-logo .kf25-logo-normal{opacity:0}
-.store.retail-v181 .is-transparent .retail-logo .kf27-logo-white{opacity:1}
-.store.retail-v181 .is-transparent .retail-logo .kf25-logo-normal:only-child{opacity:1}
+.store.retail-v181 .retail-logo .kf25-logo-stack .storelogo{grid-area:1/1;display:block;width:100%;height:100%;max-height:calc(58px * var(--logo-scale,1));max-width:100%;object-fit:contain;object-position:left center;filter:none;transition:opacity var(--mv-header-transition)}
+/* V21.9: each layer has an explicit state; never recolor the original. */
+.store.retail-v181 .mv-sticky-header{--mv-header-transition:400ms cubic-bezier(.22,.61,.36,1)}
+.store.retail-v181 .mv-sticky-header .retail-logo .kf25-logo-stack .kf25-logo-normal{opacity:1;filter:none;transition:opacity var(--mv-header-transition)}
+.store.retail-v181 .mv-sticky-header .retail-logo .kf25-logo-stack .kf27-logo-white{opacity:0;pointer-events:none;transition:opacity var(--mv-header-transition)}
+.store.retail-v181 .mv-sticky-header.is-transparent .retail-logo .kf25-logo-stack .kf25-logo-normal{opacity:0;filter:none}
+.store.retail-v181 .mv-sticky-header.is-transparent .retail-logo .kf25-logo-stack .kf27-logo-white{opacity:1}
+.store.retail-v181 .mv-sticky-header.is-solid .retail-logo .kf25-logo-stack .kf25-logo-normal{opacity:1;filter:none}
+.store.retail-v181 .mv-sticky-header.is-solid .retail-logo .kf25-logo-stack .kf27-logo-white{opacity:0}
+.kf27-filter-def{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.store.retail-v181 .mv-sticky-header{--mv-header-transition:0ms linear}}
+.kf25-white-fallback{filter:brightness(0) invert(1)}
 @container(max-width:700px){.store.retail-v181 .kf25-logo-stack{height:calc(43px * var(--logo-scale,1));max-width:225px}.store.retail-v181 .retail-logo .kf25-logo-stack .storelogo{max-height:calc(43px * var(--logo-scale,1));object-position:center}}
 .kf25-logo-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0}.kf25-logo-previews>div{min-width:0}.kf25-preview-light,.kf25-preview-dark{display:grid;place-items:center;border-radius:10px;min-height:90px;padding:12px;overflow:hidden}.kf25-preview-light{background:#fff;color:#241b30;border:1px solid #e9e5ee}.kf25-preview-dark{background:linear-gradient(135deg,#24123a,#46305d);color:white}.kf25-logo-previews img{max-width:100%;width:auto;height:60px;object-fit:contain}.kf25-logo-settings{padding:14px;border:1px solid #e9e5ee;border-radius:12px;margin-block:14px}
 /* Softer contrast without forcing purple onto merchant palettes. */
@@ -547,3 +551,6 @@
 
 /* V21.6 — keep shared dark-letter brand readable in the demo footer only. */
 .mv18-demo .kf-demo-footer-logo{background:#fff;border-radius:10px;padding:7px 12px;box-sizing:border-box}
+
+/* V21.10 — shared ready-made art gallery */
+.kf220-picker{margin:12px 0}.kf220-picker>label{display:block;margin:10px 0}.kf220-picker .visual-assets-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));max-height:520px;overflow:auto;padding:3px}.kf220-picker[data-kind="hero"] .visual-asset img{aspect-ratio:1920/700;object-fit:contain}.kf220-picker .visual-asset img.kf220-mobile-art{aspect-ratio:4/3;max-height:150px}.kf220-picker .kf220-use{color:#6d28d9;font-weight:700}.kf220-picker .visual-asset:hover{border-color:#7c3aed}.kf220-picker .visual-asset:focus-visible{outline:2px solid #7c3aed}

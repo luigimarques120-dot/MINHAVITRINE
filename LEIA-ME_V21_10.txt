@@ -1,0 +1,11 @@
+KATALOGOFACIL V21.10 — Biblioteca compartilhada de banners
+
+Extraia na raiz do repositório e substitua os arquivos da pasta minhavitrine.
+Inclui correções anteriores V21.8 e V21.9 (cabeçalhos da página de vendas e das vitrines).
+
+Admin > Biblioteca visual > Banner principal > Adicionar arte. Envie desktop 1920 × 700 e mobile 1080 × 810. Marque Disponível para lojistas e demo; deixe Usar como padrão desmarcado para uso opcional. Salve a arte.
+Admin > Biblioteca visual > Loja de demonstração > Adicionar banner da biblioteca. Selecionar uma arte inicia uma seleção própria se antes estava usando os padrões. Pode misturar com upload próprio, reordenar e salvar.
+Lojista > Editor visual > Banners > Adicionar banner da biblioteca > Publicar alterações.
+As escolhas armazenam as URLs existentes, sem novo upload. Arquivar arte impede novas seleções, mas não apaga imagens já escolhidas.
+Sem SQL novo, desde que a biblioteca visual e a migração V21 estejam instaladas.
+Testes locais: 120 aprovados e sintaxe JSX conferida. Deploy e uploads reais não testados.

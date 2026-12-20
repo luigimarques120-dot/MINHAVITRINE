@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {addDemoLibraryBanner,demoLibraryBanner,demoLibraryPromo,validateLanding,demoVisualSettings} from '../lib/landing-config.mjs';
+import {sortedAssets,applyVisualLibrary} from '../lib/visual-library.mjs';
+import {defaults} from '../lib/vitrine-config.mjs';
+const art={id:'x',kind:'hero',image:'https://example.com/pc.webp',mobile:'https://example.com/mobile.webp',title:'Perfumes',position:1,active:true,is_default:false};
+const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
+test('optional art can be selected for demo without becoming global default',()=>{const base=defaults();assert.deepEqual(applyVisualLibrary(base,[art]).banners,base.banners);const selected=addDemoLibraryBanner(null,art);const config=validateLanding({demoBanners:selected});assert.deepEqual(demoVisualSettings(config,base).banners,[demoLibraryBanner(art)]);assert.deepEqual(base.banners,defaults().banners)});
+test('demo can mix personal uploads and ready-made banners, limit 6',()=>{const own={image:'https://example.com/own.webp',mobile:'',title:'Próprio'};let rows=[own];for(let i=0;i<9;i++)rows=addDemoLibraryBanner(rows,art);assert.equal(rows.length,6);assert.deepEqual(rows[0],own);assert.equal(rows[1].mobile,art.mobile);assert.equal(demoLibraryBanner({...art,mobile:null}).mobile,'')});
+test('promo choice enables demo promo only; archived art hidden',()=>{const base=defaults();const promo=demoLibraryPromo(art);assert.equal(demoVisualSettings(validateLanding({demoPromo:promo}),base).promo.image,art.image);assert.deepEqual(sortedAssets([{...art,active:false}]),[])});
+test('admin and merchant use common library picker with desktop and mobile preview',()=>{assert.match(read('lib/landing-admin.js'),/api\('visual_library'\)/);for(const f of ['lib/landing-admin.js','lib/visual-editor.js']){assert.match(read(f),/import ArtPicker from '\.\/art-picker'/);assert.match(read(f),/<ArtPicker assets=\{assets\} kind="hero"/);assert.match(read(f),/<ArtPicker assets=\{assets\} kind="promo"/)}assert.match(read('lib/art-picker.js'),/src=\{a.mobile\}/);assert.match(read('lib/art-picker.js'),/type="button"/)});
