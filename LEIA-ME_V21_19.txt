@@ -1,0 +1,13 @@
+KATALOGOFACIL V21.19 — MARCAS POR TABS + ROLAGEM HORIZONTAL
+
+Base: V21.18. Extraia na raiz do repositorio GitHub e substitua os arquivos dentro de minhavitrine. Root Directory da Vercel: minhavitrine.
+
+- Tabs Internacionais e Arabes, com sublinhado na cor do tema.
+- Apenas marcas com imagem; falhas de carregamento ocultam a logo, sem texto substituto.
+- Classificacao pelas categorias cadastradas nos produtos; para produtos antigos sem categoria, regra de marcas arabes conhecidas. Uma marca com perfumes nas duas categorias pode aparecer nas duas tabs. Marcas exclusivas de categorias diferentes nao entram nessas tabs.
+- Rolagem manual horizontal nativa com inercia no toque e setas suaves no desktop quando houver mais logos. Sem timer, loop, fade ou play/pause.
+- Duas logos por vez no celular (112 px de altura da area), quatro no tablet e sete no desktop; object-fit contain.
+- Ver todas expande as logos da tab atual. A lista de marcas e os produtos continuam disponiveis no catalogo.
+- Componente compartilhado pela demo e lojas. Preserva tabs de genero e demais configuracoes.
+
+Validacao: 151 testes Node passaram. CSS e rolagem em HTML representativo no Chromium em 320, 390, 768 e 1280 px. Build Next.js e deploy real nao executados. Sem SQL ou dependencias novas.

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {brandCollections} from '../lib/brand-carousel-model.mjs';
+const list=['Dior','Lattafa','Armaf','Zara','Chanel','Afnan','Victoria’s Secret','Mixed','Unknown'];
+const images=list.filter(x=>x!=='Zara').map(brand=>({brand,image:brand+'.webp'}));
+const products=[{brand:'Dior',category_ids:['importados-femininos']},{brand:'Lattafa',category_ids:['arabes-masculinos']},{brand:'Armaf',category_ids:[]},{brand:'Zara',category_ids:['importados-femininos']},{brand:'Chanel',category_ids:[]},{brand:'Afnan',category_ids:['importados-masculinos']},{brand:'Victoria’s Secret',category_ids:['body-splash']},{brand:'Mixed',category_ids:['arabes-masculinos','importados-femininos']},{brand:'Unknown',category_ids:['other']}];
+test('logo-only category tabs follow explicit product classification and support legacy products',()=>{const g=brandCollections(list,images,products);assert.deepEqual(g.international.map(c=>c.name),['Dior','Chanel','Afnan','Mixed']);assert.deepEqual(g.arabic.map(c=>c.name),['Lattafa','Armaf','Mixed']);});
+test('no logos or no perfume products produces empty tabs',()=>{assert.deepEqual(brandCollections(list,[],products),{international:[],arabic:[]});assert.deepEqual(brandCollections(list,images,[]),{international:[],arabic:[]});});

@@ -589,34 +589,43 @@
  .store.kf-v20.kf-home .mv-campaign-pair{padding-block:14px}
 }
 
-/* V21.18 — logo-only, stationary groups with a short fade. */
+/* V21.19 — brand categories, native horizontal scroll, logo-only. */
 .store.kf-v20 .kf-brand-section{min-width:0;width:100%;background:#fff;color:#181818}
 .store.kf-v20.kf-home .kf-brand-section .section-title{font-family:inherit;font-size:clamp(19px,2.1cqw,26px);font-weight:600;line-height:1.2;letter-spacing:-.025em;text-align:left;text-transform:none;margin:0;color:#181818}
 .store.kf-v20.kf-home .kf-brand-section .section-title:after{display:none;content:none}
-.store.kf-v20 .kf-brand-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.store.kf-v20 .kf-brand-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .store.kf-v20 .kf-brand-toolbar{display:flex;align-items:center;justify-content:flex-end;flex-shrink:0}
 .store.kf-v20 .kf-brand-all{border:0;box-shadow:none;background:transparent;color:#353238;white-space:nowrap;font-family:inherit;padding:8px 0;font-size:12px;font-weight:500;text-decoration:none}
 .store.kf-v20 .kf-brand-all span{color:var(--accent);margin-left:2px}
-.store.kf-v20 .kf-brand-window{position:relative;min-width:0;touch-action:pan-y pinch-zoom}
-.store.kf-v20 .kf-brand-track{--brand-gap:12px;display:flex;justify-content:center;align-items:center;gap:var(--brand-gap);width:100%;min-width:0;min-height:106px;overflow:hidden;padding:3px 0 5px;box-sizing:border-box;animation:kf-brand-fade .42s ease-out both}
-@keyframes kf-brand-fade{from{opacity:0}to{opacity:1}}
-.store.kf-v20 .kf-brand-card{flex:0 0 calc((100% - (var(--brand-columns,2) - 1) * var(--brand-gap))/var(--brand-columns,2));min-width:0;height:98px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;overflow:hidden;transition:opacity .2s}
+.store.kf-v20 .kf-brand-tabs{display:flex;justify-content:center;align-items:center;gap:26px;margin:2px 0 8px}
+.store.kf-v20 .kf-brand-tabs button{position:relative;min-height:44px;padding:9px 3px 11px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#615d65;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:.01em}
+.store.kf-v20 .kf-brand-tabs button[aria-pressed=true]{color:#181818;font-weight:650;background:transparent;border:0}
+.store.kf-v20 .kf-brand-tabs button:after{content:"";position:absolute;bottom:5px;left:2px;right:2px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .18s ease}
+.store.kf-v20 .kf-brand-tabs button[aria-pressed=true]:after{transform:scaleX(1)}
+.store.kf-v20 .kf-brand-window{position:relative;min-width:0}
+.store.kf-v20 .kf-brand-track{--brand-gap:14px;--brand-columns:7;display:flex;align-items:center;justify-content:flex-start;gap:var(--brand-gap);width:100%;min-width:0;min-height:110px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;overscroll-behavior-inline:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 0;box-sizing:border-box}
+.store.kf-v20 .kf-brand-track::-webkit-scrollbar{display:none}
+.store.kf-v20 .kf-brand-card{flex:0 0 calc((100% - (var(--brand-columns) - 1) * var(--brand-gap))/var(--brand-columns));min-width:0;height:102px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;overflow:hidden;transition:opacity .2s}
 .store.kf-v20 .kf-brand-card img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;user-select:none}
 .store.kf-v20 .kf-brand-card:hover{opacity:.78;box-shadow:none;border:0}
 .store.kf-v20 .kf-brand-arrows{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
 .store.kf-v20 .kf-brand-window:hover .kf-brand-arrows,.store.kf-v20 .kf-brand-window:focus-within .kf-brand-arrows{opacity:1}
 .store.kf-v20 .kf-brand-arrows button{pointer-events:auto;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #e7e4eb;border-radius:50%;background:#fff;color:#25212b;box-shadow:none}
-.store.kf-v20 .kf-brand-section button:focus-visible,.store.kf-v20 .kf-brand-window:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.store.kf-v20 .kf-brand-track.is-expanded{display:grid;grid-template-columns:repeat(var(--brand-columns,2),minmax(0,1fr));overflow:visible;animation:none}
+.store.kf-v20 .kf-brand-arrows button:disabled{visibility:hidden;pointer-events:none}
+.store.kf-v20 .kf-brand-section button:focus-visible,.store.kf-v20 .kf-brand-track:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.store.kf-v20 .kf-brand-track.is-expanded{display:grid;grid-template-columns:repeat(var(--brand-columns),minmax(0,1fr));overflow:visible}
+.store.kf-v20 .kf-brand-empty{width:100%;margin:0;color:#777;font-size:13px;text-align:center;grid-column:1/-1}
+@container(max-width:1020px){.store.kf-v20 .kf-brand-track{--brand-columns:4}}
 @container(max-width:700px){
  .store.kf-v20 .kf-brand-heading{gap:6px;margin-bottom:3px}
  .store.kf-v20 .kf-brand-all{font-size:11px}
- .store.kf-v20 .kf-brand-track{--brand-gap:10px;min-height:116px}
- .store.kf-v20 .kf-brand-card{height:108px;padding:0}
+ .store.kf-v20 .kf-brand-tabs{gap:24px;margin-bottom:3px}
+ .store.kf-v20 .kf-brand-track{--brand-columns:2;--brand-gap:10px;min-height:120px}
+ .store.kf-v20 .kf-brand-card{height:112px;padding:0}
  .store.kf-v20 .kf-brand-arrows{display:none}
 }
 @media(hover:none){.store.kf-v20 .kf-brand-arrows{display:none}}
-@media(prefers-reduced-motion:reduce){.store.kf-v20 .kf-brand-track{animation:none}.store.kf-v20 .kf-brand-section button,.store.kf-v20 .kf-brand-arrows{transition:none}}
+@media(prefers-reduced-motion:reduce){.store.kf-v20 .kf-brand-track{scroll-behavior:auto}.store.kf-v20 .kf-brand-section button,.store.kf-v20 .kf-brand-tabs button:after,.store.kf-v20 .kf-brand-arrows{transition:none}}
 
 /* V21.17 — understated collection tabs, shared by demo and stores. */
 .store.kf-v20.kf-home .mv13-gender-shelf .section-title{margin-bottom:6px;line-height:1.3}
