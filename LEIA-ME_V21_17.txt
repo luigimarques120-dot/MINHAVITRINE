@@ -1,0 +1,12 @@
+KATALOGOFÁCIL V21.17 — CORREÇÃO DO CARROSSEL E TABS
+Base: MINHAVITRINE-main (7).zip enviado pelo usuário.
+
+CAUSA: os componentes novos já existiam na pasta minhavitrine/lib, mas o storefront.js mantinha a grade antiga brand-grid brand-carousel, com 12 marcas por página. Agora importa BrandCarousel e usa todas as marcas, com os logos e filtros existentes. A rota compartilhada atende /demo e as lojas.
+
+TABS: Feminino e Masculino em texto, sem caixas, com sublinhado na cor da loja. Sem enfeite abaixo do título das seções com tabs.
+
+INSTALAÇÃO: extraia na raiz do repositório GitHub, mantendo a pasta minhavitrine. Substitua os arquivos correspondentes dentro dela. O ZIP enviado possui dois projetos: app/lib na raiz (versão antiga) e minhavitrine/app/lib (versão atual). Na Vercel, confira Settings > Build and Deployment > Root Directory = minhavitrine e faça o redeploy do commit atualizado. Não copie a pasta minhavitrine para dentro dela mesma.
+
+Sem SQL, sem novas dependências, sem alterações de dados, logos, banners ou configurações.
+
+VALIDAÇÃO: 149 testes Node aprovados; sintaxe JSX verificada por transpile TypeScript; CSS conferido no Chromium em HTML representativo a 320, 390 e 1280 px. Não executado o build completo Next.js ou o deploy em produção.
