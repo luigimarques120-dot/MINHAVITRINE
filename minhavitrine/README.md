@@ -125,3 +125,6 @@ Base: V21.11. Atualização incremental. Extraia na raiz do repositório, manten
 
 ### V21.24 — Categorias com imagens sobrepostas
 A vitrine compartilhada utiliza tabs Feminino, Masculino e Unissex com categorias que têm produtos cadastrados. O círculo é CSS (`--accent`), independente da imagem. Cadastre WEBP/PNG transparente 1:1, recomendado 600 × 600, em Biblioteca visual → Imagem de categoria, marcando a arte como padrão para demo e lojas que não escolheram arte própria. O editor visual do lojista mantém personalizações. As imagens padrão antigas (opacas) são substituídas por ícone neutro até receberem arte; arquivos personalizados opacos devem ser trocados manualmente. Nenhuma migração de banco.
+
+### V21.25 — Categorias em faixa única
+Remove somente as tabs da seção Compre por categorias. Todas as categorias visíveis com produtos aparecem uma vez, na ordem configurada; os nomes padrão de perfumes indicam o gênero. Body Splash e Victoria's Secret permanecem categorias únicas, sem filtro de gênero. Preserva imagens, tema, tabs de marcas e das demais vitrines. 172 testes Node aprovados; CSS conferido no Chromium com HTML representativo em 320, 390, 768 e 1280 px. Build Next.js e deploy não executados.

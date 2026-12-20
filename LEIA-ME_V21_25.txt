@@ -1,0 +1,4 @@
+KATALOGOFACIL V21.25 | Base V21.24
+Extraia na raiz do repositório e substitua os arquivos da pasta minhavitrine. Não requer SQL nem dependências.
+Remove apenas as tabs de Compre por categorias. Preserva imagens e configurações.
+172 testes Node aprovados; CSS verificado em Chromium com HTML representativo. Build Next.js e produção não verificados.
