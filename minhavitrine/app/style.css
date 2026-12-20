@@ -229,15 +229,19 @@
 .retail-v11 .mv171-benefit-page h3{font-weight:500;margin-bottom:3px}
 .retail-v11 .mv171-benefit-page p{font-weight:400}
 .retail-v11 .mv171-controls{gap:4px;margin-top:0;min-height:30px}
-.retail-v11 .mv171-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;min-width:0}
-.retail-v11 .mv171-controls .mv171-dot{width:22px;height:28px;display:grid;place-items:center;min-width:0;padding:0;opacity:.45}
-.retail-v11 .mv171-dot span{width:5px;height:5px;background:currentColor;border-radius:8px;transition:width .3s,background .3s}
-.retail-v11 .mv171-dot.is-current{opacity:1;color:var(--accent)}
-.retail-v11 .mv171-dot.is-current span{width:14px}
 .retail-v11 .mv171-controls .mv171-pause{width:30px;height:28px;opacity:.65}
 .retail-v11 .mv171-pause svg{width:13px;height:13px}
 .retail-v11 .mv171-controls button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 @keyframes mv171-enter{from{opacity:0;transform:translateX(calc(12px * var(--benefit-direction,1)))}to{opacity:1;transform:none}}
 @keyframes mv171-leave{from{opacity:1;transform:none;visibility:visible}to{opacity:0;transform:translateX(calc(-12px * var(--benefit-direction,1)));visibility:hidden}}
-@container(max-width:700px){.retail-v11 .mv171-benefits{padding:6px 0 3px}.retail-v11 .mv171-benefit-stage{min-height:64px}.retail-v11 .mv171-benefit-page .mv17-benefit{padding:4px 8px}.retail-v11 .mv171-controls .mv171-arrow{display:none}.retail-v11 .mv171-controls .mv171-dot{width:clamp(15px,5cqw,22px)}}
-@media(prefers-reduced-motion:reduce){.retail-v11 .mv171-benefit-page.is-active{animation:none}.retail-v11 .mv171-benefit-page.is-leaving{animation:none;visibility:hidden;opacity:0}.retail-v11 .mv171-dot span{transition:none}}
+@container(max-width:700px){.retail-v11 .mv171-benefits{padding:6px 0 3px}.retail-v11 .mv171-benefit-stage{min-height:64px}.retail-v11 .mv171-benefit-page .mv17-benefit{padding:4px 8px}.retail-v11 .mv171-controls .mv171-arrow{display:none}}
+@media(prefers-reduced-motion:reduce){.retail-v11 .mv171-benefit-page.is-active{animation:none}.retail-v11 .mv171-benefit-page.is-leaving{animation:none;visibility:hidden;opacity:0}}
+
+/* V17.2 — no pagination dots; compact inline pause on mobile. */
+.retail-v11 .mv172-benefits{position:relative}
+@container(max-width:700px){
+.retail-v11 .mv172-benefits{padding:6px 0}
+.retail-v11 .mv172-benefits.has-pause .mv171-benefit-stage{margin-inline:30px}
+.retail-v11 .mv172-benefits .mv171-controls{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;min-height:0}
+.retail-v11 .mv172-benefits .mv171-pause{width:28px;height:32px;opacity:.65}
+}
