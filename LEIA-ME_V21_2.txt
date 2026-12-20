@@ -1,0 +1,11 @@
+KATALOGO FÁCIL — V21.2 | LOGO GLOBAL E DEMONSTRAÇÃO
+
+Base: V21.1 (logo no cabeçalho). Este ZIP contém apenas a atualização.
+Extraia na raiz do repositório, preservando a pasta minhavitrine e substituindo os arquivos correspondentes. Faça commit e deploy.
+
+Painel admin > Biblioteca visual > Página comercial > Logo da plataforma.
+Envie PNG ou WEBP transparente (JPG também aceito), até 3 MB. A imagem é enviada ao ImageKit pelo upload administrativo existente. Confira a prévia em fundo escuro e clique em Salvar alterações. A logo é compartilhada entre o cabeçalho institucional e /demo (inclusive busca, filtros e páginas de produto). Restaurar logo padrão + salvar volta à logo roxa fornecida no ZIP. A demo usa cabeçalho roxo escuro e nome Katalogo Fácil; as lojas dos clientes preservam logos, cores e configurações.
+
+Não há SQL novo: utiliza o campo JSON config da tabela kf_landing_settings criada na V21. Caso ainda não tenha executado a migração V21, execute o arquivo supabase/20261220_katalogofacil_landing.sql já presente na V21. Mantenha as credenciais do Supabase e ImageKit existentes. Não altera variáveis de ambiente nem o banco de produtos.
+
+104 testes Node aprovados; sintaxe JSX/JS e CSS conferida. Não foi executado build Next.js completo nem upload real ao ImageKit/Supabase, que devem ser validados no deploy.

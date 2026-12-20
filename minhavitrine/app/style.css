@@ -486,3 +486,14 @@
 .mv-app-brand .wordmark span,.login h1 span{color:#32836a}
 .mv-app-brand .wordmark{font-size:clamp(20px,2vw,25px);letter-spacing:-1.3px}
 .store.kf-v20.mv18-demo{--kf-home-bg:#f4f1ec}
+
+/* V21.2 — header dark only in platform demo; merchant colors stay untouched. */
+.store.mv18-demo .retail-header.mv-sticky-header{--header-ink:#fff;--line:#ffffff26;--accent:#7c3aed;--accent-text:#fff;background:#160b29;color:#fff;border-color:#ffffff26;text-shadow:none}
+.store.mv18-demo .retail-header .store-search{background:#ffffff12;color:#fff;border-color:#ffffff35}
+.store.mv18-demo .retail-header .store-search:focus-within{border-color:#c4b5fd}
+.store.mv18-demo .retail-header .store-search input,.store.mv18-demo .retail-header .store-search .search-submit,.store.mv18-demo .retail-header .storehead button,.store.mv18-demo .retail-header .retail-nav button{color:#fff}
+.store.mv18-demo .retail-header .retail-logo .storelogo{width:100%;max-width:245px;height:66px;max-height:66px;object-fit:contain;object-position:left center;filter:none}
+.store.mv18-demo .retail-header .mobile-drawer{background:#160b29;color:#fff}
+.store.mv18-demo .retail-header .bag-count{background:#7c3aed;color:#fff;border-color:#160b29}
+.store.mv18-demo .retail-header button:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
+@container(max-width:700px){.store.mv18-demo .retail-header .retail-logo .storelogo{height:46px;max-height:46px;max-width:210px}}
