@@ -687,3 +687,31 @@
 }
 @container(max-width:340px){.store.kf-v20 .storebody{--kf-heading-size:17px;--kf-tab-gap:14px}}
 @media(prefers-reduced-motion:reduce){.store.kf-v20.retail-v18.retail-v15 :is(.kf-brand-tabs,.mv13-gender-shelf .mv13-tabs) button,.store.kf-v20.retail-v18.retail-v15 :is(.kf-brand-tabs,.mv13-gender-shelf .mv13-tabs) button::after{transition:none}}
+
+/* V21.23 — títulos das vitrines centralizados e um único card de perfume. */
+.store.kf-v20.retail-v18.retail-v15.kf-home .section-title,
+.store.kf-v20.retail-v18.retail-v15 .retail-shelf .section-title,
+.store.kf-v20.retail-v18.retail-v15 .mv185-product .section-title{width:100%;text-align:center;margin:0 0 12px}
+.store.kf-v20.retail-v18.retail-v15.kf-home :is(.section-head,.kf-brand-heading),
+.store.kf-v20.retail-v18.retail-v15 .mv185-product .section-head{flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0 0 10px}
+.store.kf-v20.retail-v18.retail-v15.kf-home :is(.section-head,.kf-brand-heading) .section-title,
+.store.kf-v20.retail-v18.retail-v15 .mv185-product .section-head .section-title{flex:none;margin:0;text-align:center}
+.store.kf-v20.retail-v18.retail-v15 :is(.kf-brand-tabs,.mv13-gender-shelf .mv13-tabs){justify-content:center;text-align:center}
+.store.kf-v20.retail-v18.retail-v15.kf-home .mv13-gender-shelf .section-title{margin:0 0 6px}
+.store.kf-v20.retail-v18.retail-v15 .mv185-product .retail-shelf{margin-top:24px}
+.store.kf-v20.retail-v184 .shelf.shelf-rail.kf-product-rail{padding:4px 1px 14px;scroll-behavior:smooth}
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-copy{flex:1}
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-price strong{color:var(--accent);font-size:clamp(16px,1.55cqw,23px)}
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-price strong.mv184-price-query{font-size:14px;letter-spacing:0;white-space:normal;line-height:1.15}
+.store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .mv184-card-copy{padding:8px;grid-template-rows:17px 42px 48px}
+.store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .mv184-card-bottom{gap:4px;grid-template-columns:minmax(0,1fr) 38px}
+.store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .mv184-card-bag{width:38px;height:44px;min-height:44px}
+.store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .mv184-card-price strong{font-size:clamp(14px,1.55cqw,23px);white-space:normal;overflow-wrap:normal;line-height:1.15;align-self:end}
+.store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .mv184-card-price strong.mv184-price-query{font-size:12px}
+@container(max-width:700px){
+ .store.kf-v20.retail-v184 .shelf.shelf-rail.kf-product-rail{grid-auto-columns:86%;gap:12px}
+ .store.kf-v20.retail-v184 .kf-product-rail .kf-product-card .mv184-card-price strong{font-size:23px}
+ .store.kf-v20.retail-v184 .kf-product-rail .kf-product-card .mv184-card-price strong.mv184-price-query{font-size:14px}
+ .store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .card-name{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.store.kf-v20.retail-v184 .shelf.shelf-rail.kf-product-rail{scroll-behavior:auto}}

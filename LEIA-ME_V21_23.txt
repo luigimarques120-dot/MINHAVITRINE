@@ -1,0 +1,7 @@
+KATALOGO FÁCIL — V21.23 | CARDS PADRONIZADOS
+Base: V21.22. Extraia na raiz do repositório GitHub mantendo a pasta minhavitrine e substitua os arquivos. Inclua os novos arquivos lib/store-product-card.js e lib/related-products.mjs.
+
+Títulos e tabs das seções da home e recomendações centralizados. Busca e filtros continuam alinhados à esquerda.
+Home, recomendações e listagens usam o mesmo componente de card; listagens mantêm a grade responsiva. Volumes múltiplos levam à página de produto; itens esgotados não podem ser adicionados. Recomendações priorizam a mesma marca, depois categoria e gênero.
+Demo e lojas compartilham a implementação. Sem SQL ou dependências novas.
+Validação: 167 testes Node aprovados, sintaxe JSX conferida e CSS em HTML representativo no Chromium em 320, 390, 768 e 1280 px. Build Next.js completo e produção não verificados.

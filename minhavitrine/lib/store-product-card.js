@@ -1,0 +1,11 @@
+'use client';
+import {homeCardTitle,homeCardOffer} from './home-card.mjs';
+import {publicName,gallery} from './storefront-view.mjs';
+import {productPath} from './product-page.mjs';
+const bag=<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="4.5" y="7" width="15" height="15" rx="1.8"/><path strokeLinecap="round" d="M9 10V5a3 3 0 0 1 6 0v5"/></svg>;
+export default function StoreProductCard({p,offer,slug,placeholder,preview,add,price}){
+ const {row:r,from,chooseVolume,soldOut}=offer||homeCardOffer(p);
+ if(!r)return null;
+ const path=preview?undefined:productPath(slug,p),img=gallery(p,r)[0]||placeholder,name=publicName(p.name);
+ return <article className="shelfcard mv184-home-card kf-product-card"><a className="photo" aria-label={`Ver ${name}`} href={path}>{img?<img src={img} alt={name} loading="lazy" decoding="async"/>:<span>Imagem em breve</span>}</a><div className="mv184-card-copy"><small className="card-brand" title={p.brand}>{p.brand}</small><a className="card-name" title={name} href={path}>{homeCardTitle(p)}</a><div className="mv184-card-bottom"><div className="mv184-card-price"><small>{soldOut?'Esgotado':from?'A partir de':r.variants?.volume_ml?`${r.variants.volume_ml} ml`:''}</small><strong className={r.price==null?'mv184-price-query':undefined}>{price(r.price)}</strong></div>{soldOut||preview?<button className="mv184-card-bag" type="button" disabled aria-label={soldOut?`${name} esgotado`:`Adicionar ${name} à sacola`}>{bag}</button>:chooseVolume?<a className="mv184-card-bag" href={path} aria-label={`Escolher volume de ${name}`} title="Escolher volume">{bag}</a>:<button className="mv184-card-bag" type="button" aria-label={`Adicionar ${name} à sacola`} onClick={()=>add(r)}>{bag}</button>}</div></div></article>;
+}

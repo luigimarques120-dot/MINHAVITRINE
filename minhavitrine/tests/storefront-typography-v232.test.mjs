@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
-const css=read('app/style.css').split('/* V21.22')[1];
+const css=read('app/style.css').split('/* V21.22')[1].split('/* V21.23')[0];
 test('typography is scoped to shared storefront, not just the home page',()=>{
  assert.ok(css);
  assert.match(css,/:is\(\.section-title,\.mv191-heading h2,\.mv192-filter-top h2,\.mv-bag-head h2\)/);
