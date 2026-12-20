@@ -109,3 +109,16 @@ Validação local: testes `npm test` (34 testes); análise sintática dos arquiv
 - Informe o WhatsApp comercial para ativar os botões de contratação e atendimento. Sem número, os CTAs abrem a demonstração. Preços padrão: R$ 19,90 e R$ 29,90/mês, conforme os planos existentes. Alterar os preços na landing não modifica as assinaturas, cobranças ou rótulos históricos do painel.
 - Cadastre somente lojas e depoimentos reais/autorizados; as seções permanecem ocultas até serem preenchidas. Imagens de mockup e painel podem ser enviadas pelo ImageKit ou por URL HTTPS. Sem imagens próprias, a página exibe prévias ilustrativas identificadas como tal.
 - Vitrines dos clientes e `/demo` mantêm o layout e os filtros da V20; a nova página incorpora `/demo` sem duplicar a implementação da loja.
+
+
+## V21.12 — Temas com dois fundos
+
+KATALOGOFACIL V21.12 — TEMAS COM DOIS FUNDOS
+Base: V21.11. Atualização incremental. Extraia na raiz do repositório, mantendo a pasta minhavitrine como Root Directory da Vercel. Substitua apenas os arquivos correspondentes. Não exige novo SQL; usa as configurações JSON existentes.
+
+- Branco como fundo principal de todas as vitrines; cor secundária clara nas seções de destaque e coleções alternadas. Cards e cabeçalho sólido brancos.
+- Sete temas: Branco, Black Luxury, Bege Premium, Rose, Azul Royal, Verde Luxury e Roxo Premium.
+- Painel do lojista > Editor visual > Identidade: escolha o tema, cor de destaque e fundo secundário. A demo tem as mesmas opções em Biblioteca visual > Loja de demonstração > Identidade visual da demo.
+- Cores escuras de fundos antigos são convertidas em tonalidades claras na exibição; a cor de destaque, logos, produtos, banners e demais dados existentes permanecem. Ao publicar, o novo esquema é salvo no JSON de configurações. A demo preserva seu fundo secundário previamente escolhido, suavizado se necessário. Não redefine banners nem a página de vendas.
+- Resoluções V21.11 e efeito do cabeçalho preservados.
+- 127 testes Node aprovados. CSS de duas cores verificado em Chromium com HTML representativo em 1280 e 390 px. Compilação Next.js e integração real em produção não realizadas.

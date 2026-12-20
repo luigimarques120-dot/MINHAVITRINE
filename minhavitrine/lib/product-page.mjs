@@ -3,7 +3,7 @@ export function productPath(slug,p){const title=publicName(p.name).normalize('NF
 export function productId(segment){return String(segment||'').split('--').pop();}
 export function demoPrice(volume){const ml=Number(volume);return !Number.isFinite(ml)||ml<=0?149.90:Math.max(49,Math.round((69+ml*1.9)/10)*10-1)+.9;}
 export function demoRows(rows){return rows.map(r=>({...r,price:demoPrice(r.variants?.volume_ml)}));}
-export const demoSettings={color:'#6d28d9',background:'#f7f5fc'};
+export const demoSettings={color:'#6d28d9',background:'#ffffff',secondary_background:'#f5f1fc'};
 const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',ndash:'–',mdash:'—'};
 export function descriptionBlocks(raw){return String(raw??'').replace(/<\s*(script|style)\b[^>]*>[\s\S]*?<\/\s*\1\s*>/gi,'').replace(/<\s*br\s*\/?\s*>/gi,'\n').replace(/<\/(?:p|div|li|h[1-6]|section|ul|ol)\s*>/gi,'\n\n').replace(/<[^>]*>/g,'').replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi,(all,key)=>{if(key[0]==='#'){const n=key[1]?.toLowerCase()==='x'?parseInt(key.slice(2),16):Number(key.slice(1));return n>0&&n<=0x10ffff?String.fromCodePoint(n):all;}return entities[key.toLowerCase()]??all;}).replace(/\r/g,'').split(/\n\s*\n|\n/).map(t=>t.replace(/\s+/g,' ').trim()).filter(Boolean).flatMap(t=>{if(t.length<530)return [t];const sentences=t.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g);if(!sentences||sentences.join('').replace(/\s/g,'')!==t.replace(/\s/g,''))return [t];let out=[],chunk='';for(const sentence of sentences){if(chunk&&chunk.length+sentence.length>440){out.push(chunk.trim());chunk='';}chunk+=sentence;}if(chunk.trim())out.push(chunk.trim());return out;});}
 

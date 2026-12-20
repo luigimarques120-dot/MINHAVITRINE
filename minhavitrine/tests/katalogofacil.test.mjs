@@ -26,7 +26,7 @@ test('live stores and demo use shared home and preserve store theme variables',(
 });
 
 test('V21.3 purple theme is scoped to public platform and demo',()=>{
- assert.equal(demoSettings.color,'#6d28d9');assert.equal(demoSettings.background,'#f7f5fc');
+ assert.equal(demoSettings.color,'#6d28d9');assert.equal(demoSettings.background,'#ffffff');assert.equal(demoSettings.secondary_background,'#f5f1fc');
  const css=read('app/style.css'),landing=read('app/landing.css'),page=read('app/page.js');
  assert.match(css,/\.store\.kf-v20\.mv18-demo\{--kf-home-bg:#f7f5fc/);
  assert.match(landing,/--green:#6d28d9;--green-dark:#210d42/);

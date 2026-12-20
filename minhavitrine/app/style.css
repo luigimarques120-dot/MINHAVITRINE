@@ -567,3 +567,24 @@
  .store.retail-v18 .mv18-full-hero .hero-banner.desktop-only-banner:not(.hero-v11-fallback){aspect-ratio:12/5}
  .store.retail-v18.mv-header-overlay .mv18-full-hero .hero-banner.desktop-only-banner:not(.hero-v11-fallback){min-height:calc(var(--header-height,110px) + 41.6667cqw)}
 }
+
+/* V21.12 — two-tone storefront. Only home sections use tinted bands; header,
+   search, product pages and cards retain a white primary surface. */
+.store.kf-v20.kf-home .storebody{background:var(--store-bg,#fff);padding-bottom:0}
+.store.kf-v20.kf-home .home-sections{gap:0;--theme-gutter:max(32px,calc((100% - var(--retail-width,1440px))/2 + 32px))}
+.store.kf-v20.kf-home .home-sections>.mv18-contained.kf-theme-section{max-width:none;width:100%;padding:30px var(--theme-gutter);background:var(--store-bg,#fff)}
+.store.kf-v20.kf-home .home-sections>.mv18-contained.kf-theme-section.kf-theme-tint{background:var(--store-secondary-bg,#f5f5f5)}
+.store.kf-v20.kf-home .home-sections>.mv18-contained.kf-theme-section.kf-theme-products{padding-block:0}
+.store.kf-v20.kf-home .category-shelves{gap:0;padding-bottom:26px}
+.store.kf-v20.kf-home .mv-collection{position:relative;isolation:isolate;padding-block:30px}
+.store.kf-v20.kf-home .mv-collection.kf-theme-tint::before{content:"";position:absolute;z-index:-1;inset-block:0;left:50%;width:100cqw;transform:translateX(-50%);background:var(--store-secondary-bg,#f5f5f5);pointer-events:none}
+.store.kf-v20.kf-home .mv-campaign-pair{padding-block:22px}
+.store.kf-v20.kf-home .category-shelves>.load-more{margin-top:24px}
+.store.retail-v18.mv18-demo{--demo-soft:var(--store-secondary-bg,#f5f1fc)}
+@container(max-width:700px){
+ .store.kf-v20.kf-home .home-sections{--theme-gutter:12px}
+ .store.kf-v20.kf-home .home-sections>.mv18-contained.kf-theme-section{padding:22px var(--theme-gutter)}
+ .store.kf-v20.kf-home .home-sections>.mv18-contained.kf-theme-section.kf-theme-products{padding-block:0}
+ .store.kf-v20.kf-home .mv-collection{padding-block:22px}
+ .store.kf-v20.kf-home .mv-campaign-pair{padding-block:14px}
+}
