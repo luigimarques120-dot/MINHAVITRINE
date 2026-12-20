@@ -1,0 +1,17 @@
+KATALOGO FÁCIL V20 — ATUALIZAÇÃO
+Base: V19.2 sobre MINHAVITRINE-main (4).zip.
+
+INSTALAÇÃO
+1. Faça backup do main atual.
+2. Extraia o ZIP na raiz do repositório, mesclando a pasta minhavitrine e substituindo os arquivos correspondentes. Não exclua arquivos que não estão neste ZIP.
+3. Commit/push e redeploy na Vercel. Mantenha Root Directory = minhavitrine, caso seja a configuração já usada pela V19.2.
+4. Não precisa de SQL, não altere Supabase ou ImageKit. O usuário ADMIN_LOGIN_USERNAME e as pastas de imagens anteriores são mantidos.
+5. Se usar APP_BASE_URL, ajuste para https://www.katalogofacil.com na Vercel. Se houver template WhatsApp com URL fixa antiga, revise-o no gerenciador da Meta.
+6. Teste /, /demo, /painel, /admin e uma loja existente.
+
+IDENTIDADE
+Nome visível: Katalogo Fácil; domínio de produção: www.katalogofacil.com (conforme configuração apresentada).
+A demonstração mantém Maison Perfumaria como nome fictício da loja. As lojas reais mantêm nomes, logos, cores, preços e estoque.
+
+VALIDAÇÃO
+98 testes Node passaram; análise sintática JSX/CSS OK. Não foi executado next build nem verificado o site publicado, pois as dependências Next.js não estão instaladas neste ambiente.

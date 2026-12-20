@@ -1,4 +1,4 @@
-# MinhaVitrine — MVP SaaS de perfumaria
+# Katalogo Fácil — SaaS de perfumaria
 
 Next.js App Router + Supabase. Vitrine independente por loja, biblioteca compartilhada, variantes somente por volume, preço sugerido, preço próprio ou sob consulta, estoque opcional e pedidos WhatsApp.
 
@@ -6,7 +6,7 @@ Next.js App Router + Supabase. Vitrine independente por loja, biblioteca compart
 1. Crie um **novo projeto Supabase** (não utilize o banco do FUTSITE). Execute `supabase/schema.sql` no SQL Editor (já inclui a migração de pedidos). Se o banco MinhaVitrine já existir, execute apenas `supabase/20261219_pedidos.sql` ou o SQL completo idempotente. Faça backup antes.
 2. Configure o ADMIN conforme a seção abaixo. Crie usuários de lojistas em Authentication > Users com e-mail e senha.
 3. Copie `.env.example` para `.env.local`, informe SUPABASE_URL, SUPABASE_ANON_KEY e SUPABASE_SERVICE_ROLE_KEY. Nunca exponha a service role. Node.js 20+; `npm install`, `npm run dev`. Para Vercel, configure as mesmas variáveis no projeto. Este ZIP tem o projeto na raiz: se substituir o conteúdo da pasta antiga `minhavitrine/`, mantenha o Root Directory existente; se subir os arquivos na raiz do repositório, ajuste Root Directory para a raiz.
-4. Entre em `/admin` e abra Gerenciar lojas. Crie a loja usando o UUID do usuário lojista encontrado em Authentication > Users. O lojista entra em `/painel`; a loja fica em `/<slug>`. `/demo` exibe a estrutura sem produtos e sem pedidos reais.
+4. Entre em `/admin` e abra Gerenciar lojas. Crie a loja usando o UUID do usuário lojista encontrado em Authentication > Users. O lojista entra em `/painel`; a loja fica em `/<slug>`. `/demo` usa a biblioteca de produtos ativos, com preços ilustrativos e sem pedidos reais.
 
 ## Acesso ADMIN por usuário (V3)
 1. Em Supabase > Authentication > Users, crie uma conta com um e-mail seu, senha forte e Auto Confirm User. Se já existe uma conta administrativa, reutilize-a. Não publique a senha em SQL, GitHub ou variáveis de ambiente.
