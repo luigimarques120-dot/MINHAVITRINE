@@ -1,0 +1,6 @@
+KATALOGOFACIL V21.7 — correção da logo branca
+Base: V21.6 e V21.5. Extraia na raiz do repositório, mantendo a pasta minhavitrine.
+Não é necessário SQL. As configurações já existentes são preservadas.
+A mesma URL de imagem é usada em duas camadas visuais para transição de opacidade de 400 ms. O filtro do topo converte as áreas claras em transparência e as escuras em branco. O K e a curva interna ficam vazados na logo padrão atual. A imagem original permanece intacta no cabeçalho branco e na página comercial.
+Admin > Biblioteca visual > Loja de demonstração: mantenha Preservar detalhes internos da logo ativado. Lojistas também podem controlar essa opção; para logos muito claras, desative para obter branco sólido. Use imagens transparentes. A prévia usa o mesmo componente da vitrine.
+Validação: 113 testes Node aprovados. Prévia de pixels da logo padrão conferida. O teste de navegador não concluiu; build e teste de produção ainda são necessários.

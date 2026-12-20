@@ -295,7 +295,7 @@
 
 /* V18.2 — crossfade of the banner header and its controls. */
 .retail-v181 .retail-header.mv-sticky-header{
-  --mv-header-transition:480ms cubic-bezier(.22,.61,.36,1);
+  --mv-header-transition:400ms cubic-bezier(.22,.61,.36,1);
   transition:background-color var(--mv-header-transition),color var(--mv-header-transition),border-color var(--mv-header-transition),box-shadow var(--mv-header-transition),text-shadow var(--mv-header-transition);
 }
 /* Keep the gradient mounted in both states so it can actually fade out. */
@@ -514,9 +514,14 @@
 .store.retail-v181 .mv-sticky-header.is-solid .bag-count{background:var(--accent);color:var(--accent-text);border-color:#fff}
 .store.retail-v181 .mv-sticky-header.is-transparent .bag-count{background:#fff;color:#241b30;border-color:transparent}
 .store.retail-v181 .kf25-logo-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:100%;max-width:245px;height:calc(58px * var(--logo-scale,1));min-width:0}
-.store.retail-v181 .retail-logo .kf25-logo-stack .storelogo{grid-area:1/1;display:block;width:100%;height:100%;max-height:calc(58px * var(--logo-scale,1));max-width:100%;object-fit:contain;object-position:left center;filter:brightness(1) invert(0);transition:filter var(--mv-header-transition)}
-.store.retail-v181 .is-transparent .retail-logo .kf25-logo-stack .storelogo{filter:brightness(0) invert(1)}
-.kf25-white-fallback{filter:brightness(0) invert(1)}
+.store.retail-v181 .retail-logo .kf25-logo-stack .storelogo{grid-area:1/1;display:block;width:100%;height:100%;max-height:calc(58px * var(--logo-scale,1));max-width:100%;object-fit:contain;object-position:left center;transition:opacity var(--mv-header-transition)}
+/* V21.7 — same source, alpha-preserving white treatment, opacity crossfade. */
+.kf27-filter-def{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.kf27-logo-white{filter:brightness(0) invert(1)}
+.store.retail-v181 .retail-logo .kf25-logo-stack .kf27-logo-white{opacity:0;pointer-events:none}
+.store.retail-v181 .is-transparent .retail-logo .kf25-logo-normal{opacity:0}
+.store.retail-v181 .is-transparent .retail-logo .kf27-logo-white{opacity:1}
+.store.retail-v181 .is-transparent .retail-logo .kf25-logo-normal:only-child{opacity:1}
 @container(max-width:700px){.store.retail-v181 .kf25-logo-stack{height:calc(43px * var(--logo-scale,1));max-width:225px}.store.retail-v181 .retail-logo .kf25-logo-stack .storelogo{max-height:calc(43px * var(--logo-scale,1));object-position:center}}
 .kf25-logo-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0}.kf25-logo-previews>div{min-width:0}.kf25-preview-light,.kf25-preview-dark{display:grid;place-items:center;border-radius:10px;min-height:90px;padding:12px;overflow:hidden}.kf25-preview-light{background:#fff;color:#241b30;border:1px solid #e9e5ee}.kf25-preview-dark{background:linear-gradient(135deg,#24123a,#46305d);color:white}.kf25-logo-previews img{max-width:100%;width:auto;height:60px;object-fit:contain}.kf25-logo-settings{padding:14px;border:1px solid #e9e5ee;border-radius:12px;margin-block:14px}
 /* Softer contrast without forcing purple onto merchant palettes. */
@@ -539,3 +544,6 @@
 .store.mv18-demo .mv17-benefit>svg{color:var(--accent)}
 .store.mv18-demo>footer .kf-credit{color:#fff}
 .kf26-banner-item{border:1px solid #e9e5ee;border-radius:12px;padding:14px;margin:12px 0}.kf26-banner-item .kf-admin-image img{max-height:160px;max-width:100%;object-fit:contain}.kf26-banner-item .line{flex-wrap:wrap}.kf26-demo-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.kf26-demo-colors input[type=color]{width:100%;min-height:42px}
+
+/* V21.6 — keep shared dark-letter brand readable in the demo footer only. */
+.mv18-demo .kf-demo-footer-logo{background:#fff;border-radius:10px;padding:7px 12px;box-sizing:border-box}
