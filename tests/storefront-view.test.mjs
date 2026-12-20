@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {publicName,groupRows,defaultVariant,gallery,matchesSearch,contrast} from '../lib/storefront-view.mjs';
+import {defaults,normalizeSettings} from '../lib/vitrine-config.mjs';
+const make=(id,volume,price,stock,pid='p')=>({variant_id:id,price,stock,variants:{volume_ml:volume,images:['v'+volume],products:{id:pid,name:'Perfume Árabes Eau de Parfum [123]',brand:'Marca',gender:'Masculino',images:['capa','foto2']}}});
+test('product grouping preserves SKU IDs, price and stock, and separates product IDs',()=>{const rows=[make('a',100,120,3),make('b',30,50,2),make('a',100,120,3),make('c',100,null,0,'edt')];const groups=groupRows(rows);assert.equal(groups.length,2);assert.deepEqual(groups[0].volumes.map(v=>v.variant_id),['b','a']);assert.equal(defaultVariant(groups[0]).price,120);assert.equal(defaultVariant(groups[0]).stock,3);assert.equal(rows.length,4);});
+test('public title and accent-insensitive search',()=>{assert.equal(publicName('Perfume Dior Sauvage EDP [123]'),'Dior Sauvage EDP');assert.ok(matchesSearch(groupRows([make('a',100,120,3)])[0],'arabes'));});
+test('variant gallery and in-stock fallback',()=>{const p=groupRows([make('a',100,120,0),make('b',50,60,1)])[0];assert.equal(defaultVariant(p).variant_id,'b');assert.deepEqual(gallery(p,defaultVariant(p)),['v50','capa','foto2']);});
+test('contrast on light and dark storefronts',()=>{assert.equal(contrast('#ffffff'),'#191919');assert.equal(contrast('#151515'),'#ffffff');});
+test('saved visual preferences including hidden sections remain unchanged',()=>{const s=defaults();s.color='#aa0000';s.logo='https://example.com/logo.webp';s.sections.find(x=>x.id==='brands').visible=false;s.sections.reverse();s.banners=[{image:'https://example.com/banner.webp'}];assert.deepEqual(normalizeSettings(s),s);});

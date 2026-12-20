@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {simpleCommands,buildPreview} from '../lib/merchant-ai-core.mjs';
+const products=[{id:'p1',name:'Lattafa Asad',brand:'Lattafa',variants:[{id:'v1',volume_ml:100,suggested_price:210}]},{id:'p2',name:'Lattafa Yara',brand:'Lattafa',variants:[{id:'v2',volume_ml:100,suggested_price:200},{id:'v3',volume_ml:50,suggested_price:100}]},{id:'p3',name:'Lattafa Asad Zanzibar',brand:'Lattafa',variants:[{id:'v4',volume_ml:100,suggested_price:180}]}];
+const listings=[{variant_id:'v1',price:189.9,stock:3,active:true},{variant_id:'v2',price:180,stock:null,active:true},{variant_id:'v4',price:null,stock:2,active:false}];
+const op=(type,name,extra={})=>({type,name,scope:'product',...extra});
+test('simple price lists with comma decimals and optional volume',()=>{const x=simpleCommands('PERFUME ASAD 189,90, PERFUME YARA 100 ml 189,90');assert.equal(x.length,2);assert.equal(x[0].value,189.9);assert.equal(x[1].volume,100);assert.equal(buildPreview(x,products,[]).changes.length,2);});
+test('direct parsing does not treat removal or price edits as add',()=>{assert.equal(simpleCommands('Altere o Yara para 179,90'),null);assert.equal(simpleCommands('Remova Asad 189,90'),null);});
+test('ambiguous volume requires clarification',()=>{const p=buildPreview(simpleCommands('YARA 189,90'),products,[]);assert.equal(p.changes.length,0);assert.match(p.issues[0],/volume/);});
+test('remove only toggles visibility and preserves price and stock',()=>{const p=buildPreview([op('remove','Asad')],products,listings);assert.deepEqual(p.changes[0].after,{price:189.9,stock:3,active:false});assert.equal(p.changes.length,1);});
+test('restore hidden variant',()=>{assert.equal(buildPreview([op('restore','Asad Zanzibar')],products,listings).changes[0].after.active,true);});
+test('percent change only active store listings',()=>{const p=buildPreview([op('adjust_price','',{scope:'all',value:10})],products,listings);assert.deepEqual(p.changes.map(c=>c.after.price),[208.89,198]);});
+test('price and stock change combined without losing snapshot',()=>{const p=buildPreview([op('price','Asad',{value:170}),op('stock','Asad',{value:10})],products,listings);assert.equal(p.changes.length,1);assert.deepEqual(p.changes[0].before,{price:189.9,stock:3,active:true});assert.deepEqual(p.changes[0].after,{price:170,stock:10,active:true});});
+test('no price is distinct from zero',()=>{const p=buildPreview([op('price','Asad',{price_mode:'none'})],products,listings);assert.equal(p.changes[0].after.price,null);});
+test('does not create unknown product or mutate missing store listing',()=>{assert.equal(buildPreview([op('add','Inventado')],products,listings).changes.length,0);assert.equal(buildPreview([op('price','Yara',{volume:50,value:40})],products,listings).changes.length,0);});
+test('invalid values and unsupported commands rejected',()=>{assert.throws(()=>buildPreview([op('stock','Asad',{value:-1})],products,listings));assert.throws(()=>buildPreview([op('delete_library','Asad')],products,listings));assert.throws(()=>buildPreview([op('price','Asad',{value:'0;drop'})],products,listings));});
