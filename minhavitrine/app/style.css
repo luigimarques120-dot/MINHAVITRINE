@@ -217,3 +217,27 @@
 
 /* V17 — compact benefits carousel, respecting storefront container and theme */
 .retail-v11 .mv17-benefits{padding:20px 0 10px;min-width:0;touch-action:pan-y;color:inherit;background:transparent}.retail-v11 .mv17-benefit-track{display:grid;grid-template-columns:repeat(var(--benefit-columns,1),minmax(0,1fr));gap:18px;justify-content:center}.retail-v11 .mv17-benefit{display:flex;align-items:center;justify-content:center;gap:13px;min-width:0;text-align:left;padding:8px 4px;animation:mv17-benefit-in .22s ease-out}.retail-v11 .mv17-benefit>svg{width:35px;height:35px;flex:0 0 35px;color:var(--accent)}.retail-v11 .mv17-benefit h3{font-family:inherit;font-size:14px;font-weight:600;line-height:1.35;margin:0 0 4px;overflow-wrap:anywhere}.retail-v11 .mv17-benefit p{font-family:inherit;font-size:12px;line-height:1.45;font-weight:400;margin:0;opacity:.78;overflow-wrap:anywhere}.retail-v11 .mv17-benefit-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:11px;font-variant-numeric:tabular-nums}.retail-v11 .mv17-benefit-controls button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:inherit;font-size:22px}.retail-v11 .mv17-benefit-controls .mv17-benefit-pause{font-size:13px}.mv-app .mv17-benefit-editor summary{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}.mv17-benefit-editor summary svg{width:20px;height:20px;flex:0 0 20px;color:var(--app-accent)}@container(max-width:700px){.retail-v11 .mv17-benefits{padding:14px 0 7px}.retail-v11 .mv17-benefit{gap:13px;padding:5px 8px}.retail-v11 .mv17-benefit h3{font-size:15px}.retail-v11 .mv17-benefit p{font-size:12px}.retail-v11 .mv17-benefit-controls{margin-top:2px}}@keyframes mv17-benefit-in{from{opacity:.25;transform:translateX(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.retail-v11 .mv17-benefit{animation:none}}
+
+/* V17.1: overlap whole windows for a stable natural height and a true cross-fade. */
+.retail-v11 .mv171-benefits{padding:10px 0 4px;overflow:hidden}
+.retail-v11 .mv171-benefit-stage{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;isolation:isolate;overflow:hidden;min-height:64px}
+.retail-v11 .mv171-benefit-page{grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;align-items:center;gap:14px}
+.retail-v11 .mv171-benefit-page.is-active{visibility:visible;opacity:1;pointer-events:auto;z-index:2;animation:mv171-enter .65s cubic-bezier(.22,.61,.36,1) both}
+.retail-v11 .mv171-benefit-page.is-leaving{visibility:visible;z-index:1;animation:mv171-leave .65s cubic-bezier(.22,.61,.36,1) both}
+.retail-v11 .mv171-benefit-page .mv17-benefit{animation:none;min-width:0;padding:5px 4px}
+.retail-v11 .mv171-benefit-page .mv17-benefit>svg{width:32px;height:32px;flex-basis:32px}
+.retail-v11 .mv171-benefit-page h3{font-weight:500;margin-bottom:3px}
+.retail-v11 .mv171-benefit-page p{font-weight:400}
+.retail-v11 .mv171-controls{gap:4px;margin-top:0;min-height:30px}
+.retail-v11 .mv171-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;min-width:0}
+.retail-v11 .mv171-controls .mv171-dot{width:22px;height:28px;display:grid;place-items:center;min-width:0;padding:0;opacity:.45}
+.retail-v11 .mv171-dot span{width:5px;height:5px;background:currentColor;border-radius:8px;transition:width .3s,background .3s}
+.retail-v11 .mv171-dot.is-current{opacity:1;color:var(--accent)}
+.retail-v11 .mv171-dot.is-current span{width:14px}
+.retail-v11 .mv171-controls .mv171-pause{width:30px;height:28px;opacity:.65}
+.retail-v11 .mv171-pause svg{width:13px;height:13px}
+.retail-v11 .mv171-controls button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+@keyframes mv171-enter{from{opacity:0;transform:translateX(calc(12px * var(--benefit-direction,1)))}to{opacity:1;transform:none}}
+@keyframes mv171-leave{from{opacity:1;transform:none;visibility:visible}to{opacity:0;transform:translateX(calc(-12px * var(--benefit-direction,1)));visibility:hidden}}
+@container(max-width:700px){.retail-v11 .mv171-benefits{padding:6px 0 3px}.retail-v11 .mv171-benefit-stage{min-height:64px}.retail-v11 .mv171-benefit-page .mv17-benefit{padding:4px 8px}.retail-v11 .mv171-controls .mv171-arrow{display:none}.retail-v11 .mv171-controls .mv171-dot{width:clamp(15px,5cqw,22px)}}
+@media(prefers-reduced-motion:reduce){.retail-v11 .mv171-benefit-page.is-active{animation:none}.retail-v11 .mv171-benefit-page.is-leaving{animation:none;visibility:hidden;opacity:0}.retail-v11 .mv171-dot span{transition:none}}

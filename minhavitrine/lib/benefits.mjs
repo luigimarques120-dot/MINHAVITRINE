@@ -20,3 +20,6 @@ export function validateBenefits(items){if(!Array.isArray(items)||items.length>1
 export function normalizeBenefits(items){if(!Array.isArray(items))return freshBenefits();if(items.length===3&&items.map(x=>x?.id).join(',')==='support,fragrance,volume')return freshBenefits();try{return validateBenefits(items)}catch{return freshBenefits()}}
 export function visibleBenefits(items,{whatsapp='',demo=false}={}){return normalizeBenefits(items).filter(x=>x.visible!==false&&(x.id!=='whatsapp'||whatsapp||demo))}
 export function benefitWindow(items,index,capacity){const n=items.length;if(!n)return [];return Array.from({length:Math.min(n,capacity)},(_,i)=>items[((index+i)%n+n)%n]);}
+
+export const BENEFIT_INTERVAL=4000;
+export function moveBenefit(position,n,delta){if(n<2||!delta)return position;const previous=((position.index%n)+n)%n;const index=((previous+delta)%n+n)%n;return index===previous?position:{index,previous,direction:delta<0?-1:1};}
