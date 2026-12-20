@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {catalogResults,catalogOptions,emptyFilters,activeFilters} from '../lib/catalog-results.mjs';
+import {readFileSync} from 'node:fs';
+const v=(price,ml=100,stock=null)=>({price,stock,variants:{volume_ml:ml}});
+const a={id:'a',name:'Zeta',brand:'A',gender:'Feminino',concentration:'EDP',category_ids:['arabes-femininos'],volumes:[v(100,50),v(200)]};
+const b={id:'b',name:'Alfa',brand:'B',gender:'Masculino',concentration:'EDT',category_ids:['importados-masculinos'],volumes:[v(null)]};
+const c={id:'c',name:'Beta',brand:'A',gender:'Masculino',concentration:'EDP',category_ids:['arabes-masculinos'],volumes:[v(150,100,0)]};
+const cats=[{id:'arabes-femininos',visible:true},{id:'arabes-masculinos',visible:false},{id:'importados-masculinos',visible:true}];
+const items=[a,b,c];const f=x=>({...emptyFilters(),...x});
+test('sort by price keeps consultation last in both directions and uses displayed price',()=>{assert.deepEqual(catalogResults(items,cats,f({}),'price-asc').map(x=>x.p.id),['a','c','b']);assert.deepEqual(catalogResults(items,cats,f({}),'price-desc').map(x=>x.p.id),['c','a','b']);});
+test('volume and price range must refer to the same variant',()=>{assert.equal(catalogResults(items,cats,f({volume:'100',max:'120'})).length,0);const [r]=catalogResults(items,cats,f({volume:'50',max:'120'}));assert.equal(r.row.price,100);assert.equal(r.chooseVolume,true);assert.equal(r.from,false);});
+test('filters combine, category hidden is not selectable, unknown price excluded in range',()=>{assert.deepEqual(catalogResults(items,cats,f({brand:'A',gender:'Feminino',concentration:'EDP',category:'arabes-femininos'})).map(x=>x.p.id),['a']);assert.equal(catalogResults(items,cats,f({category:'arabes-masculinos'})).length,0);assert.equal(catalogResults(items,cats,f({min:'0'})).some(x=>x.p.id==='b'),false);});
+test('options derived from actual catalog, disabled stock preserved, and name sort',()=>{assert.deepEqual(catalogOptions(items).volumes,[50,100]);assert.equal(catalogResults(items,cats,f({brand:'A',gender:'Masculino'}))[0].soldOut,true);assert.deepEqual(catalogResults(items,cats,f({}),'az').map(x=>x.p.id),['b','c','a']);assert.equal(activeFilters(f({min:'0',brand:'A'})),2);});
+test('shared storefront uses dedicated results component, and demo marker matches version',()=>{const s=readFileSync(new URL('../lib/storefront.js',import.meta.url),'utf8');assert.match(s,/case 'products':if\(showProducts\)return <CatalogResults/);assert.match(s,/Demonstração · V19\.1/);assert.match(s,/mv184-home-card/);const route=readFileSync(new URL('../app/[slug]/page.js',import.meta.url),'utf8');assert.match(route,/rows=\{demoRows\(rows\)\}/);});
+test('relevance prioritizes exact name in search and retains original order without query',()=>{const products=[{...a,name:'Alfa Intense'},{...b,name:'Alfa'}];assert.deepEqual(catalogResults(products,cats,f({}),'default','alfa').map(x=>x.p.id),['b','a']);assert.deepEqual(catalogResults(products,cats,f({}),'default').map(x=>x.p.id),['a','b']);});
