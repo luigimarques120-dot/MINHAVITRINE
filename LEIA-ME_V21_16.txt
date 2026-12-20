@@ -1,0 +1,10 @@
+KATALOGOFACIL — V21.16 | Carrossel de marcas minimalista
+Base: V21.15. Atualizacao incremental. Extraia na raiz do repositorio (pasta minhavitrine/), substitua os arquivos correspondentes e faca deploy. Nao altere a pasta raiz de deploy configurada na Vercel.
+
+- Titulo a esquerda, link Ver todas e controle discreto de pausa. Sem cards, sombras ou indicadores inferiores.
+- Logos primeiro, com prioridade intercalada para marcas conhecidas; demais marcas continuam acessiveis, inclusive sem logo.
+- Rolagem continua de aproximadamente 24 px/s, com repeticao equivalente de tres sequencias. Pausa ao tocar, usar roda, passar o mouse ou focar a faixa; retoma depois da interacao. Botao pausa/retomar. Respeita preferencia de movimento reduzido e interrompe movimento fora da tela.
+- Setas desktop no hover/foco; mobile com rolagem nativa. Sete marcas no desktop largo, tres e parte da proxima no mobile.
+- Usa o mesmo componente da demo e das lojas. Nao altera produtos, logos cadastradas, configuracoes ou importadores. Sem SQL ou dependencias novas.
+
+Validacao: 146 testes Node passaram. JSX transpilado sem diagnosticos. CSS e rolagem nativa/posicoes equivalentes das repeticoes verificados em Chromium com HTML representativo e logos existentes, em 320, 390 e 1280 px. A execucao do componente React no app Next completo, compilacao/deploy Vercel e validacao em producao nao foram realizados neste ambiente.
