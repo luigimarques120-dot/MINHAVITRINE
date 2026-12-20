@@ -202,3 +202,15 @@
 .store.retail-v15 .hero-copy p{font-size:14px}
 .store.retail-v15 .retail-logo b{font-size:clamp(17px,5cqw,23px)}
 }
+
+
+/* V16 premium benefits bar */
+.retail-v11 .benefits-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:linear-gradient(180deg,#faf9f7 0%,#f6f3ee 100%);border:1px solid rgba(148,115,72,.16);border-radius:18px;padding:18px 16px;box-shadow:0 10px 24px rgba(25,20,14,.05)}
+.retail-v11 .benefit-card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:6px 8px;position:relative}
+.retail-v11 .benefit-card:not(:last-child)::after{content:"";position:absolute;right:-7px;top:12%;width:1px;height:76%;background:rgba(148,115,72,.14)}
+.retail-v11 .benefit-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#fff;color:var(--accent);box-shadow:0 6px 18px rgba(24,24,24,.06);border:1px solid rgba(148,115,72,.12)}
+.retail-v11 .benefit-icon svg{width:22px;height:22px}
+.retail-v11 .benefit-copy{min-width:0}
+.retail-v11 .benefit-copy h3{margin:0 0 4px;font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:1.2;font-weight:700;color:#1d1f23;letter-spacing:-.01em}
+.retail-v11 .benefit-copy p{margin:0;font-family:Montserrat,Arial,sans-serif;font-size:13px;line-height:1.45;color:#666c75}
+@container(max-width:700px){.retail-v11 .benefits-bar{grid-template-columns:1fr;gap:10px;padding:12px}.retail-v11 .benefit-card{grid-template-columns:42px minmax(0,1fr);padding:8px 4px}.retail-v11 .benefit-card:not(:last-child)::after{display:none}.retail-v11 .benefit-icon{width:42px;height:42px;border-radius:12px}.retail-v11 .benefit-copy h3{font-size:14px}.retail-v11 .benefit-copy p{font-size:12px}}
