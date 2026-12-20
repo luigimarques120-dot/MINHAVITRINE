@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const source=(await readFile(new URL('../lib/server.js',import.meta.url),'utf8')).replace("import 'server-only';",'');
-const {adminLogin,loginError}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const source=(await readFile(new URL('../lib/server.js',import.meta.url),'utf8')).replace("import 'server-only';",'').replace("'./benefits.mjs'",JSON.stringify(new URL('../lib/benefits.mjs',import.meta.url).href));
+const {adminLogin,loginError,safeSettings}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const response=(status,body)=>new Response(JSON.stringify(body),{status});
 test('login admin e diagnósticos simulados',async()=>{
 const oldFetch=globalThis.fetch;
@@ -17,3 +17,5 @@ count=0;globalThis.fetch=async()=>++count===1?response(200,{access_token:'token'
 count=0;globalThis.fetch=async()=>++count===1?response(200,{access_token:'token'}):count===2?response(200,{id:'test-id'}):response(403,{});await assert.rejects(adminLogin('MINHAVITRINE','test'),e=>e.code==='BANCO_403'&&loginError(e).status===503);
 }finally{globalThis.fetch=oldFetch;}
 });
+
+test("benefícios são aceitos e validados pelo servidor",()=>{const b={id:"custom",icon:"gem",title:"Seleção especial",subtitle:"Descubra mais",visible:false};assert.deepEqual(safeSettings({benefits:[b]}),{benefits:[b]});assert.deepEqual(safeSettings({benefits:[]}),{benefits:[]});assert.throws(()=>safeSettings({benefits:[{...b,icon:"invalid"}]}));});
