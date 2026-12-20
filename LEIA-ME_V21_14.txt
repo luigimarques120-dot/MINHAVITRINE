@@ -1,0 +1,18 @@
+KATALOGOFÁCIL — V21.14 — IMPORTADOR DE LOGOS DE MARCAS
+Base: V21.13. Apenas arquivos modificados/novos.
+Extraia na raiz do repositório, preservando a pasta minhavitrine, e substitua os arquivos correspondentes.
+Não é necessário SQL novo nem instalar dependências npm adicionais.
+
+Admin > Biblioteca visual > Logotipo de marca > Importar em massa.
+- Exporta CSV com nomes exatos das marcas dos produtos ativos, via API existente.
+- Aceita ZIP do baixador Python, pasta de logos ou arquivos avulsos.
+- Leitura local do ZIP com verificação de CRC e limites; relatórios CSV são ignorados.
+- Associa por nome, acentos e aliases existentes; duplicidades na fila são sinalizadas.
+- Exige marca existente no catálogo antes do cadastro; revise a prévia e a origem.
+- Usa o upload autenticado existente para ImageKit e cadastro de artes no Supabase.
+- Por padrão, ignora marcas com arte ativa e marca a nova arte como padrão.
+  As lojas com imagem própria da marca mantêm sua escolha; a demo também usa a biblioteca.
+- Não muda produtos, preços, banners, temas ou configurações individuais.
+
+139 testes Node aprovados. ZIP gerado pelo Python (imagens locais de teste) reconhecido pelo parser.
+Busca online, build completo Next.js e upload real em produção não validados neste ambiente.

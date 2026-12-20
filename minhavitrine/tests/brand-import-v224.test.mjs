@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {brandExportCsv,catalogBrandNames,queueBrandFiles} from '../lib/brand-import.mjs';
+import {readBannerZip} from '../lib/banner-zip.mjs';
+import {readFile} from 'node:fs/promises';
+const f=name=>new File(['logo'],name,{type:'image/webp'});
+test('exports real names including accents and CSV escaping',()=>{assert.deepEqual(catalogBrandNames(['Dior','Dior',null,'Lancôme','']),['Dior','Lancôme']);assert.equal(brandExportCsv(['A "B"','Lancôme']),'\uFEFFmarca,arquivo_commons,url_publica,arquivo_local\r\n"A ""B""",,,\r\n"Lancôme",,,\r\n');});
+test('matches exact brand names before normalized or alias matching',()=>{const r=queueBrandFiles([f('Lancôme.webp'),f('YSL.webp'),f('Lattafa Perfumes.webp')],['Lancôme','Yves Saint Laurent','Lattafa Perfumes']);assert.deepEqual(r.rows.map(x=>x.target),['Lancôme','Yves Saint Laurent','Lattafa Perfumes']);assert.ok(r.rows.every(x=>x.matched));});
+test('duplicate logos blocked and unrecognized remains editable',()=>{const r=queueBrandFiles([f('Dior.webp'),f('dior.png'),f('Unknown.webp'),f('bad.exe')],['Dior']);assert.equal(r.rows.length,2);assert.equal(r.issues.length,1);assert.equal(r.ignored,1);assert.equal(r.rows[1].matched,false);assert.equal(queueBrandFiles([f('Dior.webp')],['Dior'],r.rows).rows.length,0);});
+test('brand import retains original brand for logo-named brands',()=>{assert.equal(queueBrandFiles([f('Logo Paris.webp')],['Logo Paris']).rows[0].target,'Logo Paris');});
+test('panel reuses existing ZIP parser and requires catalog brand before saving',async()=>{const s=await readFile(new URL('../lib/visual-bulk-panel.js',import.meta.url),'utf8');assert.match(s,/if\(kind==='brand'\)queueBrands\(result.files,result.ignored\)/);assert.match(s,/kind==='brand'&&!brands.includes\(target\)/);assert.match(s,/Baixar lista de marcas \(CSV\)/);});
