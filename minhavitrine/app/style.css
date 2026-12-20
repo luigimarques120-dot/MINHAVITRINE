@@ -735,3 +735,25 @@
 @media(prefers-reduced-motion:reduce){.store.kf-v20 .kf-category-scroll{scroll-behavior:auto}.store.kf-v20 .kf-category-art>img,.store.kf-v20 .kf-category-art>svg{transition:none}}
 .store.kf-v20 .home-sections>.kf-theme-categories:empty{display:none}
 @media(prefers-reduced-motion:reduce){.store.kf-v20 .kf-category-item:hover .kf-category-art>img,.store.kf-v20 .kf-category-item:hover .kf-category-art>svg,.store.kf-v20 .kf-category-item:active .kf-category-art>img,.store.kf-v20 .kf-category-item:active .kf-category-art>svg{transform:none}}
+
+/* V21.26 — compact immersive hero, mobile storefront only.
+   Mobile art retains its original 4:5 geometry. Trim only the reserved top
+   margin, never the bottom, bounded by the measured sticky header height.
+   No change to desktop, internal pages, editorial fallback or desktop-only art. */
+@container(max-width:700px){
+ .store.kf-v20.kf-home.mv-header-overlay .announcement{min-height:22px;padding:3px 10px;font-size:11px;line-height:16px}
+ .store.kf-v20.kf-home.mv-header-overlay .storehead{grid-template-columns:44px minmax(0,1fr) 44px;row-gap:3px;padding:3px 10px 5px}
+ .store.kf-v20.kf-home.mv-header-overlay .storehead>.mobile-menu,.store.kf-v20.kf-home.mv-header-overlay .storehead .mv-bag-trigger{width:44px;min-width:44px;height:44px;min-height:44px}
+ .store.kf-v20.kf-home.mv-header-overlay .storehead>.retail-logo{justify-content:center;text-align:center}
+ .store.kf-v20.kf-home.mv-header-overlay .store-search{min-height:38px}
+ .store.kf-v20.kf-home.mv-header-overlay .store-search input{min-height:36px;padding-block:5px;font-size:16px}
+ .store.kf-v20.kf-home.mv-header-overlay .store-search .search-submit{height:36px;min-width:36px;width:36px}
+ .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero .hero-wrap{position:relative}
+ .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero .hero-banner:not(.hero-v11-fallback):not(.desktop-only-banner):has(>picture){--kf-mobile-hero-crop:min(18cqw,max(0px,calc(37.5cqw - var(--header-height,106px) - 8px)));aspect-ratio:auto;height:calc(125cqw - var(--kf-mobile-hero-crop));min-height:0}
+ .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero .hero-banner:not(.hero-v11-fallback):not(.desktop-only-banner)>picture{inset:auto 0 0;height:125cqw;width:100%}
+ .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero .hero-banner:not(.hero-v11-fallback):not(.desktop-only-banner)>picture>img{object-fit:contain;object-position:center bottom}
+ .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero .hero-wrap:has(>.hero-banner:not(.hero-v11-fallback):not(.desktop-only-banner)>picture)>.hero-dots{position:absolute;z-index:2;bottom:7px;left:50%;transform:translateX(-50%);padding:7px 11px;gap:10px;border-radius:99px;background:#0007;align-items:center}
+ .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero .hero-wrap:has(>.hero-banner:not(.hero-v11-fallback):not(.desktop-only-banner)>picture)>.hero-dots button{background:#ffffff85;width:5px;min-width:5px;height:5px}
+ .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero .hero-wrap:has(>.hero-banner:not(.hero-v11-fallback):not(.desktop-only-banner)>picture)>.hero-dots button.selected{background:#fff;width:15px;min-width:15px}
+ .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero+.kf-theme-categories{padding-top:16px}
+}

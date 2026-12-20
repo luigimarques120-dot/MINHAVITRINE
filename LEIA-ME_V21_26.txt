@@ -1,0 +1,4 @@
+KATALOGOFÁCIL V21.26 — cabeçalho e banner mobile
+Base: V21.25. Extraia na raiz do repositório; Root Directory da Vercel: minhavitrine.
+Alterações somente para vitrine inicial com cabeçalho transparente e largura do contêiner até 700px. Cabeçalho compacto; recorte superior limitado à área de segurança planejada (30% do banner mobile), preservando a base; indicadores sobrepostos. Desktop e páginas internas preservados. Artes somente desktop e fallback editorial não recebem recorte. Banners mobile personalizados com conteúdo na margem superior podem exigir reenquadramento.
+Sem SQL e novas dependências. 174 testes Node aprovados; comparação de CSS em HTML representativo no Chromium (320, 390, 430, 768 e 1280 px); desktop sem diferença nas medidas testadas. Build Next.js e deploy não verificados.
