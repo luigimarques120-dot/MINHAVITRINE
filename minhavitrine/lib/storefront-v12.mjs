@@ -9,3 +9,9 @@ export function cartQuantity(current,delta,stock){
 export function bagTotal(rows,cart){
   return rows.some(r=>r.price==null)?null:rows.reduce((a,r)=>a+Number(r.price)*cart[r.variant_id],0);
 }
+
+// Hysteresis prevents flicker from tiny scroll changes near the top.
+export function headerIsSolid(previous,offset){
+  const y=Math.max(0,Number(offset)||0);
+  return previous?y>12:y>=36;
+}

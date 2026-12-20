@@ -291,3 +291,23 @@
  .store.retail-v181 .store-search input{font-size:15px;min-height:40px}
  .retail-v181 .store-search .search-submit{min-width:34px;width:34px;height:36px}
 }
+
+
+/* V18.2 — crossfade of the banner header and its controls. */
+.retail-v181 .retail-header.mv-sticky-header{
+  --mv-header-transition:480ms cubic-bezier(.22,.61,.36,1);
+  transition:background-color var(--mv-header-transition),color var(--mv-header-transition),border-color var(--mv-header-transition),box-shadow var(--mv-header-transition),text-shadow var(--mv-header-transition);
+}
+/* Keep the gradient mounted in both states so it can actually fade out. */
+.retail-v181 .mv-sticky-header::before,.retail-v181 .mv-sticky-header.is-transparent::before{
+  content:"";position:absolute;inset:0 0 -28px;z-index:-1;
+  background:linear-gradient(180deg,rgba(0,0,0,.79),rgba(0,0,0,.49) 64%,transparent);
+  pointer-events:none;opacity:0;transition:opacity var(--mv-header-transition);
+}
+.retail-v181 .mv-sticky-header.is-transparent::before{opacity:1}
+.retail-v181 .mv-sticky-header .store-search{transition:border-color var(--mv-header-transition),background-color var(--mv-header-transition),color var(--mv-header-transition)}
+.retail-v181 .mv-sticky-header .store-search input,.retail-v181 .mv-sticky-header .store-search .search-submit,.retail-v181 .mv-sticky-header .storehead button,.retail-v181 .mv-sticky-header .retail-nav button,.retail-v181 .mv-sticky-header .retail-contact{transition:color var(--mv-header-transition),border-color var(--mv-header-transition)}
+.retail-v181 .mv-sticky-header .store-search input::placeholder{transition:color var(--mv-header-transition),opacity var(--mv-header-transition)}
+.retail-v181 .mv-sticky-header .bag-count{transition:color var(--mv-header-transition),background-color var(--mv-header-transition),border-color var(--mv-header-transition)}
+.retail-v181 .mv-sticky-header .retail-logo img{transition:filter var(--mv-header-transition)}
+@media(prefers-reduced-motion:reduce){.retail-v181 .retail-header.mv-sticky-header{--mv-header-transition:0ms linear}}
