@@ -1,0 +1,13 @@
+KATALOGO FÁCIL — V21.20 | CORREÇÃO DAS TABS DE PERFUMES
+Base: V21.19 (projeto minhavitrine). Extraia na raiz do repositório GitHub, substituindo os arquivos.
+Root Directory da Vercel: minhavitrine.
+
+- Internacionais: importados-femininos e importados-masculinos.
+- Árabes: arabes-femininos e arabes-masculinos.
+- As quatro tabs usam todos os produtos correspondentes do catálogo ativo da loja (demo: biblioteca ativa), mesmo que estejam nos Destaques.
+- Cada seção tem seleção independente. Ao trocar, a faixa retorna ao início. Tab sem produtos mostra mensagem, sem voltar silenciosamente à anterior.
+- Categorias ocultas são respeitadas; atribuições explícitas são preservadas. Unissex aparece nas duas tabs quando classificado nas duas categorias. Produtos legados sem categoria usam reconhecimento de gênero e marca.
+- Ver todos os perfumes abre a categoria selecionada. Layout das tabs e carrossel de logos V21.19 preservados.
+- Não altera preços, estoques, banco de dados ou cadastro de produtos. Sem SQL e sem dependências adicionais.
+
+Validação: 157 testes Node passaram, incluindo novos testes de regressão de categorias e seleção. Não foi realizado build completo do Next.js nem teste com Supabase ou deploy em produção. Caso um produto esteja cadastrado na categoria errada, corrija-o no painel administrativo: a classificação explícita tem prioridade.
