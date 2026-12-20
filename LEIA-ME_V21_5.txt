@@ -1,0 +1,12 @@
+KATALOGOFACIL V21.5 — LOGO ÚNICA E EDITOR DA DEMONSTRAÇÃO
+Base: V21.4 CABECALHO LOGOS. Este ZIP é incremental; mantenha a pasta minhavitrine.
+1. Extraia na raiz do repositório e substitua os arquivos correspondentes.
+2. Faça commit e deploy na Vercel.
+3. Acesse Admin > Biblioteca visual > Loja de demonstração.
+4. Edite logo, tamanho, efeito do cabeçalho, cor principal, fundo, banners de PC/mobile e banner promocional. Salve.
+   Para banners próprios, desmarque 'Usar banners padrão da biblioteca'. Adicione até 6 itens, com PC 1920x700 e mobile 1080x810. A ordem pode ser alterada pelas setas.
+   Para ocultar o banner principal, desmarque a opção padrão e mantenha a lista vazia.
+5. Teste /demo no topo e após rolar, e confira uma loja de cliente.
+O cabeçalho usa a MESMA imagem: filtro CSS para branco no topo transparente, cor original após scroll (480 ms, respeita redução de movimento). Use PNG/WEBP com transparência; logos com fundo opaco podem formar bloco branco. As antigas logos alternativas deixam de ser utilizadas, sem excluir dados. A página comercial mantém logo própria e configuração independente. Lojas de clientes mantêm seus banners, logos e cores.
+Não é necessário novo SQL se a migração V21 já estiver aplicada. Os novos campos ficam no JSON existente de kf_landing_settings. Uploads usam a integração ImageKit existente. Não altera o domínio, usuários, catálogo de produtos ou pedidos.
+Validação local: 111 testes Node passaram; arquivos JS/JSX alterados analisados sem erros de sintaxe. Build Next.js e teste real do upload/deploy não realizados neste ambiente (dependências e credenciais de produção indisponíveis).

@@ -514,11 +514,9 @@
 .store.retail-v181 .mv-sticky-header.is-solid .bag-count{background:var(--accent);color:var(--accent-text);border-color:#fff}
 .store.retail-v181 .mv-sticky-header.is-transparent .bag-count{background:#fff;color:#241b30;border-color:transparent}
 .store.retail-v181 .kf25-logo-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:100%;max-width:245px;height:calc(58px * var(--logo-scale,1));min-width:0}
-.store.retail-v181 .retail-logo .kf25-logo-stack .storelogo{grid-area:1/1;display:block;width:100%;height:100%;max-height:calc(58px * var(--logo-scale,1));max-width:100%;object-fit:contain;object-position:left center;filter:none;transition:opacity var(--mv-header-transition)}
-.store.retail-v181 .kf25-logo-overlay{opacity:0;pointer-events:none}
-.store.retail-v181 .is-transparent .kf25-logo-normal{opacity:0}
-.store.retail-v181 .is-transparent .kf25-logo-overlay{opacity:1}
-.store.retail-v181 .retail-logo .kf25-logo-stack .kf25-white-fallback,.kf25-white-fallback{filter:brightness(0) invert(1)}
+.store.retail-v181 .retail-logo .kf25-logo-stack .storelogo{grid-area:1/1;display:block;width:100%;height:100%;max-height:calc(58px * var(--logo-scale,1));max-width:100%;object-fit:contain;object-position:left center;filter:brightness(1) invert(0);transition:filter var(--mv-header-transition)}
+.store.retail-v181 .is-transparent .retail-logo .kf25-logo-stack .storelogo{filter:brightness(0) invert(1)}
+.kf25-white-fallback{filter:brightness(0) invert(1)}
 @container(max-width:700px){.store.retail-v181 .kf25-logo-stack{height:calc(43px * var(--logo-scale,1));max-width:225px}.store.retail-v181 .retail-logo .kf25-logo-stack .storelogo{max-height:calc(43px * var(--logo-scale,1));object-position:center}}
 .kf25-logo-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0}.kf25-logo-previews>div{min-width:0}.kf25-preview-light,.kf25-preview-dark{display:grid;place-items:center;border-radius:10px;min-height:90px;padding:12px;overflow:hidden}.kf25-preview-light{background:#fff;color:#241b30;border:1px solid #e9e5ee}.kf25-preview-dark{background:linear-gradient(135deg,#24123a,#46305d);color:white}.kf25-logo-previews img{max-width:100%;width:auto;height:60px;object-fit:contain}.kf25-logo-settings{padding:14px;border:1px solid #e9e5ee;border-radius:12px;margin-block:14px}
 /* Softer contrast without forcing purple onto merchant palettes. */
@@ -527,3 +525,17 @@
 .store.kf-v20.mv18-demo .mv184-home-rail .mv184-home-card,.store.kf-v20.mv18-demo .mv191-card{border-color:var(--kf-line)}
 .store.kf-v20.mv18-demo .section-title{color:#24123a}.store.kf-v20.mv18-demo .see-all{color:#5b21b6}
 .store.kf-v20 .mv184-home-card .card-brand,.store.kf-v20 .mv191-brand{color:#4b5563}.store.kf-v20 .mv184-home-card .card-name,.store.kf-v20 .mv191-name{color:#211b29}
+
+/* V21.5: demo identity follows admin-selected palette. */
+.store.retail-v18.mv18-demo{--demo-champagne:var(--accent);--demo-soft:var(--store-bg);--demo-ink:color-mix(in srgb,var(--accent) 23%,#16121e)}
+.store.kf-v20.mv18-demo{--kf-home-bg:var(--store-bg);--kf-line:color-mix(in srgb,var(--accent) 14%,#e7e5e9)}
+.store.kf-v20.mv18-demo .section-title,.store.mv18-demo .categories button{color:var(--header-ink)}
+.store.kf-v20.mv18-demo .see-all{color:var(--header-ink)}
+.store.kf-v20.mv18-demo .mv184-card-price strong,.store.kf-v20.mv18-demo .mv191-price strong,.store.mv18-demo .mv18-price{color:var(--accent)}
+.store.mv18-demo .announcement,.store.retail-v18.mv18-demo>footer{background:var(--demo-ink);color:#fff}
+.store.mv18-demo .storebutton{background:var(--accent);color:var(--accent-text)}
+.store.mv18-demo .hero-dots button.selected,.store.mv18-demo .section-title::after{background:var(--accent)}
+.store.mv18-demo .mv13-tabs button[aria-pressed=true],.store.mv18-demo .categories button div{border-color:var(--accent)}
+.store.mv18-demo .mv17-benefit>svg{color:var(--accent)}
+.store.mv18-demo>footer .kf-credit{color:#fff}
+.kf26-banner-item{border:1px solid #e9e5ee;border-radius:12px;padding:14px;margin:12px 0}.kf26-banner-item .kf-admin-image img{max-height:160px;max-width:100%;object-fit:contain}.kf26-banner-item .line{flex-wrap:wrap}.kf26-demo-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.kf26-demo-colors input[type=color]{width:100%;min-height:42px}
