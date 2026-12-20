@@ -102,3 +102,10 @@ Atualização visual de `/demo`, `/[slug]` e do editor visual (mesmo componente 
 Tamanhos sugeridos: hero desktop 1920×700, mobile 1080×810; categoria 1080×1080; promocional 1080×540; marca 600×300; logo 1080×400; favicon 512×512; compartilhamento 1200×630; placeholder 1080×1080. Upload JPG/PNG/WEBP até 3 MB; conversão automática WEBP qualidade 90. A biblioteca usa o ImageKit existente e as imagens próprias são armazenadas por loja.
 
 Validação local: testes `npm test` (34 testes); análise sintática dos arquivos JS/JSX. Não houve build Next.js completo, upload real ao ImageKit nem migração/deploy em produção neste ambiente.
+
+## V21 — Página comercial Katalogo Fácil
+- Landing em `/` com mockup responsivo, produtos reais quando a biblioteca está disponível, demonstração incorporada sob demanda, benefícios, comparação, planos mensais e FAQ.
+- Execute `supabase/20261220_katalogofacil_landing.sql` uma vez para habilitar a edição em Admin > Biblioteca visual > Página comercial. Sem a migração, a landing usa os valores padrão; a edição fica indisponível.
+- Informe o WhatsApp comercial para ativar os botões de contratação e atendimento. Sem número, os CTAs abrem a demonstração. Preços padrão: R$ 19,90 e R$ 29,90/mês, conforme os planos existentes. Alterar os preços na landing não modifica as assinaturas, cobranças ou rótulos históricos do painel.
+- Cadastre somente lojas e depoimentos reais/autorizados; as seções permanecem ocultas até serem preenchidas. Imagens de mockup e painel podem ser enviadas pelo ImageKit ou por URL HTTPS. Sem imagens próprias, a página exibe prévias ilustrativas identificadas como tal.
+- Vitrines dos clientes e `/demo` mantêm o layout e os filtros da V20; a nova página incorpora `/demo` sem duplicar a implementação da loja.

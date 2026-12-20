@@ -1,0 +1,10 @@
+KATALOGO FÁCIL V21 — NOVA LANDING PAGE
+Atualização incremental sobre V20. Mantenha a pasta minhavitrine como Root Directory da Vercel.
+1. Faça backup do main atual.
+2. No Supabase > SQL Editor, execute o arquivo minhavitrine/supabase/20261220_katalogofacil_landing.sql. Ele apenas adiciona uma tabela de configuração comercial. Não altera lojas, logins, produtos ou pedidos.
+3. Extraia o ZIP na raiz do repositório, substituindo apenas os arquivos correspondentes da pasta minhavitrine. Commit e deploy na Vercel.
+4. Acesse /admin > Biblioteca visual > Página comercial, informe o WhatsApp comercial, confira os preços e salve. Sem WhatsApp, os botões encaminham para a demonstração.
+5. Adicione prints reais do painel/mockup, portfólio e depoimentos com autorização. Sem eles, os mockups são ilustrativos e as seções de clientes ficam ocultas.
+6. Teste /, /demo, /painel, /admin e uma loja real. A demonstração incorporada é carregada quando o visitante clicar.
+Não é necessário alterar DNS, ImageKit ou credenciais. O SQL é obrigatório apenas para editar/publicar configurações da landing; sem ele a landing funciona com padrões.
+Validação: 102 testes Node passaram; sintaxe JS/JSX e CSS conferida; prévia estática renderizada em 1440, 390 e 320 px sem rolagem horizontal. Não foi realizado build Next.js com dependências reais nem teste integrado com Supabase/Vercel.

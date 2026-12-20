@@ -2,7 +2,7 @@ export function panelGroups(admin){return admin?[
  {id:'overview',label:'Início',items:[['overview','Visão geral']]},
  {id:'stores',label:'Minhas lojas',items:[['stores','Lojas e assinaturas']]},
  {id:'catalog_list',label:'Catálogo de perfumes',items:[['catalog_list','Perfumes cadastrados'],['catalog_admin','Cadastrar perfume'],['import_admin','Importar produtos']]},
- {id:'visual_admin',label:'Biblioteca visual',items:[['visual_admin','Banners e imagens']]},
+ {id:'visual_admin',label:'Biblioteca visual',items:[['visual_admin','Banners e imagens'],['landing_admin','Página comercial']]},
  {id:'orders',label:'Pedidos',items:[['orders','Central de pedidos']]},
  {id:'merchant_ai',label:'Assistente de IA',items:[['merchant_ai','Assistente da loja'],['ai','IA administrativa']]},
  {id:'settings',label:'Configurar loja',items:[['settings','Editor visual'],['library','Adicionar perfumes'],['listings','Produtos publicados']]}
