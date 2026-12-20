@@ -19,3 +19,5 @@ count=0;globalThis.fetch=async()=>++count===1?response(200,{access_token:'token'
 });
 
 test("benefícios são aceitos e validados pelo servidor",()=>{const b={id:"custom",icon:"gem",title:"Seleção especial",subtitle:"Descubra mais",visible:false};assert.deepEqual(safeSettings({benefits:[b]}),{benefits:[b]});assert.deepEqual(safeSettings({benefits:[]}),{benefits:[]});assert.throws(()=>safeSettings({benefits:[{...b,icon:"invalid"}]}));});
+
+test('merchant header settings persist and reject unsafe logo URL',()=>{assert.deepEqual(safeSettings({logo_overlay:'https://example.com/white.webp',header_transparent:false}),{logo_overlay:'https://example.com/white.webp',header_transparent:false});assert.throws(()=>safeSettings({logo_overlay:'javascript:alert(1)'}));});

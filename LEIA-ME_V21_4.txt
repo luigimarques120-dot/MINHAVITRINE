@@ -1,0 +1,10 @@
+KATALOGOFACIL V21.4 — CABEÇALHO E LOGOS
+Base: V21.3 instalada.
+Extraia na raiz do repositório, mantendo a pasta minhavitrine, substitua os arquivos e faça commit/deploy.
+Sem novo SQL: usa stores.settings e kf_landing_settings.config (migração V21 já aplicada).
+Admin > Biblioteca visual > Página comercial > Loja de demonstração: logo normal, logo clara, efeito e tamanho. A logo institucional permanece separada.
+Lojista > Personalizar loja > Identidade: logo normal, logo clara opcional, tamanho e ativação do efeito.
+A transparência só aparece no topo da home se o banner for a primeira seção visível. Depois da rolagem, busca, produto e menu aberto usam fundo branco.
+Use PNG/WEBP com transparência; o filtro branco automático é uma silhueta, não uma reconstrução da marca.
+A logo normal da demo é a imagem enviada nesta conversa, otimizada em WEBP. A versão clara padrão reaproveita o arquivo V21.3.
+108 testes Node aprovados. Sintaxe JS/JSX/CSS conferida; compilação Next.js e teste de upload em produção pendentes.

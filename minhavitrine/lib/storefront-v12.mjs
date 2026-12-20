@@ -1,6 +1,6 @@
 // Shared storefront presentation helpers. No database changes.
-export function canOverlayHeader(sections,banners,showProducts){
-  return !showProducts && Boolean(banners?.length) && sections?.find(x=>x.visible!==false)?.id==='banners';
+export function canOverlayHeader(sections,banners,showProducts,enabled=true){
+  return enabled!==false && !showProducts && Boolean(banners?.length) && sections?.find(x=>x.visible!==false)?.id==='banners';
 }
 export function cartQuantity(current,delta,stock){
   const next=Math.max(0,Math.trunc(Number(current)||0)+Math.trunc(Number(delta)||0));

@@ -14,3 +14,5 @@ test('header uses stable scroll thresholds in both directions',()=>{
  assert.equal(headerIsSolid(true,13),true);assert.equal(headerIsSolid(true,12),false);
  assert.equal(headerIsSolid(true,-5),false);
 });
+
+test('header overlay can be disabled explicitly',()=>{assert.equal(canOverlayHeader([{id:'banners',visible:true}],[{image:'a'}],false,false),false);assert.equal(canOverlayHeader([{id:'banners',visible:true}],[{image:'a'}],false,true),true);});

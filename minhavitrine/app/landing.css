@@ -44,3 +44,7 @@
 .kf21 .kf21-cta .kf-btn{background:#7c3aed;border-color:#7c3aed;color:#fff}
 .kf21 .kf21-cta .kf-btn:hover{background:#6d28d9}
 @media(max-width:760px){.kf21 .kf21-footer .kf21-brand-dark img{width:180px;height:48px}.kf21 .kf21-mini-top img{height:18px}.kf21 .kf21-mini-phone .kf21-mini-top img{height:13px}}
+
+/* V21.4 — preview matches the new white demo header; commercial header stays dark. */
+.kf21 .kf21-mini-top{background:#fff;color:#24123a;border:1px solid #e9e1f7}
+.kf21 .kf21-hero{background:radial-gradient(ellipse at 83% 40%,#eee5ff 0%,transparent 56%),#faf8ff}
