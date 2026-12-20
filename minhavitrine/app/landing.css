@@ -48,3 +48,22 @@
 /* V21.4 — preview matches the new white demo header; commercial header stays dark. */
 .kf21 .kf21-mini-top{background:#fff;color:#24123a;border:1px solid #e9e1f7}
 .kf21 .kf21-hero{background:radial-gradient(ellipse at 83% 40%,#eee5ff 0%,transparent 56%),#faf8ff}
+
+/* V21.6 — black/violet brand on light surfaces; scoped to the sales page. */
+.kf21{--green:#7627d9;--green-dark:#21102f;--gold:#862de8;--ink:#21102f;--muted:#625b6b;--line:#e9e3f0;--cream:#f8f5fc}
+.kf21 .kf21-header{background:#fffffffa;border-bottom:1px solid #ece7f2;backdrop-filter:blur(12px)}
+.kf21 .kf21-header .kf21-brand-dark img{width:238px;height:62px;object-fit:contain;object-position:left center}
+.kf21 .kf21-header .kf21-nav nav a,.kf21 .kf21-header .kf21-login{color:#241632}
+.kf21 .kf21-header .kf21-nav nav a:hover,.kf21 .kf21-header .kf21-login:hover{color:#6d28d9}
+.kf21 .kf21-header a:focus-visible{outline-color:#7c3aed}
+.kf21 .kf21-header .kf-btn-primary{background:#7627d9;border-color:#7627d9}
+.kf21 .kf21-hero{background:radial-gradient(ellipse at 82% 40%,#eee3ff 0%,transparent 52%),#fcfaff}
+.kf21 .kf21-hero h1{color:#21102f}.kf21 .kf21-hero h2{color:#7627d9}
+.kf21 .kf21-benefit{border-color:#e9e3f0;box-shadow:0 5px 20px #21102f09}
+.kf21 .kf21-footer{background:#fff;color:#625b6b;border-top:1px solid #e9e3f0}
+.kf21 .kf21-footer p,.kf21 .kf21-footer a,.kf21 .kf21-footer small{color:#625b6b}
+.kf21 .kf21-footer a:hover{color:#6d28d9}.kf21 .kf21-footer small{border-color:#e9e3f0}
+.kf21 .kf21-cta{background:linear-gradient(120deg,#21102f,#35145c)}
+.kf-admin-logo-preview{background:#fff;border:1px solid #e9e3f0}
+@media(max-width:1050px){.kf21 .kf21-header .kf21-brand-dark img{width:210px}}
+@media(max-width:760px){.kf21 .kf21-header .kf21-brand-dark img{width:clamp(140px,46vw,185px);height:48px}.kf21 .kf21-nav{min-height:66px}}

@@ -1,0 +1,8 @@
+KATALOGOFACIL V21.6 — Atualização incremental sobre V21.5
+
+Extraia na raiz do repositório, substituindo apenas os arquivos correspondentes em minhavitrine/.
+Não é necessário novo SQL (migração da V21 deve estar aplicada).
+A logo já cadastrada em Página comercial passa a ser também a logo da demo. Ambos os editores alteram a mesma configuração. A antiga logo exclusiva da demo fica armazenada, mas deixa de ser utilizada. A versão padrão agora é preta e roxa, em WEBP.
+Cabeçalho e rodapé da landing page brancos, botões roxos, chamada final escura. Na demo, preserva-se a transparência e o filtro branco da V21.5; apenas a logo do rodapé ganha uma base branca para contraste.
+As configurações dos clientes, banners da demo, produtos e preços não são alterados.
+Validação local: npm test, 112 testes aprovados. Build Next.js, aparência em navegador e integração em produção não verificados neste ambiente.
