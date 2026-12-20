@@ -311,3 +311,51 @@
 .retail-v181 .mv-sticky-header .bag-count{transition:color var(--mv-header-transition),background-color var(--mv-header-transition),border-color var(--mv-header-transition)}
 .retail-v181 .mv-sticky-header .retail-logo img{transition:filter var(--mv-header-transition)}
 @media(prefers-reduced-motion:reduce){.retail-v181 .retail-header.mv-sticky-header{--mv-header-transition:0ms linear}}
+
+
+/* V18.3 — categorias refinadas + vitrine premium na home */
+.store.retail-v18 .categories{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(138px,1fr);gap:18px;overflow:auto;padding:4px 2px 2px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.store.retail-v18 .categories::-webkit-scrollbar{display:none}
+.store.retail-v18 .categories button{gap:12px;align-items:start;scroll-snap-align:start}
+.store.retail-v18 .categories button div{width:min(28vw,144px);height:min(28vw,144px);margin-inline:auto;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#f5f1ea,#ece4d7);box-shadow:inset 0 0 0 1px #ece4d9}
+.store.retail-v18 .categories button img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .35s ease}
+.store.retail-v18 .categories button:hover img{transform:scale(1.06)}
+.store.retail-v18 .categories button span:last-child{font-size:14px;font-weight:500;line-height:1.35;min-height:2.8em;display:grid;place-items:start center;text-align:center;text-wrap:balance}
+.store.retail-v18 .category-hint{display:none}
+@container(min-width:701px){
+  .store.retail-v18 .categories{grid-auto-columns:minmax(164px,1fr);gap:24px;justify-content:space-between}
+  .store.retail-v18 .categories button div{width:164px;height:164px}
+  .store.retail-v18 .categories button span:last-child{font-size:15px;min-height:2.7em}
+}
+
+.store.retail-v18 .category-shelves{display:grid;gap:34px}
+.store.retail-v18 .mv13-gender-shelf{padding-top:8px}
+.store.retail-v18 .mv13-gender-shelf .rail-wrap{position:relative}
+.store.retail-v18 .mv13-gender-shelf .shelf-rail{gap:18px;scroll-snap-type:x mandatory;padding:0 2px 4px}
+.store.retail-v18 .mv13-gender-shelf .shelfcard{background:#fff;border:1px solid #ebe7e1;border-radius:6px;box-shadow:0 8px 20px rgba(17,17,17,.04);overflow:hidden}
+.store.retail-v18 .mv13-gender-shelf .shelfcard .photo{background:#fff;aspect-ratio:1/1;padding:22px;align-items:center}
+.store.retail-v18 .mv13-gender-shelf .shelfcard .photo img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+.store.retail-v18 .mv13-gender-shelf .shelfcard:hover .photo img{transform:scale(1.03)}
+.store.retail-v18 .mv13-gender-shelf .card-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:16px 16px 18px;align-items:start}
+.store.retail-v18 .mv13-gender-shelf .card-copy>*{grid-column:1/-1}
+.store.retail-v18 .mv13-gender-shelf .card-brand{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2b2b2b}
+.store.retail-v18 .mv13-gender-shelf .card-name{font-size:15px;line-height:1.42;min-height:2.9em;color:#2a2a2a}
+.store.retail-v18 .mv13-gender-shelf .card-copy>small:not(.card-brand){font-size:12px;line-height:1.45;color:#717171}
+.store.retail-v18 .mv13-gender-shelf .card-copy select{min-height:42px;font-size:13px;border:1px solid #e4dfd7;border-radius:4px;background:#fff}
+.store.retail-v18 .mv13-gender-shelf .card-copy:has(.card-price) .card-price{grid-column:1;grid-row:5;font-size:18px;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#141414;margin-top:2px}
+.store.retail-v18 .mv13-gender-shelf .card-copy:has(.card-price) .mv13-card-bag{grid-column:2;grid-row:5;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:4px;background:#09105b;color:#fff;align-self:end}
+.store.retail-v18 .mv13-gender-shelf .card-copy:has(.card-price) .mv13-card-bag:hover{filter:brightness(1.08)}
+.store.retail-v18 .mv13-gender-shelf .rail-arrow{width:42px;height:42px;border-radius:999px;background:#fff;color:#212121;border:1px solid #e9e4dd;box-shadow:0 6px 16px rgba(17,17,17,.08)}
+.store.retail-v18 .mv13-gender-shelf .mv13-swipe-hint{display:none}
+.store.retail-v18 .mv13-tabs{margin-bottom:16px}
+.store.retail-v18 .mv13-tabs button{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+@container(max-width:700px){
+  .store.retail-v18 .categories{grid-auto-columns:calc((100% - 24px)/3);gap:12px}
+  .store.retail-v18 .categories button div{width:min(28vw,108px);height:min(28vw,108px)}
+  .store.retail-v18 .categories button span:last-child{font-size:12px;min-height:2.9em}
+  .store.retail-v18 .mv13-gender-shelf .shelf-rail{grid-auto-columns:100%;gap:14px}
+  .store.retail-v18 .mv13-gender-shelf .shelfcard .photo{padding:20px;max-height:none}
+  .store.retail-v18 .mv13-gender-shelf .card-copy{padding:15px 15px 16px}
+  .store.retail-v18 .mv13-gender-shelf .card-name{font-size:16px;min-height:0}
+  .store.retail-v18 .mv13-gender-shelf .card-copy:has(.card-price) .card-price{font-size:17px}
+}
