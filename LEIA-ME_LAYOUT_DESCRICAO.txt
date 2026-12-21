@@ -1,0 +1,10 @@
+KATALOGOFÁCIL — LAYOUT DA DESCRIÇÃO DOS PRODUTOS
+
+1. Extraia este ZIP. Envie os arquivos das pastas lib e minhavitrine/lib para os mesmos caminhos no GitHub. As duas estruturas estão presentes no MAIN original; a versão de produção usa minhavitrine.
+2. Os dois arquivos de testes em minhavitrine/tests podem ser enviados também (não são necessários em produção). Não envie o ZIP compactado como substituto dos arquivos.
+3. Aguarde o deploy da Vercel terminar e recarregue a página de um produto, inclusive /demo/produto/..., usando Ctrl+F5.
+4. Nenhum SQL, alteração de variáveis de ambiente ou crédito da OpenAI é necessário.
+
+A apresentação usa os textos já disponíveis: ficha publicada ou descrição original, imagens registradas na biblioteca, até seis notas, pirâmide quando explícita e características disponíveis. Formata títulos repetidos reconhecíveis, separadores e parágrafos; não reescreve nem grava o texto no banco. Notas sem imagem podem aparecer como texto. Não altera preços, estoques, painel, CSS principal ou assistente. Estilos isolados em módulo CSS.
+
+Validação local: 18/18 testes específicos; suíte completa 264/265, com falha no teste existente header-logo-v219 (fora da área alterada). CSV histórico de 909 IDs processado sem exceções; não equivale a revisão editorial individual. Build Next.js, teste visual real e deploy não realizados.

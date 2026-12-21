@@ -1,16 +1,13 @@
 'use client';
-import FragranceSection,{FragranceVisuals} from './fragrance-section';
+import FragranceSection from './fragrance-section';
 import {useRef,useState} from 'react';
 import {gallery,publicName} from './storefront-view.mjs';
-import {descriptionSections} from './product-page.mjs';
 
 function Icon({name,size=22}){return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{name==='bag'?<><rect x="4.5" y="7" width="15" height="15" rx="1.8"/><path d="M9 10V5a3 3 0 0 1 6 0v5"/></>:name==='share'?<><path d="M12 15V3m-4 4 4-4 4 4M5 11v9h14v-9"/></>:name==='zoom'?<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></>:name==='left'?<path d="m15 18-6-6 6-6"/>:name==='right'?<path d="m9 18 6-6-6-6"/>:<path d="m6 6 12 12M18 6 6 18"/>}</svg>}
 export default function ProductDetailPage({p,r,pick,add,demo,preview,home,onPreviewHome,price,related}){
  const [photo,P]=useState(0),[zoom,Z]=useState(false),[shareStatus,SS]=useState('');
  const dialog=useRef(null),touch=useRef(null),zoomButton=useRef(null);
  const pics=gallery(p,r),name=publicName(p.name),current=pics.length?photo%pics.length:0;
- const sections=descriptionSections(p.description);
- const facts=[['Marca',p.brand],['Concentração',p.concentration],['Gênero',p.gender],['Volume',r.variants.volume_ml?`${r.variants.volume_ml} ml`:null]].filter(x=>x[1]&&!/^(não identificado|indefinido|desconhecido)$/i.test(String(x[1])));
  const multiple=pics.length>1;
  function move(delta){if(multiple)P(i=>(i+delta+pics.length)%pics.length);Z(false)}
  function selectPhoto(i){P(i);Z(false)}
@@ -41,9 +38,7 @@ export default function ProductDetailPage({p,r,pick,add,demo,preview,home,onPrev
    </div>
   </div>
   <section className="mv18-description">
-   <details className="mv185-accordion" open><summary>Descrição do produto <span aria-hidden="true"/></summary><div className="mv185-accordion-body">{!p.fragrance&&<FragranceVisuals visuals={p.fragrance_visual}/>}
-   {p.fragrance?<FragranceSection fragrance={p.fragrance}/>:sections.length?sections.map((s,i)=><div className="mv185-desc-section" key={i}>{s.title&&<h3>{s.title}</h3>}{s.blocks.map((b,j)=><p key={j}>{b}</p>)}</div>):<p>Descrição detalhada ainda não disponível.</p>}</div></details>
-   {facts.length>0&&<details className="mv185-accordion"><summary>Especificações <span aria-hidden="true"/></summary><div className="mv18-specs mv185-accordion-body"><dl>{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div></details>}
+   <details className="mv185-accordion" open><summary>Sobre a fragrância <span aria-hidden="true"/></summary><div className="mv185-accordion-body"><FragranceSection product={p} fragrance={p.fragrance} visuals={p.fragrance_visual} volume={r.variants.volume_ml}/></div></details>
   </section>
   {related}
   <dialog ref={dialog} className="mv185-photo-dialog" aria-label="Galeria ampliada" onClose={()=>Z(false)} onClick={e=>{if(e.target===e.currentTarget)closeZoom()}}>
