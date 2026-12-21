@@ -1,4 +1,5 @@
 import 'server-only';
+import {validateNewPassword} from './merchant-simple.mjs';
 import {merchantLoginEmail} from './merchant-login.mjs';
 import {announcementStyle} from './announcement-model.mjs';
 import {categoryLibraryPage} from './merchant-library-policy.mjs';
@@ -39,3 +40,11 @@ export async function allBrand(brand){let rows=[];for(let i=0;i<50;i++){let r=aw
 // Supabase Auth admin operations; service-role credentials never leave the backend.
 export async function createMerchantUser(email,password){const {url,key}=env();const headers={apikey:key,'Content-Type':'application/json'};if(!key.startsWith('sb_secret_'))headers.Authorization=`Bearer ${key}`;const r=await request(`${url}/auth/v1/admin/users`,{method:'POST',headers,body:JSON.stringify({email,password,email_confirm:true}),cache:'no-store'});if(!r.ok){let code;try{code=(await r.json()).error_code}catch{}if(['email_exists','user_already_exists'].includes(code)||r.status===409)throw Error('Este usuário ou e-mail já está em uso. Escolha outro acesso.');throw Error('Não foi possível criar o acesso. Confira o usuário, a política de senha e a configuração do Supabase.');}return r.json();}
 export async function deleteMerchantUser(id){const {url,key}=env();const headers={apikey:key};if(!key.startsWith('sb_secret_'))headers.Authorization=`Bearer ${key}`;const r=await request(`${url}/auth/v1/admin/users/${encodeURIComponent(id)}`,{method:'DELETE',headers,cache:'no-store'});if(!r.ok)throw Error('Falha ao remover conta pendente');}
+
+export async function changeOwnPassword(token,current,password){
+ validateNewPassword(current,password);const {url}=env();const headers={apikey:anon(),Authorization:`Bearer ${token}`};
+ const r=await request(`${url}/auth/v1/user`,{headers,cache:'no-store'});if(!r.ok)throw Error('Sessão inválida. Entre novamente.');const user=await r.json();if(!user.email)throw Error('Acesso sem identificador. Procure o suporte.');
+ let session;try{session=await login(user.email,current);}catch(e){if(e.code==='CREDENCIAIS')throw Error('Senha atual incorreta.');throw e;}
+ if(session.user?.id!==user.id||!session.access_token)throw Error('Não foi possível confirmar a conta.');
+ const updated=await request(`${url}/auth/v1/user`,{method:'PUT',headers:{apikey:anon(),Authorization:`Bearer ${session.access_token}`,'Content-Type':'application/json'},body:JSON.stringify({password}),cache:'no-store'});if(!updated.ok)throw Error('Não foi possível mudar a senha. Confira os requisitos de segurança ou procure o suporte.');return {message:'Senha alterada. Entre novamente.'};
+}

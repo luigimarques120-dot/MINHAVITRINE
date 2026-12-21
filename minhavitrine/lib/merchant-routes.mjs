@@ -7,7 +7,7 @@ export const setupSteps=[
  {id:'revisao',title:'Revise sua loja',description:'Confira a vitrine completa e compartilhe o endereço.',tab:'merchant_home'}
 ];
 export const editorPages={identity:'identidade',banners:'banners',contacts:'atendimento',announcements:'anuncios',sections:'secoes',categories:'categorias',featured:'destaques',brands:'marcas',benefits:'beneficios'};
-const paths={merchant_home:'',library:'catalogo',listings:'produtos',orders:'pedidos',merchant_ai:'assistente'};
+const paths={merchant_home:'',library:'catalogo',listings:'produtos',orders:'pedidos',merchant_ai:'assistente',account:'senha'};
 export function merchantPath(tab,editor='hub'){
  if(tab==='settings')return '/painel/visual'+(editorPages[editor]?'/'+editorPages[editor]:'');
  if(tab==='prices')return '/painel/precos';

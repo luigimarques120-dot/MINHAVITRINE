@@ -1,0 +1,7 @@
+'use client';
+import {useState} from 'react';
+export default function MerchantPassword({api,onChanged}){
+ const [current,C]=useState(''),[password,P]=useState(''),[confirm,F]=useState(''),[busy,B]=useState(false),[error,E]=useState(''),[show,S]=useState(false);
+ async function submit(e){e.preventDefault();E('');if(password!==confirm){E('As novas senhas não coincidem.');return;}B(true);try{await api('change_password',{current_password:current,new_password:password});C('');P('');F('');onChanged();}catch(e){E(e.message);}finally{B(false)}}
+ return <form className="panel kf251-password" onSubmit={submit}><h2>Mudar Senha</h2><label>Senha atual<input type={show?'text':'password'} autoComplete="current-password" required value={current} onChange={e=>C(e.target.value)}/></label><label>Nova senha<input type={show?'text':'password'} autoComplete="new-password" minLength={8} maxLength={72} required value={password} onChange={e=>P(e.target.value)}/></label><label>Confirmar nova senha<input type={show?'text':'password'} autoComplete="new-password" required value={confirm} onChange={e=>F(e.target.value)}/></label><label className="check"><input type="checkbox" checked={show} onChange={e=>S(e.target.checked)}/> Mostrar senhas</label>{error&&<p role="alert">{error}</p>}<button className="primary" disabled={busy||!current||password.length<8||!confirm}>{busy?'Salvando…':'Salvar nova senha'}</button><small>Após a alteração, entre novamente com a nova senha.</small></form>
+}

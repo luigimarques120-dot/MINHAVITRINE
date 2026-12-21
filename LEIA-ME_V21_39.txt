@@ -1,0 +1,10 @@
+KATALOGOFACIL V21.39 — Painel do lojista simplificado
+Base: V21.38. Extraia na raiz do repositório, substituindo os arquivos existentes, com Root Directory minhavitrine.
+
+Menu direto: Produtos e Preços, Sua Logo e Cores, Inserir Banners, Inserir WhatsApp e Instagram, Barra de Anúncios, Acompanhar Pedidos, Mudar Senha. Assistente de IA permanece na página inicial e tem rota própria.
+Produtos: seleção da biblioteca central, inclusão em lote, visibilidade e preço por volume; preço vazio = sob consulta. Preços por categoria e escolha de categorias disponíveis dentro de Produtos e Preços. Estoque existente preservado, sem campo extra na listagem simplificada.
+Banners próprios e galeria central mantidos. Imagens protegidas das categorias, marcas e produtos permanecem sob controle central.
+Senha: exige senha atual, nova senha e confirmação, usando Supabase Auth. Após salvar, a sessão local é encerrada e o usuário entra novamente.
+Páginas independentes e guia inicial preservados. Não há novo SQL nem dependências.
+
+Validação local: 227 testes Node passaram; sintaxe JS/JSX verificada com TypeScript. Testes de troca de senha usam respostas simuladas do Auth. Build Next.js, layout real no navegador e autenticação/alterações no Supabase de produção não validados.

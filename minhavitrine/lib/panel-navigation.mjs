@@ -8,10 +8,11 @@ export function panelGroups(admin){return admin?[
  {id:'settings',label:'Configurar loja',items:[['settings','Editor visual'],['library','Adicionar perfumes'],['listings','Produtos publicados']]}
 ]:[
  {id:'merchant_home',label:'Início',items:[['merchant_home','Visão geral']]},
- {id:'listings',label:'Meus produtos',items:[['listings','Produtos publicados'],['library','Adicionar perfumes']]},
- {id:'settings',label:'Personalizar loja',items:[['settings','Editor visual']]},
+ {id:'listings',label:'Produtos e Preços',items:[['listings','Produtos publicados'],['library','Adicionar perfumes']]},
+ {id:'settings',label:'Minha loja',items:[['settings','Editor visual']]},
  {id:'orders',label:'Pedidos',items:[['orders','Meus pedidos']]},
- {id:'merchant_ai',label:'Assistente de IA',items:[['merchant_ai','Assistente de IA']]}
+ {id:'merchant_ai',label:'Assistente de IA',items:[['merchant_ai','Assistente de IA']]},
+ {id:'account',label:'Mudar Senha',items:[['account','Mudar Senha']]}
 ]}
 export const currentGroup=(groups,tab)=>groups.find(g=>g.items.some(([id])=>id===tab));
 export const visualNames={hero:'Banners principais',category:'Categorias',promo:'Banners secundários',brand:'Logos de marcas',logo:'Logos de lojas',favicon:'Favicon',share:'Compartilhamento',placeholder:'Produto sem foto'};
