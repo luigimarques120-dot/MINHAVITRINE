@@ -1,37 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {announcementText,visibleAnnouncement,ANNOUNCEMENT_BAR_STYLE,DEFAULT_ANNOUNCEMENT} from '../lib/announcement-simple.mjs';
+import {announcementMessages,visibleAnnouncement,ANNOUNCEMENT_BAR_STYLE,ANNOUNCEMENT_INTERVAL,DEFAULT_ANNOUNCEMENT,DEFAULT_MESSAGES} from '../lib/announcement-simple.mjs';
 import {normalizeSettings} from '../lib/vitrine-config.mjs';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
-test('new stores and demo get the default enabled message',()=>{
- assert.equal(visibleAnnouncement(normalizeSettings({})),DEFAULT_ANNOUNCEMENT);
- assert.equal(visibleAnnouncement({whatsapp:'55'}),DEFAULT_ANNOUNCEMENT);
-});
-test('legacy store colors and rotation do not affect the universal style',()=>{
- const settings={announcements:['Minha oferta','Outra oferta'],announcement_style:{background:'#aa0000',text:'#000000',arrows:true,effect:'slide'}};
- assert.equal(visibleAnnouncement(normalizeSettings(settings)),'Minha oferta');
- assert.deepEqual(settings.announcements,['Minha oferta','Outra oferta']);
- assert.equal(ANNOUNCEMENT_BAR_STYLE.background,'#000000');
- assert.equal(ANNOUNCEMENT_BAR_STYLE.color,'#ffffff');
- assert.equal(ANNOUNCEMENT_BAR_STYLE.width,'100%');
- assert.equal(ANNOUNCEMENT_BAR_STYLE.minHeight,28);
-});
-test('existing hidden stores and empty messages stay hidden',()=>{
- assert.equal(visibleAnnouncement(normalizeSettings({announcement_visible:false})), '');
- for(const announcements of [[],[''],['  '],[null]]) assert.equal(visibleAnnouncement({announcements}), '');
- assert.equal(announcementText({announcements:['','Minha mensagem']}),'Minha mensagem');
-});
-test('editor and storefront share the fixed style without a carousel',()=>{
- const s=read('lib/storefront.js'), e=read('lib/announcement-editor.js');
- assert.match(s,/visibleAnnouncement\(s\)/);
- assert.match(s,/style=\{ANNOUNCEMENT_BAR_STYLE\}/);
- assert.doesNotMatch(s,/announceStyle|Anúncio anterior|Próximo anúncio/);
- assert.match(e,/style=\{ANNOUNCEMENT_BAR_STYLE\}/);
- assert.match(e,/update\('announcements',\[e.target.value\]\)/);
- assert.match(e,/update\('announcement_visible',e.target.checked\)/);
- assert.doesNotMatch(e,/type="color"|<select|<textarea/);
-});
-test('demo and customer pages share storefront',()=>{
- const s=read('app/[slug]/page.js'); assert.match(s,/slug==='demo'/); assert.match(s,/<Storefront/);
-});
+test('default rotates in new and existing default stores',()=>{assert.deepEqual(announcementMessages(normalizeSettings({})),[...DEFAULT_MESSAGES]);assert.equal(visibleAnnouncement({}),DEFAULT_ANNOUNCEMENT);assert.equal(ANNOUNCEMENT_INTERVAL,4000)});
+test('custom messages preserved; single custom stays static',()=>{assert.deepEqual(announcementMessages({announcements:['Minha oferta']}),['Minha oferta']);assert.deepEqual(announcementMessages({announcements:['A','B','A',' ']}),['A','B'])});
+test('disabled or empty stays hidden',()=>{assert.deepEqual(announcementMessages({announcement_visible:false}),[]);for(const announcements of [[],[''],[null]])assert.deepEqual(announcementMessages({announcements}),[])});
+test('black bar has no divider and uses an integrated sticky header',()=>{assert.equal(ANNOUNCEMENT_BAR_STYLE.background,'#000000');assert.equal(ANNOUNCEMENT_BAR_STYLE.color,'#ffffff');assert.match(ANNOUNCEMENT_BAR_STYLE.minHeight,/40px/);assert.equal(ANNOUNCEMENT_BAR_STYLE.borderBottom,0);const css=read('lib/announcement-bar.module.css');assert.match(css,/48px/);assert.match(css,/\.stack/);assert.match(css,/position:sticky;top:0/);assert.match(css,/position:relative!important;top:auto!important/);assert.match(css,/margin-bottom:calc\(-1 \* var\(--header-height/);assert.match(css,/prefers-reduced-motion/)});
+test('both the public storefront and preview use the shared integrated header and rotate upwards',()=>{const s=read('lib/storefront.js'),c=read('lib/announcement-bar.js'),e=read('lib/announcement-editor.js'),css=read('lib/announcement-bar.module.css');assert.match(s,/<div className=\{announcementStyles.stack\}><AnnouncementBar settings=\{s\}\/>/);assert.match(s,/<\/nav><\/div><\/div>\{menu&&<StoreMenuDrawer/);assert.match(c,/setInterval/);assert.match(c,/clearInterval/);assert.match(c,/prefers-reduced-motion/);assert.match(css,/translateY\(110%\)/);assert.match(css,/translateY\(-110%\)/);assert.match(e,/<AnnouncementBar settings=\{draft\} previewOnly/);assert.match(e,/slice\(0,6\)/);assert.match(read('app/[slug]/page.js'),/slug==='demo'/)});

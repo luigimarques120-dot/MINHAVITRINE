@@ -1,0 +1,21 @@
+KATALOGOFACIL — VITRINE PREMIUM: PRODUTO, TIPOGRAFIA E CABEÇALHO
+
+INSTALAÇÃO
+1. Extraia este ZIP e mantenha a estrutura das pastas app/, lib/ e minhavitrine/.
+2. Envie os arquivos para os caminhos correspondentes no GitHub, substituindo os existentes.
+3. Conclua o deploy na Vercel e atualize com Ctrl+F5.
+4. Confira uma loja real e /demo em celular e desktop: galeria, volumes, preço, sacola, link de marca, descrição, e rolagem com anúncios ligados/desligados.
+
+Base: MINHAVITRINE-main (10).zip, com os patches posteriores disponíveis nesta conversa.
+O diretório minhavitrine/ é a versão com páginas individuais de produto; a raiz antiga mantém o detalhe em gaveta, com controles visuais compatíveis.
+Não execute SQL. Não há alterações de preços, estoques, fotos, fichas ou pedidos no banco. O botão Comprar continua acionando a sacola existente. As cores do lojista permanecem; a barra de anúncios é preta e branca, sem linha de separação, com 40px no celular e 48px no desktop, alternando mensagens a cada 4s se houver mais de uma. Uma única mensagem personalizada permanece estática.
+A tipografia usa Montserrat e Inter. Se a fonte externa estiver indisponível, há fallback local do navegador.
+Não foram inseridos descontos fictícios, avaliações, favoritos, parcelamento ou Pix sem dados/funcionalidade correspondentes.
+
+VALIDAÇÃO LOCAL
+- Sintaxe JSX dos 5 arquivos principais: sem erros no parser TypeScript.
+- 269/270 testes da versão minhavitrine passaram; o teste anterior header-logo-v219 (condição de menu transparente) permanece com falha, fora do escopo.
+- Chromium: fixtures HTML/CSS com os mesmos seletores do código, 320/390/768/1280px para produto; cabeçalho em 390/1280px com/sem anúncios, rolagem normal/prévia e overlay da versão principal. Sem linha superior e com bloco sticky integrado. Estes testes não equivalem ao app Next.js completo.
+- Build Next.js, fontes externas, execução React e produção ainda não verificados neste ambiente.
+
+Nenhum arquivo de banco, do assistente ou CSS principal foi alterado por este pacote.

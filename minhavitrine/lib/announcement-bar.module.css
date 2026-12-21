@@ -1,0 +1,25 @@
+/* One sticky wrapper keeps the bar, logo, search and navigation together.
+   The overlay offsets only the menu height; the black bar remains in flow. */
+:global(.store) > .stack {
+  position:sticky;top:0;z-index:10;display:block;width:100%;margin:0;padding:0;border:0;box-shadow:none;
+}
+:global(.store.mv-header-overlay) > .stack {
+  margin-bottom:calc(-1 * var(--header-height,106px));
+}
+:global(.store) > .stack > :global(.retail-header) {
+  position:relative!important;top:auto!important;margin:0!important;border:0!important;box-shadow:none!important;z-index:1;
+}
+.bar {--kf-ann-min:40px;--kf-ann-font:13px;isolation:isolate;position:relative;overflow:hidden;z-index:2;}
+@media(min-width:701px){.bar{--kf-ann-min:48px;--kf-ann-font:14px}}
+@container(max-width:700px){.bar{--kf-ann-min:40px;--kf-ann-font:13px}}
+.attached,.sample {position:relative;border:0;box-shadow:none;}
+.track {display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:1200px;align-items:center;min-width:0;overflow:hidden;}
+.message {grid-area:1/1;opacity:0;visibility:hidden;overflow-wrap:anywhere;pointer-events:none;}
+.active {opacity:1;visibility:visible;transform:translateY(0);}
+.enter {animation:slideIn .48s cubic-bezier(.22,.61,.36,1) both;}
+.exit {visibility:visible;animation:slideOut .48s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes slideIn {from{opacity:0;transform:translateY(110%)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideOut {from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-110%)}}
+.bar .toggle {display:grid;place-items:center;width:100%;min-width:0;max-width:1200px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#fff;font:inherit;line-height:inherit;cursor:pointer;}
+.bar .toggle:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+@media(prefers-reduced-motion:reduce){.enter,.exit{animation:none;transform:none;}.exit{visibility:hidden;opacity:0;}}
