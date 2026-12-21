@@ -1,0 +1,10 @@
+KATALOGOFÁCIL V21.33 — PAINEL DO LOJISTA ESTILO APP
+Base: V21.32. Este ZIP contém somente arquivos novos e alterados.
+Instalação: extraia na raiz do repositório, mantendo a pasta minhavitrine, substitua os arquivos e faça o deploy. Root Directory na Vercel: minhavitrine.
+
+Início: prévia navegável da loja publicada, atalhos de personalização, banners, anúncios, produtos, pedidos e IA. A prévia usa os produtos e configurações da loja; permite navegar na home, categorias, busca e detalhes de perfumes. Compras são desativadas na prévia.
+Editor visual: alternar Editar loja / Ver prévia no celular. Desktop com controles e prévia lado a lado. A publicação continua explícita.
+Banners: escolha na galeria visual, filtre pelo nome, alterne PC/Mobile e selecione até 6 artes (limite total). As versões PC e mobile permanecem associadas. O botão Usar artes coloca a seleção no rascunho. Clique Publicar alterações para aplicar. O comportamento anterior de substituir o carrossel padrão ao escolher artes personalizadas é preservado.
+Anúncios: aba própria com até seis mensagens, modelos neutros, ordenação, cor de fundo/texto, intervalo, fade/deslizar/sem efeito e setas opcionais. Não inclui agendamento ou links de campanha.
+Sem SQL e sem novas dependências. Mantém os dados das lojas e o painel de administração. O editor de configuração da demo continua usando o fluxo administrativo existente.
+Validação: 191 testes automatizados aprovados; sintaxe JSX dos arquivos alterados validada; galeria conferida com HTML renderizado representativo em Chromium nas larguras 320/390/768/1280 px. Build Next.js completo, integração com Supabase/ImageKit e deploy em produção não realizados neste ambiente. A referência visual mais recente não estava disponível para inspeção; design baseado nas instruções textuais.
