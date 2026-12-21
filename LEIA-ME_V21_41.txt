@@ -1,0 +1,4 @@
+KATALOGOFÁCIL V21.41 — Marcas unificadas
+Base: V21.40. Extraia na raiz do repositório e substitua os arquivos em minhavitrine/.
+Carrossel único, sem tabs; internacionais primeiro, árabes depois. Ordem editorial de relevância, com demais marcas em ordem alfabética. Apenas logos cadastradas; categorias dos produtos têm prioridade para classificar. Mantidas rolagem manual, opção Ver todas e navegação por marca. Demo e lojas usam o mesmo componente.
+Sem SQL ou novas dependências. Build e deploy em produção não validados.
