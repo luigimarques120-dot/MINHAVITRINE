@@ -1,0 +1,17 @@
+KATALOGOFÁCIL — PADRÃO TIPOGRÁFICO MONTSERRAT + INTER
+
+Atualização incremental sobre o MAIN (10) com as atualizações anteriores recompostas, incluindo a barra de anúncios com movimento.
+
+INSTALAÇÃO
+1. Extraia este ZIP. Envie apenas os seis arquivos de código ao GitHub nas respectivas pastas, substituindo os existentes quando solicitado. Os dois arquivos typography.css são novos.
+2. Aguarde o deploy da Vercel e recarregue a página com Ctrl+F5.
+3. Confira a /demo, uma loja real, uma página de produto e o painel.
+
+Não é necessário SQL, créditos da API, nem alterar as configurações de cada loja.
+Montserrat: títulos das seções, navegação e barra de anúncios.
+Inter: nomes e preços de produtos, descrições, categorias, formulários, botões e painéis.
+A barra mantém o fundo preto, as mensagens, o movimento e as alturas da última atualização.
+As fontes são carregadas pelo Google Fonts (a app minhavitrine já possuía a importação); há fallback para fontes de sistema se indisponíveis. Não há arquivos de fontes neste ZIP.
+
+VALIDAÇÃO
+269/270 testes do projeto minhavitrine passaram. A falha já existente é a prévia mascarada do logotipo no admin. Verificação de estilos computados em Chromium: 14 elementos, 2 larguras (390 e 1280 px), nas duas estruturas do código. A verificação usa HTML representativo e desativa importações externas; não comprova o carregamento real das fontes, nem substitui build e deploy.

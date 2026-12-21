@@ -1,0 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap");
+/* KatalogoFácil — shared typography, loaded after legacy styles.
+   Restrict overrides to text properties: theme colors, spacing and layout stay intact. */
+:root {
+  --kf-font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kf-font-heading: Montserrat, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+body { font-family: var(--kf-font-body); }
+/* Older storefront generations declare their own font families. Override only typography. */
+.store, .store.retail-v8, .store.retail-v14, .store.retail-v15,
+.dashboard, .mv-app, .mv19-panel, .kf21, .login, .landing {
+  font-family: var(--kf-font-body) !important;
+}
+button, input, select, textarea { font-family: inherit; }
+.store :is(h1,h2,h3,.section-title,.hero-title,.retail-logo b,.storehead>b,.banner span,footer>b),
+.store :is(.mv185-accordion summary,.mv192-filter-group summary,.kf-fragrance h3),
+.kf21 :is(h1,h2,h3,.kf21-brand,.kf21-mini-banner span,.kf21-panel-welcome strong),
+.landing :is(h1,h2,h3) {
+  font-family: var(--kf-font-heading) !important;
+}
+.store :is(.section-title,.hero-copy h2,.mv191-heading h2,.mv192-filter-top h2,.mv-bag-head h2) {
+  font-weight: 600 !important;
+  letter-spacing: .005em !important;
+}
+.store :is(.retail-nav button,.retail-nav a,.storemenu button,.mobile-menu button,.mobile-drawer button,.kf-menu-row) {
+  font-family: var(--kf-font-heading) !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+}
+.store :is(.card-name,.card-brand,.categories button,.kf-category-item,.brand-grid button,.mv13-tabs button,.kf-brand-tabs button,.mv18-buy h1,.mv18-description,.mv185-accordion-body,.detail-description,.kf-fragrance,.benefit-copy p,.mv-bag-copy,.mv-bag-total,.mv18-price,.mv184-card-price,.mv191-price,.store-search input,.storebutton),
+.store :is(.mv18-buy h1,.mv184-home-card .card-name) {
+  font-family: var(--kf-font-body) !important;
+}
+.store :is(.card-name,.mv18-buy h1) {
+  font-weight: 500 !important;
+  letter-spacing: -.01em !important;
+}
+.store :is(.card-price,.mv184-card-price strong,.mv191-price strong,.mv18-price,.mv-bag-total strong) {
+  font-family: var(--kf-font-body) !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em !important;
+}
+.store :is(.mv185-accordion-body,.detail-description,.kf-fragrance) {
+  letter-spacing: normal;
+}
+.store :is(.storebutton,.mv191-buy,.mv18-buy-button,.primary) {
+  font-family: var(--kf-font-body) !important;
+  font-weight: 600 !important;
+}
+/* Legacy announcement fallback; the shared rotating component uses the same token. */
+.store .announcement { font-family: var(--kf-font-heading) !important; font-weight: 500 !important; }
