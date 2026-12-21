@@ -7,7 +7,7 @@ export async function createStoreWithOwner(input,{db,q,createUser,deleteUser},no
  const id=user?.id;
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||''))throw Error('Não foi possível confirmar a conta criada. Confira o Supabase Auth.');
  try{
-  const rows=await db('stores','POST',{name:v.name,slug:v.slug,owner_id:id,plan:v.plan,active:true,expires_at:v.expires_at,settings:{whatsapp:v.whatsapp,onboarding:{version:1,states:{},finished:false}}});
+  const rows=await db('stores','POST',{name:v.name,slug:v.slug,owner_id:id,plan:v.plan,active:true,expires_at:v.expires_at,settings:{whatsapp:v.whatsapp,onboarding:{version:2,states:{},finished:false}}});
   if(!rows?.[0]?.id)throw Error('Cadastro não confirmado');
   return rows[0];
  }catch{

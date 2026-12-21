@@ -1,0 +1,21 @@
+KATALOGOFACIL — PAINEL SIMPLIFICADO (3 ETAPAS)
+Base: MINHAVITRINE-main (10).zip
+
+INSTALAÇÃO
+1. Extraia o ZIP.
+2. No GitHub, atualize os arquivos nas respectivas pastas dentro de minhavitrine/. Não exclua outros arquivos e não crie uma pasta minhavitrine duplicada.
+3. Aguarde o deploy da Vercel e acesse /painel.
+4. Atualize o navegador (Ctrl+F5).
+Não há novo SQL nem migração de banco obrigatória. A configuração antiga é interpretada automaticamente; o formato novo é salvo ao concluir/pular uma etapa.
+
+MUDANÇAS
+- Painel inicial sempre acessível, sem redirecionamento obrigatório ao tutorial.
+- Configuração opcional: logo e cores; produtos e preços; WhatsApp e Instagram.
+- Produtos e preços compartilham a etapa, com abas para adicionar e ajustar valores.
+- Banners existentes/padrão são preservados e editáveis fora do guia. Não altera categorias, descrições, fotos, preços, dados de clientes ou estoques.
+- Links antigos do guia continuam funcionando. Guias completos antigos permanecem completos.
+- Atalhos em duas colunas e assistente de IA abaixo das ações essenciais.
+- Esta atualização atua no painel lojista de produção em minhavitrine/. Não altera o layout da vitrine nem /demo, e não substitui correções anteriores de imagens olfativas.
+
+VALIDAÇÃO
+237 testes: 236 aprovados; falha preexistente no teste do cabeçalho (confirmada no ZIP original). Sintaxe JS/JSX dos módulos alterados verificada. Não foi realizado build Next.js, teste visual no navegador, deploy ou acesso ao Supabase de produção.
