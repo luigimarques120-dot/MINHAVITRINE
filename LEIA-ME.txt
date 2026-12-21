@@ -1,19 +1,7 @@
-KATALOGOFACIL — CORRECAO DO UPLOAD EM MASSA DE NOTAS
+KATALOGOFACIL - Correcao de imagens olfativas
 
-Substitua os dois arquivos, mantendo os caminhos no GitHub:
-  lib/fragrance-admin.js
-  minhavitrine/lib/fragrance-admin.js (pasta usada no deploy)
-
-Base: V21.43 e patch de notas anterior. Nao altera assistente, SQL, produtos ou precos.
-Apos deploy bem-sucedido, recarregue o painel com Ctrl+F5.
-Admin > Biblioteca global > Biblioteca de imagens olfativas.
-Selecione varias imagens (Ctrl+A na pasta extraida do ZIP de imagens).
-Clique em Importar N imagens. A lista permite revisar os nomes antes de enviar.
-O upload envia cada arquivo separadamente, sem precisar selecionar um por vez.
-O sistema usa a rota de upload existente e ignora chaves ja cadastradas.
-Em caso de falhas, repita o lote; os sucessos anteriores serao ignorados.
-As imagens aparecem nas fichas publicadas com a mesma chave da nota.
-Nao precisa de SQL novo se as tabelas de fichas e imagens ja existem.
-Se o recurso nao aparecer, confirme que a Vercel implantou o commit novo e a pasta raiz correta.
-Validacao local: sintaxe JSX/JavaScript, compatibilidade dos nomes e rotas existentes.
-O deploy e upload real ao ImageKit nao foram executados.
+Base: MAIN V21.42 + importacao CSV V21.43. Inclui somente os arquivos relacionados a exibicao de notas na vitrine; nao altera os arquivos do assistente ou upload multiplo.
+Extraia e substitua os arquivos nos mesmos caminhos do GitHub, especialmente minhavitrine/ (Root Directory do deploy anterior). Nao troque arquivos de outras pastas. Nao ha SQL adicional se as tabelas olfativas ja estiverem instaladas.
+As imagens sao selecionadas pela ficha publicada ou, se ela nao existir, pelas notas identificadas na descricao publica existente. O texto original nao e alterado. Sem imagem cadastrada ou correspondencia, nenhuma imagem e inventada. Rascunhos nao sao publicados. Ate seis imagens.
+Depois do deploy, teste /demo e uma loja real em um perfume com notas explicitas e imagens cadastradas.
+Testes locais na pasta minhavitrine: 243/244 passaram, incluindo 6 testes novos. Falha preexistente: header-logo-v219. Sem build completo ou teste de integracao com Supabase/ImageKit/Vercel.

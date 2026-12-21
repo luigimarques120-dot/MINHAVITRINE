@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createNoteMatcher,publicFragrance} from '../lib/fragrance-model.mjs';
+import {readFileSync} from 'node:fs';
+const images=['cafe','baunilha','pimentapreta','bergamota','lavanda','cedro','tabaco','ambar','madeirassecas'].map((note_key,i)=>({note_key,label:['Café','Baunilha','Pimenta-preta','Bergamota','Lavanda','Cedro','Tabaco','Âmbar','Madeiras secas'][i],image:`https://example.com/${note_key}.webp`}));
+test('ficha publicada sem notas visuais usa a pirâmide e aliases',()=>{const p={description:'Texto original',top:['Pimenta do reino','Bergamota'],heart:['Grãos de café'],base:['Baunilha','Cedro']};const f=publicFragrance(p,images);assert.equal(f.description,p.description);assert.equal(f.visual.length,5);assert.equal(f.visual[2].image,images[0].image);});
+test('descrição pública existente recebe imagens sem mudar o texto',()=>{const m=createNoteMatcher(images);assert.deepEqual(m.visuals([], 'Notas de topo: bergamota. O coração combina lavanda e café. Base: baunilha.').map(x=>x.label),['Bergamota','Lavanda','Café','Baunilha']);});
+test('não inventa imagens, não confunde parte de palavra e limita a seis',()=>{const m=createNoteMatcher(images);assert.deepEqual(m.visuals([], 'Cafeteria e embalagem. Aroma de lavandaria.'),[]);assert.equal(m.visuals(images.map(x=>x.label)).length,6);assert.deepEqual(m.visuals(['Almíscar']),[]);});
+test('prioriza notas visuais existentes, completa com pirâmide',()=>{const f=publicFragrance({description:'Original',visual:['Tabaco','Âmbar'],top:['Bergamota'],heart:['Café'],base:['Baunilha']},images);assert.deepEqual(f.visual.map(x=>x.label),['Tabaco','Âmbar','Bergamota','Café','Baunilha']);});
+test('rota pública mantém rascunhos privados e fallback separado da descrição',()=>{const server=readFileSync(new URL('../lib/fragrance-server.js',import.meta.url),'utf8');assert.match(server,/published=eq.true/);assert.match(server,/fragrance_visual:matcher.visuals\(\[\],p.description\)/);const page=readFileSync(new URL('../lib/product-detail-page.js',import.meta.url),'utf8');assert.match(page,/!p.fragrance&&<FragranceVisuals visuals=\{p.fragrance_visual\}/);assert.match(page,/descriptionSections\(p.description\)/);});
+
+test('ficha com nota sem imagem completa com notas da descrição pública',()=>{const f=publicFragrance({description:'Notas de fundo: baunilha. Notas de coração: café.',visual:['Almíscar']},images);assert.deepEqual(f.visual.filter(x=>x.image).map(x=>x.label),['Baunilha','Café']);});
