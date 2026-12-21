@@ -1,0 +1,5 @@
+KATALOGOFACIL V21.37 — Painel minimalista
+Base: V21.36.1 (rotas convencionais).
+Extraia na raiz do repositorio GitHub e substitua somente os arquivos correspondentes dentro de minhavitrine/. Root Directory na Vercel: minhavitrine.
+Alteracoes: inicio do lojista compacto, status e vencimento juntos, progresso do guia, ferramentas em lista no desktop e grade no mobile, previa navegavel com ampliacao e seletor de dispositivo. Rotas independentes, autenticacao, dados, galeria e fluxo de configuracao existentes preservados. Sem SQL e sem dependencias novas.
+Verificacao: 214 testes Node aprovados; sintaxe JSX dos componentes alterados conferida pelo TypeScript; layout conferido no Chromium (320, 390, 768, 1024, 1440 px) usando HTML renderizado do Dashboard com dados e previa simulados. Build Next.js, dialogo interativo e integracao real em producao nao validados.
