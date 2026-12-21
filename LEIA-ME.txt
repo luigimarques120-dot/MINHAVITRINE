@@ -1,0 +1,19 @@
+KATALOGOFACIL — CORRECAO DO UPLOAD EM MASSA DE NOTAS
+
+Substitua os dois arquivos, mantendo os caminhos no GitHub:
+  lib/fragrance-admin.js
+  minhavitrine/lib/fragrance-admin.js (pasta usada no deploy)
+
+Base: V21.43 e patch de notas anterior. Nao altera assistente, SQL, produtos ou precos.
+Apos deploy bem-sucedido, recarregue o painel com Ctrl+F5.
+Admin > Biblioteca global > Biblioteca de imagens olfativas.
+Selecione varias imagens (Ctrl+A na pasta extraida do ZIP de imagens).
+Clique em Importar N imagens. A lista permite revisar os nomes antes de enviar.
+O upload envia cada arquivo separadamente, sem precisar selecionar um por vez.
+O sistema usa a rota de upload existente e ignora chaves ja cadastradas.
+Em caso de falhas, repita o lote; os sucessos anteriores serao ignorados.
+As imagens aparecem nas fichas publicadas com a mesma chave da nota.
+Nao precisa de SQL novo se as tabelas de fichas e imagens ja existem.
+Se o recurso nao aparecer, confirme que a Vercel implantou o commit novo e a pasta raiz correta.
+Validacao local: sintaxe JSX/JavaScript, compatibilidade dos nomes e rotas existentes.
+O deploy e upload real ao ImageKit nao foram executados.
