@@ -1,0 +1,33 @@
+KATALOGOFACIL — ASSISTENTE GRATUITO (INTERPRETAÇÃO DIRETA)
+Base: MINHAVITRINE-main (10).zip, pasta de produção minhavitrine/.
+
+INSTALAÇÃO
+1. Extraia este ZIP.
+2. No GitHub, substitua os quatro arquivos nas respectivas pastas dentro de minhavitrine/. Não substitua o MAIN inteiro e não sobrescreva os demais arquivos.
+3. Após o deploy, pressione Ctrl+F5 no painel do lojista.
+4. Teste os comandos abaixo e confira a prévia antes de confirmar.
+Não há SQL novo: usa a RPC mv_apply_merchant_ai e as tabelas já instaladas do assistente.
+
+EXEMPLOS SEM API
+Asad tradicional 100ml - R$ 189,90
+QUERO ASAD 100ML POR 189,90
+Altere o preço do Asad 100 ml para R$ 179,90
+Defina o estoque do Asad 100 ml para 10
+Oculte o Asad 100ml
+Restaure o Asad 100ml
+Adicione todos os perfumes da Lattafa
+Aumente todos os preços em 10%
+Reduza todos os preços em 10%
+Aumente todos os árabes em 10%
+Oculte os preços de todos os produtos
+
+COMPORTAMENTO
+- Listas simples de nomes e preços incluem/reativam perfumes e definem preços. Comandos explícitos de alteração de preço só alteram itens ativos da loja.
+- Estoque é quantidade absoluta; não soma unidades. Nomes com erros de digitação geram sugestões, nunca seleção automática incerta.
+- Limites preservados: 100 comandos, 500 volumes e 6000 caracteres por prévia; divida listas maiores.
+- Produtos arquivados não são elegíveis. Versões diferentes não são substituídas por correspondências parciais. Ambiguidades pedem nome mais específico.
+- Cada loja tem sua própria prévia, seus preços e estoque. Apenas a leitura pública simultânea do catálogo pode ser compartilhada dentro da mesma instância Vercel; não há cache persistente. Confirmação continua em uma única chamada RPC, que valida snapshots, loja e prévia de uso único.
+- Comandos fora da gramática direta podem usar a IA opcional se a chave estiver configurada; sem chave/saldo, use os exemplos diretos. A interpretação direta não cobra API OpenAI.
+
+VALIDAÇÃO
+24/24 testes do assistente. Simulação local de 20 lojas independentes com 100 alterações cada (2000 alterações), sem gravação no banco. Suíte do MAIN base: 247/248; falha preexistente no teste do cabeçalho header-logo-v219. Não houve teste de carga HTTP simultânea, build Next.js, deploy nem acesso ao Supabase de produção. O desempenho real depende da infraestrutura e precisa ser medido antes de assegurar capacidade concorrente.
