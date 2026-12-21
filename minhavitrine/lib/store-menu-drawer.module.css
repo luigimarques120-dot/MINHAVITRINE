@@ -1,0 +1,64 @@
+/* V21.32 — scoped to the actual drawer, independent of the global CSS order. */
+.drawer[data-kf-menu-version="21.32"] {
+  width: min(90vw, 420px) !important;
+  font-family: inherit;
+  color: #202020;
+}
+.drawer[data-kf-menu-version="21.32"] .head {
+  min-height: 64px;
+  padding-inline: 22px;
+  box-shadow: 0 2px 4px #00000012;
+  z-index: 1;
+}
+.drawer[data-kf-menu-version="21.32"] .nav {
+  padding: 8px 24px 14px;
+}
+.drawer[data-kf-menu-version="21.32"] .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px !important;
+  padding: 16px 0;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 17px !important;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid #dedee2;
+  color: #222;
+  background: transparent;
+  text-align: left;
+  box-shadow: none;
+}
+.drawer[data-kf-menu-version="21.32"] .row > span {
+  min-width: 0;
+  font: inherit !important;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  overflow-wrap: break-word;
+}
+.drawer[data-kf-menu-version="21.32"] .row > svg {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  color: #333;
+}
+.drawer[data-kf-menu-version="21.32"] .nav[aria-label="Navegação principal"] > .row:nth-child(2) { font-weight: 700; }
+.drawer[data-kf-menu-version="21.32"] .row:last-child { border-bottom: 0; }
+.drawer[data-kf-menu-version="21.32"] .row:hover,
+.drawer[data-kf-menu-version="21.32"] .row:focus-visible { color: var(--accent, #6d28d9); }
+.drawer[data-kf-menu-version="21.32"] .row:focus-visible,
+.drawer[data-kf-menu-version="21.32"] .back:focus-visible { outline: 2px solid var(--accent, #6d28d9); outline-offset: 2px; }
+.drawer[data-kf-menu-version="21.32"] .back { font-size: 16px; min-height: 48px; }
+.drawer[data-kf-menu-version="21.32"] .heading { font-size: 19px; margin: 8px 0 12px; }
+.drawer[data-kf-menu-version="21.32"] .support { padding: 20px 24px 24px; background: #f5f5f5; }
+.drawer[data-kf-menu-version="21.32"] .support h2 { font-size: 13px; }
+@media (max-width: 360px) {
+  .drawer[data-kf-menu-version="21.32"] .nav,
+  .drawer[data-kf-menu-version="21.32"] .support,
+  .drawer[data-kf-menu-version="21.32"] .head { padding-inline: 18px; }
+  .drawer[data-kf-menu-version="21.32"] .row { font-size: 16px !important; }
+}

@@ -1,0 +1,12 @@
+KATALOGO FÁCIL V21.32 — CORREÇÃO DO MENU LATERAL
+Base: V21.31. Atualização cumulativa do menu V21.30/31/32.
+
+INSTALAÇÃO
+1. Extraia na raiz do repositório, mantendo a pasta minhavitrine.
+2. Substitua os arquivos existentes e adicione o novo arquivo store-menu-drawer.module.css.
+3. Confirme na Vercel > Settings > Build and Deployment > Root Directory: minhavitrine (estrutura do último main fornecido). Não substitua indiscriminadamente a pasta app da raiz antiga.
+4. Faça commit e deploy. Confirme que o deploy Production corresponde ao commit atualizado; se necessário, redeploy sem cache de build.
+5. Abra /demo em janela anônima e teste o menu. O elemento #kf-store-menu terá data-kf-menu-version="21.32" quando aberto.
+
+17 px de fonte (16 px até 360 px), linhas de pelo menos 60 px, largura 90% até 420 px, divisórias e letras maiúsculas. Estilos próprios importados pelo componente compartilhado, preservando navegação e contatos.
+Não precisa de SQL ou dependências novas. 187 testes Node passaram. CSS conferido em Chromium em 320, 390, 430 e 1280 px com HTML produzido a partir do JSX (hooks simulados), incluindo submenus e regra global conflitante. Build Next.js e produção não validados. A causa exata da ausência de atualização em produção não foi confirmada.
