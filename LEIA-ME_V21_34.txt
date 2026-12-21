@@ -1,0 +1,9 @@
+V21.34 — ADMIN LOJAS E VENCIMENTOS
+Base: V21.33. Extraia na raiz do repositório, mantendo Root Directory minhavitrine.
+Sem novo SQL. Supabase Auth e service role existentes devem estar configurados.
+Admin > Minhas lojas > Criar loja: nome, endereço automático editável, e-mail novo, senha, WhatsApp opcional, plano e prazo inicial. A conta de acesso é criada no servidor. O lojista entra em /painel.
+Não envie senhas em grupos. E-mails existentes exigem tratamento separado; o cadastro não sobrescreve contas.
+As lojas são criadas sem produtos publicados, como antes.
+A renovação é manual, +30 dias sobre a data atual ou futura; não há cobrança automática. O lembrete abre o WhatsApp para envio manual.
+Vencimento utiliza a regra existente de bloqueio; nenhuma loja antiga é modificada durante a instalação.
+198 testes locais aprovados, sintaxe JS/JSX verificada. Build Next e Auth/Supabase real não testados. Teste com e-mail novo sob seu controle antes de usar para clientes.
