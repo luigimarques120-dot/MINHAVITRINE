@@ -1,0 +1,11 @@
+KATALOGOFÁCIL V21.29 — Banner mobile e tamanho da logo
+Base: V21.28. Extraia este ZIP na raiz do repositório GitHub, preservando a pasta minhavitrine e substituindo os arquivos correspondentes. Root Directory na Vercel: minhavitrine. Não precisa de SQL nem dependências novas.
+
+MOBILE: preserva cabeçalho transparente e espaçamento de 11 px entre linhas da logo e busca; reduz o topo do banner com recorte adicional de até 40 px, condicionado à altura do cabeçalho. Preserva a proporção e a parte inferior do banner. Artes personalizadas com conteúdo próximo do topo podem exigir reenquadramento. Banner desktop permanece igual.
+
+DEMO: Painel Admin > Biblioteca visual > Loja de demonstração > Tamanho da logo. Ajuste de 80% a 150%, em passos de 5%. Prévia do cabeçalho branco e transparente. Clique em Salvar alterações.
+CLIENTES: Painel do lojista > Editor visual > Identidade > Tamanho da logo. Ajuste e clique em Publicar alterações. Botão Restaurar 100% nos dois painéis.
+
+A configuração existente é reaproveitada; tamanhos já salvos são preservados. Ajustes limitados pelo espaço disponível no cabeçalho. Não altera o tamanho da logo da landing page comercial. Cabeçalho adapta-se automaticamente ao tamanho da imagem.
+
+Validação: 181 testes Node aprovados. CSS validado em HTML representativo no Chromium, larguras de 320, 390, 430, 768 e 1280 px: recorte superior mobile preserva a base da imagem; desktop permanece igual no tamanho padrão; aumento da logo de 100% a 150% sem overflow. Build completo Next.js, salvamento no Supabase em produção e deploy ainda não validados.

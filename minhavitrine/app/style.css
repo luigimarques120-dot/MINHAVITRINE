@@ -771,3 +771,34 @@
  .store.kf-v20 .kf-category-track{gap:12px;position:relative}
  .store.kf-v20 .kf-category-item{--kf-category-size:calc((100cqw - 24px)/2.3)}
 }
+
+/* V21.29 — mobile hero: bring the artwork closer to the search field.
+   Keep the approved 11px header row gap and the original image width.
+   Increase the top-only crop by at most 40px, bounded by measured header
+   height and a 38% source-canvas allowance. Desktop and fallback unchanged. */
+@container(max-width:700px){
+ .store.kf-v20.kf-home.mv-header-overlay .storehead{padding-bottom:3px}
+ .store.kf-v20.kf-home.mv-header-overlay .mv18-full-hero .hero-banner:not(.hero-v11-fallback):not(.desktop-only-banner):has(>picture){
+  --kf-mobile-hero-extra:min(10cqw,40px);
+  --kf-mobile-hero-crop:min(max(0px,calc(47.5cqw - var(--header-height,106px) - 8px)),calc(min(18cqw,max(0px,calc(37.5cqw - var(--header-height,106px) - 8px))) + var(--kf-mobile-hero-extra)));
+ }
+}
+
+/* V21.29 — logo size: visible in both editors; shared storefront scaling.
+   Default dimensions remain unchanged; enlarge within the available grid. */
+.store.retail-v181 .kf25-logo-stack{max-width:min(100%,calc(245px * var(--logo-scale,1)))}
+@container(min-width:1001px){
+ .store.retail-v181 .storehead{grid-template-columns:minmax(calc(180px * var(--logo-scale,1)),calc(240px * var(--logo-scale,1))) minmax(0,1fr) auto}
+}
+@container(min-width:701px) and (max-width:1000px){
+ .store.retail-v181 .storehead{grid-template-columns:minmax(calc(140px * var(--logo-scale,1)),calc(200px * var(--logo-scale,1))) minmax(0,1fr) auto}
+}
+@container(max-width:700px){
+ .store.retail-v181 .kf25-logo-stack{max-width:min(100%,calc(225px * var(--logo-scale,1)))}
+}
+.kf-logo-size-control{display:grid;gap:6px;padding:12px;margin:10px 0 18px;border:1px solid #e5e0ed;border-radius:10px;background:#fff;min-width:0}
+.kf-logo-size-heading,.kf-logo-size-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kf-logo-size-heading label{margin:0;font-weight:650}.kf-logo-size-heading output{font-weight:700;color:var(--app-accent,#6d28d9);font-variant-numeric:tabular-nums}
+.kf-logo-size-control input[type=range]{width:100%;margin:0;accent-color:var(--app-accent,#6d28d9);min-height:32px;padding:0;border:0}
+.kf-logo-size-actions button{font-size:12px;padding:5px 9px;min-height:30px}.kf-logo-size-control small{font-size:12px;line-height:1.4}
+.kf25-logo-previews img{height:calc(60px * var(--kf-logo-preview-scale,1));max-width:100%}
