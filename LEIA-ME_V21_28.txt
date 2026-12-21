@@ -1,0 +1,12 @@
+KATALOGOFÁCIL V21.28 — Carrossel de categorias mobile
+Base: V21.27.
+Extraia na raiz do repositório, substituindo os arquivos dentro de minhavitrine/. Root Directory da Vercel: minhavitrine.
+
+- Duas categorias completas e parte da terceira até 700 px.
+- Avanço automático de uma categoria a cada 3 segundos, com rolagem suave; ao final, retorna ao início.
+- Pausa durante interação, foco, aba oculta ou seção fora da tela; respeita movimento reduzido.
+- Mantém a cor original da bolinha (var(--accent)), sem pastel, e as imagens PNG transparentes.
+- Desktop preservado. Demo e lojas usam o mesmo componente.
+- Sem SQL ou dependências novas.
+
+Validação: 178 testes Node aprovados. Chromium com HTML representativo em 320, 390, 430 e 1280 px: proporções, avanço e movimento reduzido conferidos. Build completo Next.js e produção não validados.

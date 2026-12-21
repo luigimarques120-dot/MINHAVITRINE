@@ -764,3 +764,10 @@
 @container(max-width:700px){
  .store.kf-v20.kf-home.mv-header-overlay .storehead{row-gap:11px}
 }
+
+/* V21.28 — 2 categorias completas e prévia da terceira no mobile. */
+@container(max-width:700px){
+ .store.kf-v20 .kf-category-scroll{container-type:inline-size;--kf-category-auto:1;scroll-snap-type:x mandatory;scroll-padding-inline:3px}
+ .store.kf-v20 .kf-category-track{gap:12px;position:relative}
+ .store.kf-v20 .kf-category-item{--kf-category-size:calc((100cqw - 24px)/2.3)}
+}
