@@ -1,0 +1,8 @@
+KATALOGOFÁCIL — V21.36 | GUIA INICIAL E PÁGINAS DO LOJISTA
+Base: V21.35. ZIP incremental. Extraia na raiz do repositório, substitua os arquivos e mantenha a pasta minhavitrine como Root Directory da Vercel.
+
+Rotas: /painel, /painel/catalogo, /painel/produtos, /painel/precos, /painel/pedidos, /painel/assistente, /painel/visual e suas subpáginas; /painel/configuracao e seis etapas próprias. O endereço determina a página aberta. O guia abre para novas lojas criadas com o cadastro atual; lojas antigas podem abrir o guia manualmente. O progresso do guia é salvo nas configurações da loja a cada etapa concluída ou adiada. Rascunhos visuais são mantidos na sessão do navegador; publique para persistir as alterações no servidor. As etapas podem ser revisitadas. O guia não altera o estado ativo/vencimento da loja.
+Adição de todos os perfumes: confirmação manual; preços e estoque anteriores preservados. Preços por categoria: alteração dos volumes ativos da loja, sem mudar estoque ou visibilidade, mediante confirmação. Limite de 5000 volumes por inclusão em massa.
+Sem migração SQL e sem novas dependências. O JSON settings existente guarda o progresso. Não altera a vitrine pública nem a demo. 212 testes Node passaram; arquivos JSX verificados pelo parser TypeScript. Build Next.js, navegação real e chamadas Supabase não validados neste ambiente.
+
+V21.36.1: rotas explícitas, sem pasta de parâmetro dinâmico. Extraia o ZIP antes de enviar. Envie a pasta minhavitrine na raiz do repositório, não o ZIP. Se a pasta app/painel/[...area] já foi enviada na V21.36, pode removê-la, pois as rotas explícitas a substituem. Se a interface web recusar um lote, envie os arquivos em grupos menores, ou use GitHub Desktop para copiar e publicar toda a pasta.
