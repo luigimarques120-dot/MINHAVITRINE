@@ -72,7 +72,7 @@ export default function Dashboard({admin=false}){
  {route.guide&&store&&available(store)&&<MerchantPreview key={store.id} store={store} api={api} onEdit={start=>goTab('settings',start)}/>}
  {compactHome&&!store&&<div className="panel">{busy?'Carregando sua loja…':'Nenhuma loja disponível para este acesso.'}</div>}
  </div>}
- {admin&&tab==='catalog_list' &&<AdminCatalog api={api} goTab={goTab}/>}
+ {admin&&tab==='catalog_list' &&<AdminCatalog token={token} api={api} goTab={goTab}/>}
  {tab==='stores'&&admin&&<AdminStores stores={stores} api={api} run={run} busy={busy} refresh={()=>init(token)} notify={M} createOpen={createOpen} setCreateOpen={CO} search={storeSearch} setSearch={SS} filter={storeFilter} setFilter={SF} onEdit={id=>{I(id);goTab('settings')}}/>}
  {!store&&!['merchant_home','overview','stores','catalog_admin','import_admin','catalog_list','visual_admin','landing_admin','demo_admin','setup'].includes(tab)&&<div className="panel empty">Selecione uma loja para começar.</div>}
  {store&&tab==='merchant_ai'&&<MerchantAiPanel key={store.id} store={store} api={api} onApplied={()=>L([])}/>}

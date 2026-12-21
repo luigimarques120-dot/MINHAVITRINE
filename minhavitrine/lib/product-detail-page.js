@@ -1,4 +1,5 @@
 'use client';
+import FragranceSection from './fragrance-section';
 import {useRef,useState} from 'react';
 import {gallery,publicName} from './storefront-view.mjs';
 import {descriptionSections} from './product-page.mjs';
@@ -40,7 +41,7 @@ export default function ProductDetailPage({p,r,pick,add,demo,preview,home,onPrev
    </div>
   </div>
   <section className="mv18-description">
-   <details className="mv185-accordion" open><summary>Descrição do produto <span aria-hidden="true"/></summary><div className="mv185-accordion-body">{sections.length?sections.map((s,i)=><div className="mv185-desc-section" key={i}>{s.title&&<h3>{s.title}</h3>}{s.blocks.map((b,j)=><p key={j}>{b}</p>)}</div>):<p>Descrição detalhada ainda não disponível.</p>}</div></details>
+   <details className="mv185-accordion" open><summary>Descrição do produto <span aria-hidden="true"/></summary><div className="mv185-accordion-body">{p.fragrance?<FragranceSection fragrance={p.fragrance}/>:sections.length?sections.map((s,i)=><div className="mv185-desc-section" key={i}>{s.title&&<h3>{s.title}</h3>}{s.blocks.map((b,j)=><p key={j}>{b}</p>)}</div>):<p>Descrição detalhada ainda não disponível.</p>}</div></details>
    {facts.length>0&&<details className="mv185-accordion"><summary>Especificações <span aria-hidden="true"/></summary><div className="mv18-specs mv185-accordion-body"><dl>{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div></details>}
   </section>
   {related}
