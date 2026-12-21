@@ -1,3 +1,4 @@
+import {merchantAlias,normalizeUsername,MERCHANT_ALIAS_DOMAIN} from './merchant-login.mjs';
 export const STORE_STATUSES={active:'Em dia',expiring:'Vence em breve',expired:'Vencida',blocked:'Bloqueada',lifetime:'Sem vencimento'};
 export const storeSlug=name=>String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,61).replace(/-+$/,'');
 export function storeStatus(s,now=Date.now()){
@@ -16,9 +17,10 @@ export function initialExpiry(term,date,now=Date.now()){
  return new Date(now+Number(term)*86400000).toISOString();
 }
 export function validateNewStore(b,now=Date.now()){
- const name=String(b.name||'').trim(),slug=String(b.slug||'').trim(),email=String(b.email||'').trim().toLowerCase(),password=b.password,whatsapp=String(b.whatsapp||'').replace(/\D/g,'');
+ const name=String(b.name||'').trim(),slug=String(b.slug||'').trim(),username=normalizeUsername(b.username),email=b.username!==undefined?merchantAlias(username):String(b.email||'').trim().toLowerCase(),password=b.password,whatsapp=String(b.whatsapp||'').replace(/\D/g,'');
  if(!name||name.length>100||! /^[a-z0-9][a-z0-9-]{1,60}$/.test(slug)||['admin','painel','api','demo','pedido'].includes(slug))throw Error('Informe um nome e um endereço válido (mínimo 2 caracteres).');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)throw Error('Informe o e-mail do lojista.');
+ if(b.username!==undefined&&!username)throw Error('Usuário inválido: use de 3 a 50 letras sem acento, números, hífen ou sublinhado.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||(b.username===undefined&&email.endsWith('@'+MERCHANT_ALIAS_DOMAIN)))throw Error('Informe um usuário válido ou e-mail de uma conta antiga.');
  if(typeof password!=='string'||password.length<8||password.length>128)throw Error('A senha precisa ter de 8 a 128 caracteres.');
  if(whatsapp&&!/^\d{10,15}$/.test(whatsapp))throw Error('Informe o WhatsApp com DDI e DDD.');
  if(!['essencial','profissional'].includes(b.plan))throw Error('Plano inválido');

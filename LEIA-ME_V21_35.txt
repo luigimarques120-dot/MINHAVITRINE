@@ -1,0 +1,7 @@
+KATALOGO FÁCIL V21.35 — Usuário e senha sem e-mail do cliente
+Base: V21.34. Extraia na raiz do repositório, substitua os arquivos e faça deploy.
+Root Directory: minhavitrine. Sem SQL e sem novas dependências.
+Admin > Minhas lojas > Criar loja: informe o nome, use o usuário sugerido ou clique em Gerar usuário e senha. É possível editar os dois campos. Copie os dados de acesso após cadastrar. A senha é exibida apenas nessa sessão; não fica salva no registro da loja.
+Lojista: /painel aceita usuário e senha, ou e-mail e senha antigos.
+Supabase Auth usa um endereço interno determinístico usuario@acesso.katalogofacil.com, confirmado pelo servidor, sem caixa postal. Reserve esse subdomínio para aliases; não use para e-mails reais. Não foi adicionada recuperação por e-mail nem redefinição pelo painel nesta versão. Em caso de perda, o administrador precisa redefinir o acesso no Supabase Auth.
+205 testes Node aprovados (incluindo simulações de Auth e cadastro), análise sintática JSX aprovada. Build Next.js e autenticação em produção não verificados.

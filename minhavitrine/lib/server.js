@@ -1,4 +1,5 @@
 import 'server-only';
+import {merchantLoginEmail} from './merchant-login.mjs';
 import {announcementStyle} from './announcement-model.mjs';
 import {validateBenefits} from './benefits.mjs';
 class LoginFailure extends Error {
@@ -11,6 +12,7 @@ export async function db(path, method='GET',body,prefer='return=representation')
 export const q=encodeURIComponent;
 export async function auth(token){if(!token)throw new LoginFailure('SESSAO_AUSENTE');const {url}=env();const r=await request(`${url}/auth/v1/user`,{headers:{apikey:anon(),Authorization:`Bearer ${token}`},cache:'no-store'});if(!r.ok)throw new LoginFailure('SESSAO_'+r.status,r.status>=500?503:401);const u=await r.json();const a=await db(`admins?user_id=eq.${q(u.id)}&select=user_id`);return {id:u.id,admin:a.length>0};}
 export async function login(email,password){const {url}=env();const r=await request(`${url}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:anon(),'Content-Type':'application/json'},body:JSON.stringify({email:typeof email==='string'?email.trim():email,password}),cache:'no-store'});if(!r.ok){let code;try{code=(await r.json()).error_code;}catch{};if(code==='invalid_credentials')throw new LoginFailure('CREDENCIAIS');if(code==='email_not_confirmed')throw new LoginFailure('EMAIL_NAO_CONFIRMADO');if(r.status===429)throw new LoginFailure('MUITAS_TENTATIVAS',429);throw new LoginFailure('AUTH_'+r.status,r.status>=500||r.status===401||r.status===403?503:401);}return r.json();}
+export async function merchantLogin(identifier,password){const email=merchantLoginEmail(identifier);if(!email||typeof password!=='string'||!password||password.length>1024)throw new LoginFailure('CREDENCIAIS');return login(email,password);}
 // The username is only an alias. Supabase Auth verifies the password.
 export async function adminLogin(username,password){
  const alias=(process.env.ADMIN_LOGIN_USERNAME||'MINHAVITRINE').trim().toUpperCase();
@@ -34,5 +36,5 @@ export async function library({brand='',search='',page=0}={}){let p='products?se
 export async function allBrand(brand){let rows=[];for(let i=0;i<50;i++){let r=await library({brand,page:i});rows.push(...r);if(r.length<40)return rows;}throw Error('Marca muito grande; selecione por páginas');}
 
 // Supabase Auth admin operations; service-role credentials never leave the backend.
-export async function createMerchantUser(email,password){const {url,key}=env();const headers={apikey:key,'Content-Type':'application/json'};if(!key.startsWith('sb_secret_'))headers.Authorization=`Bearer ${key}`;const r=await request(`${url}/auth/v1/admin/users`,{method:'POST',headers,body:JSON.stringify({email,password,email_confirm:true}),cache:'no-store'});if(!r.ok){let code;try{code=(await r.json()).error_code}catch{}if(['email_exists','user_already_exists'].includes(code)||r.status===409)throw Error('Este e-mail já tem uma conta. Use outro e-mail ou vincule a conta existente pelo Supabase.');throw Error('Não foi possível criar o acesso. Confira o e-mail, a política de senha e a configuração do Supabase.');}return r.json();}
+export async function createMerchantUser(email,password){const {url,key}=env();const headers={apikey:key,'Content-Type':'application/json'};if(!key.startsWith('sb_secret_'))headers.Authorization=`Bearer ${key}`;const r=await request(`${url}/auth/v1/admin/users`,{method:'POST',headers,body:JSON.stringify({email,password,email_confirm:true}),cache:'no-store'});if(!r.ok){let code;try{code=(await r.json()).error_code}catch{}if(['email_exists','user_already_exists'].includes(code)||r.status===409)throw Error('Este usuário ou e-mail já está em uso. Escolha outro acesso.');throw Error('Não foi possível criar o acesso. Confira o usuário, a política de senha e a configuração do Supabase.');}return r.json();}
 export async function deleteMerchantUser(id){const {url,key}=env();const headers={apikey:key};if(!key.startsWith('sb_secret_'))headers.Authorization=`Bearer ${key}`;const r=await request(`${url}/auth/v1/admin/users/${encodeURIComponent(id)}`,{method:'DELETE',headers,cache:'no-store'});if(!r.ok)throw Error('Falha ao remover conta pendente');}

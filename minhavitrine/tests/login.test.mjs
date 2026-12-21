@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const source=(await readFile(new URL('../lib/server.js',import.meta.url),'utf8')).replace("import 'server-only';",'').replace("'./benefits.mjs'",JSON.stringify(new URL('../lib/benefits.mjs',import.meta.url).href)).replace("'./announcement-model.mjs'",JSON.stringify(new URL('../lib/announcement-model.mjs',import.meta.url).href));
-const {adminLogin,loginError,safeSettings}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const source=(await readFile(new URL('../lib/server.js',import.meta.url),'utf8')).replace("import 'server-only';",'').replace("'./merchant-login.mjs'",JSON.stringify(new URL('../lib/merchant-login.mjs',import.meta.url).href)).replace("'./benefits.mjs'",JSON.stringify(new URL('../lib/benefits.mjs',import.meta.url).href)).replace("'./announcement-model.mjs'",JSON.stringify(new URL('../lib/announcement-model.mjs',import.meta.url).href));
+const {adminLogin,merchantLogin,loginError,safeSettings,createMerchantUser}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const response=(status,body)=>new Response(JSON.stringify(body),{status});
 test('login admin e diagnósticos simulados',async()=>{
 const oldFetch=globalThis.fetch;
@@ -21,3 +21,17 @@ count=0;globalThis.fetch=async()=>++count===1?response(200,{access_token:'token'
 test("benefícios são aceitos e validados pelo servidor",()=>{const b={id:"custom",icon:"gem",title:"Seleção especial",subtitle:"Descubra mais",visible:false};assert.deepEqual(safeSettings({benefits:[b]}),{benefits:[b]});assert.deepEqual(safeSettings({benefits:[]}),{benefits:[]});assert.throws(()=>safeSettings({benefits:[{...b,icon:"invalid"}]}));});
 
 test('merchant header settings persist and reject unsafe logo URL',()=>{assert.deepEqual(safeSettings({logo_overlay:'https://example.com/white.webp',header_transparent:false}),{logo_overlay:'https://example.com/white.webp',header_transparent:false});assert.throws(()=>safeSettings({logo_overlay:'javascript:alert(1)'}));});
+
+test('merchant alias login and existing email both go through Supabase Auth',async()=>{
+ const oldFetch=globalThis.fetch;const calls=[];
+ try{globalThis.fetch=async(url,options)=>{calls.push(JSON.parse(options.body));return response(200,{access_token:'test-token'})};
+ assert.equal((await merchantLogin(' Loja-123 ','Senha123!')).access_token,'test-token');
+ await merchantLogin('cliente@example.com','Senha123!');
+ assert.deepEqual(calls,[{email:'loja-123@acesso.katalogofacil.com',password:'Senha123!'},{email:'cliente@example.com',password:'Senha123!'}]);
+ await assert.rejects(merchantLogin('x','Senha123!'),e=>e.code==='CREDENCIAIS');assert.equal(calls.length,2);
+ }finally{globalThis.fetch=oldFetch;}
+});
+test('admin creates confirmed internal auth account with service role',async()=>{
+ const oldFetch=globalThis.fetch;
+ try{globalThis.fetch=async(url,options)=>{assert.match(url,/auth\/v1\/admin\/users$/);assert.equal(options.headers.apikey,'role');assert.deepEqual(JSON.parse(options.body),{email:'loja-123@acesso.katalogofacil.com',password:'Senha123!',email_confirm:true});return response(200,{id:'test-id'})};assert.equal((await createMerchantUser('loja-123@acesso.katalogofacil.com','Senha123!')).id,'test-id');}finally{globalThis.fetch=oldFetch;}
+});
