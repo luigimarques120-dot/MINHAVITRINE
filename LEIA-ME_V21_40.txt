@@ -1,0 +1,7 @@
+KATALOGO FACIL V21.40 — Galeria de banners simplificada
+Base: V21.39. Extraia na raiz do repositorio, substituindo os arquivos em minhavitrine/.
+Sem SQL ou dependencias novas.
+Galeria de miniaturas, pares PC/mobile, upload em janela separada, reordenacao e remocao.
+A selecao padrao e substituida quando se escolhe novas artes da biblioteca.
+Salvar aparece somente com alteracoes pendentes. Editor administrativo preservado.
+231 testes Node aprovados, sintaxe JSX validada. Build Next e upload real pendentes.
