@@ -125,3 +125,113 @@ button, input, select, textarea { font-family: inherit; }
     padding-block: 17px;
   }
 }
+
+/* KatalogoFácil — vitrine editorial: hierarquia tipográfica dos cards.
+   Escopo público; preserva cabeçalho fixo, painel, fotos e dados de compra. */
+.store.retail-v8 .section-title,
+.store.kf-v20.retail-v18.retail-v15 :is(.section-title,.mv191-heading h2) {
+  font-family: var(--kf-font-heading) !important;
+  font-size: clamp(19px, 2cqw, 26px);
+  font-weight: 600 !important;
+  line-height: 1.3;
+  letter-spacing: .005em !important;
+}
+.store.retail-v8 :is(.see-all,.mv13-view-all,.kf-brand-all) {
+  font-family: var(--kf-font-body);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.store.kf-v20.retail-v18.retail-v15 :is(.kf-brand-tabs,.mv13-gender-shelf .mv13-tabs) button {
+  font-family: var(--kf-font-body);
+  letter-spacing: 0;
+}
+/* Legacy card and shared card used by home, search and collections. */
+.store.retail-v8 .shelfcard,
+.store.kf-v20.retail-v184 .mv184-home-rail .kf-product-card,
+.store.kf-v20.mv18-demo .mv184-home-rail .kf-product-card,
+.store.kf-v20 .mv191-card {
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 3px;
+  box-shadow: none;
+  transition: border-color .18s ease;
+}
+.store.retail-v8 .shelfcard:hover,
+.store.kf-v20.retail-v184 .mv184-home-rail .kf-product-card:hover,
+.store.kf-v20 .mv191-card:hover { box-shadow:none; }
+.store.kf-v20.retail-v184 .mv184-home-rail .kf-product-card .photo,
+.store.kf-v20 .mv191-photo { border-bottom: 0; }
+.store.retail-v8 .shelfcard .card-brand,
+.store.kf-v20.retail-v184 .kf-product-card .card-brand,
+.store.kf-v20 .mv191-card .mv191-brand {
+  font-family: var(--kf-font-body) !important;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 500 !important;
+  letter-spacing: .035em;
+  color: inherit;
+  opacity: .8;
+}
+.store.retail-v8 .shelfcard .card-name,
+.store.kf-v20.retail-v184 .kf-product-card .card-name,
+.store.kf-v20 .mv191-card .mv191-name {
+  font-family: var(--kf-font-heading) !important;
+  font-size: 15px;
+  font-weight: 400 !important;
+  line-height: 1.4;
+  letter-spacing: 0 !important;
+  text-transform: none;
+  color: inherit;
+  opacity: .95;
+}
+.store.kf-v20.retail-v184 .kf-product-card .card-name,
+.store.kf-v20 .mv191-card .mv191-name {
+  height: 2.8em; min-height: 2.8em; max-height: 2.8em;
+}
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-copy {
+  grid-template-rows: 15px 42px minmax(44px,auto);
+  gap: 3px;
+  padding: 10px 12px 12px;
+}
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-price {
+  grid-template-rows: auto auto;
+  gap: 2px;
+}
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-price small,
+.store.kf-v20 .mv191-card .mv191-price small {
+  font-family: var(--kf-font-body);
+  font-size: 11px; font-weight: 400; line-height: 1.35;
+  color: inherit; opacity: .8;
+  white-space: normal;
+}
+.store.retail-v8 .shelfcard .card-price,
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-price strong,
+.store.kf-v20 .mv191-card .mv191-price strong {
+  font-family: var(--kf-font-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  line-height: 1.2;
+}
+.store.kf-v20.retail-v184 .kf-product-rail .kf-product-card .mv184-card-price strong {font-size:clamp(17px,1.65cqw,24px);white-space:normal;overflow-wrap:normal;}
+.store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .mv184-card-copy {padding:8px;grid-template-rows:15px 42px minmax(44px,auto);}
+.store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .mv184-card-price strong {font-size:clamp(14px,1.6cqw,22px);}
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-price strong.mv184-price-query,
+.store.kf-v20 .mv191-card .mv191-price strong.mv191-query {font-size:12px;letter-spacing:0!important;font-weight:600!important;white-space:normal;overflow-wrap:anywhere;}
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-bag,
+.store.kf-v20 .mv191-buy {border-radius:3px;}
+.store.kf-v20.retail-v184 .kf-product-card .mv184-card-bag svg {width:19px;height:19px;}
+@container(max-width:700px){
+  .store.retail-v8 .section-title,
+  .store.kf-v20.retail-v18.retail-v15 :is(.section-title,.mv191-heading h2){font-size:19px;}
+  .store.kf-v20.retail-v184 .kf-product-rail .kf-product-card .mv184-card-price strong:not(.mv184-price-query){font-size:23px;}
+  .store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .card-name,
+  .store.kf-v20 .mv191-card .mv191-name{font-size:13px;}
+  .store.kf-v20.retail-v184 .kf-product-grid .kf-product-card .mv184-card-copy{grid-template-rows:15px 37px minmax(44px,auto);}
+}
+@container(min-width:701px) and (max-width:1000px){
+  .store.kf-v20.retail-v184 .kf-product-card .card-name{font-size:13px;}
+  .store.kf-v20.retail-v184 .kf-product-card .mv184-card-copy{padding-inline:8px;grid-template-rows:15px 37px minmax(44px,auto);}
+  .store.kf-v20.retail-v184 .kf-product-card .mv184-card-price strong:not(.mv184-price-query){font-size:15px;}
+}
+@media(prefers-reduced-motion:reduce){.store.retail-v8 .shelfcard,.store.kf-v20 .mv191-card{transition:none;}}

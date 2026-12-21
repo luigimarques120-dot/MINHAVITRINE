@@ -1,5 +1,10 @@
-KATALOGOFÁCIL — ESPAÇAMENTO DO CABEÇALHO
-Base: atualização VITRINE PREMIUM.
-Substitua app/typography.css e minhavitrine/app/typography.css nas respectivas pastas do GitHub. Não substitua o restante do projeto. Faça o deploy e atualize a loja.
-No celular e na prévia estreita: 14 px de espaçamento entre as linhas e 14 px de respiro abaixo da busca; 8 px acima da linha de logo. No desktop: mínimo de 90 px na linha principal e 17 px de espaçamento vertical. A barra de anúncios, as cores e a busca permanecem como antes.
-Não requer SQL. Usa o mesmo componente compartilhado da demo e das lojas.
+KatalogoFácil — Tipografia refinada da vitrine
+
+Base: atualização Vitrine Premium e patch Cabeçalho Espaçamento.
+Substitua somente app/typography.css e minhavitrine/app/typography.css, mantendo as pastas.
+Não substitua app/style.css nem outros arquivos. Não requer SQL.
+Após o deploy, confira a home, categorias, busca e recomendações na demo e em uma loja real.
+Montserrat 400 nos nomes, 700 nos preços, 600 nos títulos. Inter nos detalhes.
+Marca preservada, pois alguns títulos resumidos não a incluem.
+Bordas finas, sem sombra, cor de botão preservada, sem mudar dados nem regras de compra.
+Se houver alterações locais posteriores no typography.css, incorpore apenas o bloco final Vitrine editorial.
