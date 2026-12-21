@@ -1,6 +1,7 @@
 import 'server-only';
 import {merchantLoginEmail} from './merchant-login.mjs';
 import {announcementStyle} from './announcement-model.mjs';
+import {categoryLibraryPage} from './merchant-library-policy.mjs';
 import {validateBenefits} from './benefits.mjs';
 class LoginFailure extends Error {
  constructor(code,status=401){super(code.startsWith('BANCO_')?'Falha no banco de dados':code.startsWith('CONFIG_')?'Configuração do servidor incompleta':code==='CONEXAO_SUPABASE'?'Falha na conexão com Supabase':'Falha de autenticação');this.code=code;this.status=status;}
@@ -32,7 +33,7 @@ function imageUrl(v){if(typeof v==='string'&&/^\/categories\/[a-z0-9-]+\.webp$/.
 function str(v,max){if(typeof v!=='string'||v.length>max)throw Error('Texto inválido');return v.trim();}
 export function url(v){if(v==='')return '';if(typeof v!=='string'||v.length>1000)throw Error('URL inválida');let u;try{u=new URL(v);}catch{throw Error('URL inválida');}if(u.protocol!=='https:')throw Error('Use URL HTTPS');return v;}
 export const money=v=>{if(v===null||v===''||v===undefined)return null;const n=Number(v);if(!Number.isFinite(n)||n<0||n>999999)throw Error('Preço inválido');return Math.round(n*100)/100;};
-export async function library({brand='',search='',page=0}={}){let p='products?select=id,name,brand,gender,concentration,images,category_ids,variants(id,volume_ml,suggested_price,images)&active=eq.true&order=name.asc'; if(brand)p+=`&brand=eq.${q(brand)}`;if(search)p+=`&name=ilike.${q('*'+search.replace(/[*,()]/g,'')+'*')}`;return db(p+`&limit=40&offset=${Math.max(0,Math.floor(Number(page)||0))*40}`);}
+export async function library({brand='',search='',page=0,category=''}={}){let p='products?select=id,name,brand,gender,concentration,images,category_ids,variants(id,volume_ml,suggested_price,images)&active=eq.true&order=name.asc,id.asc'; if(brand)p+=`&brand=eq.${q(brand)}`;if(search)p+=`&name=ilike.${q('*'+search.replace(/[*,()]/g,'')+'*')}`;const index=Math.max(0,Math.floor(Number(page)||0));if(category)return categoryLibraryPage(category,index,(offset,limit)=>db(p+`&limit=${limit}&offset=${offset}`));return db(p+`&limit=40&offset=${index*40}`);}
 export async function allBrand(brand){let rows=[];for(let i=0;i<50;i++){let r=await library({brand,page:i});rows.push(...r);if(r.length<40)return rows;}throw Error('Marca muito grande; selecione por páginas');}
 
 // Supabase Auth admin operations; service-role credentials never leave the backend.

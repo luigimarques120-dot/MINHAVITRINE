@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('home includes the real merchant assistant only on the active merchant home, retaining the dedicated route',()=>{const d=read('lib/dashboard.js');assert.match(d,/compactHome&&store&&available\(store\)&&<div className="kf248-workbench"><div className="kf249-home-tools"><MerchantAiPanel/);assert.match(d,/onOpenFull=\{\(\)=>goTab\('merchant_ai'\)\}/);assert.match(d,/store&&tab==='merchant_ai'&&<MerchantAiPanel/);assert.match(d,/const compactHome=!admin&&tab==='merchant_home'&&!route.guide/)});
+test('compact assistant uses existing preview and explicit confirmation, refreshes storefront after applying',()=>{const a=read('lib/merchant-ai-panel.js'),d=read('lib/dashboard.js'),p=read('lib/merchant-preview.js');assert.match(a,/compact\?<section/);assert.match(a,/run\('preview'\)/);assert.match(a,/merchant_ai_preview/);assert.match(a,/merchant_ai_apply/);assert.match(a,/onClick=\{\(\)=>run\('apply'\)\}/);assert.match(d,/refreshPreview\(n=>n\+1\)/);assert.match(d,/revision=\{previewRevision\}/);assert.match(p,/\[store.id,revision\]/)});

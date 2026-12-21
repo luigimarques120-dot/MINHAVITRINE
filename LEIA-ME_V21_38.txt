@@ -1,0 +1,13 @@
+KATALOGOFACIL V21.38 — IA NA HOME E BIBLIOTECA CENTRAL
+Base: V21.37. Extraia na raiz do repositorio GitHub; substitua os arquivos da pasta minhavitrine. Root Directory na Vercel: minhavitrine.
+
+- Assistente de IA na pagina inicial do lojista, com previa e confirmacao. A rota propria continua disponivel. A previa da loja e recarregada apos aplicar.
+- Escolha perfumes da biblioteca, por categoria, marca e nome; o lojista define preco, estoque e disponibilidade. As fotos continuam na biblioteca central.
+- Categorias: escolha as oito categorias padrao, visibilidade e ordem. Ocultar uma categoria nao retira perfumes ja publicados das demais areas. Capas e nomes padronizados. Nao se criam categorias locais.
+- Marcas: logos exclusivamente das artes centrais ativas marcadas como padrao. Sem upload local de logos de marcas. As marcas derivam dos produtos escolhidos.
+- Banners: galeria central ou upload proprio, com pares PC/mobile e limite existente. Logo da loja, favicon, compartilhamento, cores e contatos continuam editaveis.
+- A API impede uploads de imagens de categorias, marcas e produtos por lojistas; configurações adulteradas de imagens de categoria e marca são descartadas. Overrides antigos deixam de aparecer nas vitrines e podem ser limpos ao salvar. Produtos, banners, pedidos e precos existentes nao sao apagados. A demo permanece sob controle administrativo.
+- Para trocar as imagens de todas as lojas, use Admin > Biblioteca visual, publique a arte e marque Usar como padrao.
+- Nao requer novo SQL ou dependencias. Usa a configuracao de IA existente, incluindo OPENAI_API_KEY quando necessaria.
+
+Validacao local: 222 testes Node aprovados; sintaxe JSX dos componentes e rotas alterados conferida via TypeScript. Build completo Next.js, banco, ImageKit e deploy nao verificados nesta sessao.

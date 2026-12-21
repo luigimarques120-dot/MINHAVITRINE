@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const source=(await readFile(new URL('../lib/server.js',import.meta.url),'utf8')).replace("import 'server-only';",'').replace("'./merchant-login.mjs'",JSON.stringify(new URL('../lib/merchant-login.mjs',import.meta.url).href)).replace("'./benefits.mjs'",JSON.stringify(new URL('../lib/benefits.mjs',import.meta.url).href)).replace("'./announcement-model.mjs'",JSON.stringify(new URL('../lib/announcement-model.mjs',import.meta.url).href));
+const source=(await readFile(new URL('../lib/server.js',import.meta.url),'utf8')).replace("import 'server-only';",'').replace("'./merchant-login.mjs'",JSON.stringify(new URL('../lib/merchant-login.mjs',import.meta.url).href)).replace("'./benefits.mjs'",JSON.stringify(new URL('../lib/benefits.mjs',import.meta.url).href)).replace("'./announcement-model.mjs'",JSON.stringify(new URL('../lib/announcement-model.mjs',import.meta.url).href)).replace("'./merchant-library-policy.mjs'",JSON.stringify(new URL('../lib/merchant-library-policy.mjs',import.meta.url).href));
 const {adminLogin,merchantLogin,loginError,safeSettings,createMerchantUser}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const response=(status,body)=>new Response(JSON.stringify(body),{status});
 test('login admin e diagnósticos simulados',async()=>{
