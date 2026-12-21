@@ -1,0 +1,18 @@
+KATALOGOFACIL — BARRA DE ANUNCIOS PRETA E SIMPLES
+Base: MINHAVITRINE-main (10) + atualizações anteriores disponíveis.
+
+1. Extraia o ZIP na raiz do repositório. Substitua os arquivos nos respectivos caminhos.
+   A versão de produção usa minhavitrine/: os três arquivos dentro de minhavitrine/lib são necessários.
+   Os arquivos de lib/ mantêm a estrutura legada da raiz compatível. O teste é opcional para deploy.
+2. Faça o deploy na Vercel e atualize o navegador com Ctrl+F5.
+3. No painel do lojista, abra Barra de anúncios. Ative/desative, edite o texto e use o botão de salvar já existente.
+4. Confira uma loja com mensagens personalizadas, uma loja com barra desativada, uma nova loja e /demo, no desktop e celular.
+
+- Fundo preto #000000, texto branco, largura integral, altura mínima de 28px (cresce quando texto longo quebra linha).
+- Mensagem padrão: Descubra sua próxima fragrância. A configuração padrão já existe em normalizeSettings; não exige gravação de SQL.
+- Mensagens antigas e estado desativado são preservados sem alterar o banco. Se houver várias mensagens, somente a primeira não vazia aparece, sem carrossel. Ao editar e salvar o texto, a lista antiga é substituída por uma única mensagem.
+- Cores e efeitos legados não são usados na apresentação; o backend continua aceitando os campos antigos por compatibilidade.
+- Não substitui CSS global, descrição de produtos, assistente ou configurações de loja.
+- Sem SQL. Sem API OpenAI.
+
+Validação local: 5/5 novos testes; 269/270 testes gerais da pasta minhavitrine. A falha anterior do teste de cabeçalho (header-logo-v219) permanece. Sintaxe JSX conferida. Build, deploy e revisão visual em navegador não realizados.
