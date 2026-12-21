@@ -1,7 +1,5 @@
-KATALOGOFACIL - Correcao de imagens olfativas
-
-Base: MAIN V21.42 + importacao CSV V21.43. Inclui somente os arquivos relacionados a exibicao de notas na vitrine; nao altera os arquivos do assistente ou upload multiplo.
-Extraia e substitua os arquivos nos mesmos caminhos do GitHub, especialmente minhavitrine/ (Root Directory do deploy anterior). Nao troque arquivos de outras pastas. Nao ha SQL adicional se as tabelas olfativas ja estiverem instaladas.
-As imagens sao selecionadas pela ficha publicada ou, se ela nao existir, pelas notas identificadas na descricao publica existente. O texto original nao e alterado. Sem imagem cadastrada ou correspondencia, nenhuma imagem e inventada. Rascunhos nao sao publicados. Ate seis imagens.
-Depois do deploy, teste /demo e uma loja real em um perfume com notas explicitas e imagens cadastradas.
-Testes locais na pasta minhavitrine: 243/244 passaram, incluindo 6 testes novos. Falha preexistente: header-logo-v219. Sem build completo ou teste de integracao com Supabase/ImageKit/Vercel.
+KATALOGOFÁCIL — ESPAÇAMENTO DO CABEÇALHO
+Base: atualização VITRINE PREMIUM.
+Substitua app/typography.css e minhavitrine/app/typography.css nas respectivas pastas do GitHub. Não substitua o restante do projeto. Faça o deploy e atualize a loja.
+No celular e na prévia estreita: 14 px de espaçamento entre as linhas e 14 px de respiro abaixo da busca; 8 px acima da linha de logo. No desktop: mínimo de 90 px na linha principal e 17 px de espaçamento vertical. A barra de anúncios, as cores e a busca permanecem como antes.
+Não requer SQL. Usa o mesmo componente compartilhado da demo e das lojas.

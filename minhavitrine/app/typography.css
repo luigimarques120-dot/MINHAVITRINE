@@ -105,3 +105,23 @@ button, input, select, textarea { font-family: inherit; }
   .store.kf-v20 .kf-pdp .mv18-buy,.store .kf-pdp .mv18-buy {padding:14px 12px;gap:12px;}
   .store .kf-pdp .mv18-buy-button {min-height:62px;}
 }
+
+
+/* Cabeçalho — respiro vertical entre a marca, busca e início da vitrine.
+   Container queries também cobrem a prévia mobile no painel desktop.
+   A altura do cabeçalho sobre o banner continua medida pelo ResizeObserver. */
+@container (max-width:700px) {
+  .store.retail-v8 .retail-header .storehead,
+  .store.kf-v20.retail-v8 .retail-header .storehead,
+  .store.kf-v20.kf-home.mv-header-overlay .storehead {
+    padding-block: 8px 14px;
+    row-gap: 14px;
+  }
+}
+@container (min-width:701px) {
+  .store.retail-v8 .retail-header .storehead,
+  .store.kf-v20.retail-v8 .retail-header .storehead {
+    min-height: 90px;
+    padding-block: 17px;
+  }
+}
