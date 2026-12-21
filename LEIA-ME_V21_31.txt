@@ -1,0 +1,5 @@
+KATALOGOFACIL V21.31 — Tipografia do menu lateral
+Base: V21.30. Extraia na raiz do repositorio, substituindo os arquivos dentro de minhavitrine.
+Menu com fonte de 16 px (15 px ate 360 px), caixa alta, linhas de pelo menos 57 px, divisorias finas e largura de 90% (maximo 420 px).
+Demo e lojas usam o mesmo CSS. Nenhuma alteracao de SQL, dependencias, banner ou cabecalho da vitrine.
+185 testes Node aprovados; CSS conferido no Chromium com HTML representativo em 320, 390, 430 e 1280 px. Build Next e deploy nao executados.
