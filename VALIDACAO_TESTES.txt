@@ -1,0 +1,1719 @@
+
+> katalogofacil@0.21.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: slug, prazo, normalização e data brasileira
+ok 1 - slug, prazo, normalização e data brasileira
+  ---
+  duration_ms: 47.793511
+  type: 'test'
+  ...
+# Subtest: validação de acesso e prazo
+ok 2 - validação de acesso e prazo
+  ---
+  duration_ms: 0.646217
+  type: 'test'
+  ...
+# Subtest: separa status e ordena vencimentos
+ok 3 - separa status e ordena vencimentos
+  ---
+  duration_ms: 0.278695
+  type: 'test'
+  ...
+# Subtest: cria usuário e loja sem devolver senha
+ok 4 - cria usuário e loja sem devolver senha
+  ---
+  duration_ms: 0.577201
+  type: 'test'
+  ...
+# Subtest: endereço duplicado não cria usuário
+ok 5 - endereço duplicado não cria usuário
+  ---
+  duration_ms: 0.52365
+  type: 'test'
+  ...
+# Subtest: falha limpa somente usuário recém-criado sem loja
+ok 6 - falha limpa somente usuário recém-criado sem loja
+  ---
+  duration_ms: 0.730024
+  type: 'test'
+  ...
+# Subtest: resposta perdida reconcilia cadastro e não remove conta
+ok 7 - resposta perdida reconcilia cadastro e não remove conta
+  ---
+  duration_ms: 0.417759
+  type: 'test'
+  ...
+# Subtest: default rotates in new and existing default stores
+ok 8 - default rotates in new and existing default stores
+  ---
+  duration_ms: 5.84562
+  type: 'test'
+  ...
+# Subtest: custom messages preserved; single custom stays static
+ok 9 - custom messages preserved; single custom stays static
+  ---
+  duration_ms: 0.479511
+  type: 'test'
+  ...
+# Subtest: disabled or empty stays hidden
+ok 10 - disabled or empty stays hidden
+  ---
+  duration_ms: 0.241929
+  type: 'test'
+  ...
+# Subtest: black bar has no divider and uses an integrated sticky header
+ok 11 - black bar has no divider and uses an integrated sticky header
+  ---
+  duration_ms: 0.543252
+  type: 'test'
+  ...
+# Subtest: both the public storefront and preview use the shared integrated header and rotate upwards
+ok 12 - both the public storefront and preview use the shared integrated header and rotate upwards
+  ---
+  duration_ms: 1.363108
+  type: 'test'
+  ...
+# Subtest: new recommended hero sizes are consistent in admin, merchant and library
+ok 13 - new recommended hero sizes are consistent in admin, merchant and library
+  ---
+  duration_ms: 1.821594
+  type: 'test'
+  ...
+# Subtest: responsive hero frame contains art and preserves desktop-only mobile fallback
+ok 14 - responsive hero frame contains art and preserves desktop-only mobile fallback
+  ---
+  duration_ms: 2.040096
+  type: 'test'
+  ...
+# Subtest: bulk import pairs new resolution filenames as well as old ones
+ok 15 - bulk import pairs new resolution filenames as well as old ones
+  ---
+  duration_ms: 1.636704
+  type: 'test'
+  ...
+# Subtest: ZIP deflate parses nested PC/MOBILE pairs and ignores metadata
+ok 16 - ZIP deflate parses nested PC/MOBILE pairs and ignores metadata
+  ---
+  duration_ms: 28.947603
+  type: 'test'
+  ...
+# Subtest: ZIP stored entries supported
+ok 17 - ZIP stored entries supported
+  ---
+  duration_ms: 0.578286
+  type: 'test'
+  ...
+# Subtest: bad CRC and invalid archives rejected
+ok 18 - bad CRC and invalid archives rejected
+  ---
+  duration_ms: 4.671792
+  type: 'test'
+  ...
+# Subtest: oversized images and unsupported ZIP compression rejected
+ok 19 - oversized images and unsupported ZIP compression rejected
+  ---
+  duration_ms: 308.201382
+  type: 'test'
+  ...
+# Subtest: folder names pair images even without device suffix, including nested paths
+ok 20 - folder names pair images even without device suffix, including nested paths
+  ---
+  duration_ms: 1.89866
+  type: 'test'
+  ...
+# Subtest: does not silently pair duplicate versions, incomplete pairs or conflicting device labels
+ok 21 - does not silently pair duplicate versions, incomplete pairs or conflicting device labels
+  ---
+  duration_ms: 1.08645
+  type: 'test'
+  ...
+# Subtest: manual desktop-only selection still allowed and pairs sorted numerically
+ok 22 - manual desktop-only selection still allowed and pairs sorted numerically
+  ---
+  duration_ms: 13.680996
+  type: 'test'
+  ...
+# Subtest: V17 defaults replace V16 including the old volume benefit
+ok 23 - V17 defaults replace V16 including the old volume benefit
+  ---
+  duration_ms: 3.072318
+  type: 'test'
+  ...
+# Subtest: custom title, icon, order and hidden status persist; empty list stays empty
+ok 24 - custom title, icon, order and hidden status persist; empty list stays empty
+  ---
+  duration_ms: 0.664155
+  type: 'test'
+  ...
+# Subtest: validates presets, invalid icons, length and duplicates
+ok 25 - validates presets, invalid icons, length and duplicates
+  ---
+  duration_ms: 0.758084
+  type: 'test'
+  ...
+# Subtest: demo shows all eight; real stores without WhatsApp hide the unconfigured benefit
+ok 26 - demo shows all eight; real stores without WhatsApp hide the unconfigured benefit
+  ---
+  duration_ms: 0.469274
+  type: 'test'
+  ...
+# Subtest: carousel wraps in either direction, one on mobile and four on desktop, no duplication
+ok 27 - carousel wraps in either direction, one on mobile and four on desktop, no duplication
+  ---
+  duration_ms: 0.547938
+  type: 'test'
+  ...
+# Subtest: demo and live stores share the storefront; visual editor offers benefits
+ok 28 - demo and live stores share the storefront; visual editor offers benefits
+  ---
+  duration_ms: 1.336871
+  type: 'test'
+  ...
+# Subtest: V17.1 wraps smoothly in both directions and uses four second interval
+ok 29 - V17.1 wraps smoothly in both directions and uses four second interval
+  ---
+  duration_ms: 0.395884
+  type: 'test'
+  ...
+# Subtest: V17.1 shares stable crossfade, reduced motion and discrete controls
+ok 30 - V17.1 shares stable crossfade, reduced motion and discrete controls
+  ---
+  duration_ms: 5.117877
+  type: 'test'
+  ...
+# Subtest: V17.3 has no dots or play/pause button; touch and keyboard can pause and resume
+ok 31 - V17.3 has no dots or play/pause button; touch and keyboard can pause and resume
+  ---
+  duration_ms: 3.174988
+  type: 'test'
+  ...
+# Subtest: logo-only selection with case-insensitive matching, blank URLs excluded
+ok 32 - logo-only selection with case-insensitive matching, blank URLs excluded
+  ---
+  duration_ms: 2.426549
+  type: 'test'
+  ...
+# Subtest: two large mobile logos, four tablet and seven desktop; incomplete final page has no clones
+ok 33 - two large mobile logos, four tablet and seven desktop; incomplete final page has no clones
+  ---
+  duration_ms: 0.686016
+  type: 'test'
+  ...
+# Subtest: shared storefront retains navigation and shows only logo images with no text fallback
+ok 34 - shared storefront retains navigation and shows only logo images with no text fallback
+  ---
+  duration_ms: 1.234972
+  type: 'test'
+  ...
+# Subtest: popular brands with images retain priority; unillustrated brands never enter pages
+ok 35 - popular brands with images retain priority; unillustrated brands never enter pages
+  ---
+  duration_ms: 2.05959
+  type: 'test'
+  ...
+# Subtest: all logos accessible exactly once via pages and expanded view
+ok 36 - all logos accessible exactly once via pages and expanded view
+  ---
+  duration_ms: 0.572868
+  type: 'test'
+  ...
+# Subtest: native manual scroll, no autoplay, and no play/pause controls
+ok 37 - native manual scroll, no autoplay, and no play/pause controls
+  ---
+  duration_ms: 0.780678
+  type: 'test'
+  ...
+# Subtest: native horizontal scroll and minimalist tabs with larger mobile logos
+ok 38 - native horizontal scroll and minimalist tabs with larger mobile logos
+  ---
+  duration_ms: 1.579014
+  type: 'test'
+  ...
+# Subtest: exports real names including accents and CSV escaping
+ok 39 - exports real names including accents and CSV escaping
+  ---
+  duration_ms: 14.166654
+  type: 'test'
+  ...
+# Subtest: matches exact brand names before normalized or alias matching
+ok 40 - matches exact brand names before normalized or alias matching
+  ---
+  duration_ms: 2.575428
+  type: 'test'
+  ...
+# Subtest: duplicate logos blocked and unrecognized remains editable
+ok 41 - duplicate logos blocked and unrecognized remains editable
+  ---
+  duration_ms: 0.677403
+  type: 'test'
+  ...
+# Subtest: brand import retains original brand for logo-named brands
+ok 42 - brand import retains original brand for logo-named brands
+  ---
+  duration_ms: 1.018347
+  type: 'test'
+  ...
+# Subtest: panel reuses existing ZIP parser and requires catalog brand before saving
+ok 43 - panel reuses existing ZIP parser and requires catalog brand before saving
+  ---
+  duration_ms: 34.862222
+  type: 'test'
+  ...
+# Subtest: single carousel: international relevance before all Arabic brands, including secondary categories, no duplicates
+ok 44 - single carousel: international relevance before all Arabic brands, including secondary categories, no duplicates
+  ---
+  duration_ms: 13.951397
+  type: 'test'
+  ...
+# Subtest: explicit catalog category overrides brand-name fallback; unknown brands and missing logos handled
+ok 45 - explicit catalog category overrides brand-name fallback; unknown brands and missing logos handled
+  ---
+  duration_ms: 0.955848
+  type: 'test'
+  ...
+# Subtest: logo-only category tabs follow explicit product classification and support legacy products
+ok 46 - logo-only category tabs follow explicit product classification and support legacy products
+  ---
+  duration_ms: 28.412392
+  type: 'test'
+  ...
+# Subtest: no logos or no perfume products produces empty tabs
+ok 47 - no logos or no perfume products produces empty tabs
+  ---
+  duration_ms: 0.576085
+  type: 'test'
+  ...
+# Subtest: category, filters, order and loaded page survive URL roundtrip
+ok 48 - category, filters, order and loaded page survive URL roundtrip
+  ---
+  duration_ms: 3.936161
+  type: 'test'
+  ...
+# Subtest: search and all catalog URLs can be opened independently and home clears catalog params
+ok 49 - search and all catalog URLs can be opened independently and home clears catalog params
+  ---
+  duration_ms: 1.412335
+  type: 'test'
+  ...
+# Subtest: invalid params safely fall back and arrays from server work
+ok 50 - invalid params safely fall back and arrays from server work
+  ---
+  duration_ms: 0.338127
+  type: 'test'
+  ...
+# Subtest: storefront restores route state, and filters use draft and native dialog
+ok 51 - storefront restores route state, and filters use draft and native dialog
+  ---
+  duration_ms: 1.086495
+  type: 'test'
+  ...
+# Subtest: sort by price keeps consultation last in both directions and uses displayed price
+ok 52 - sort by price keeps consultation last in both directions and uses displayed price
+  ---
+  duration_ms: 2.555347
+  type: 'test'
+  ...
+# Subtest: volume and price range must refer to the same variant
+ok 53 - volume and price range must refer to the same variant
+  ---
+  duration_ms: 0.535596
+  type: 'test'
+  ...
+# Subtest: filters combine, category hidden is not selectable, unknown price excluded in range
+ok 54 - filters combine, category hidden is not selectable, unknown price excluded in range
+  ---
+  duration_ms: 1.327383
+  type: 'test'
+  ...
+# Subtest: options derived from actual catalog, disabled stock preserved, and name sort
+ok 55 - options derived from actual catalog, disabled stock preserved, and name sort
+  ---
+  duration_ms: 12.41713
+  type: 'test'
+  ...
+# Subtest: shared storefront uses dedicated results component, and demo marker matches version
+ok 56 - shared storefront uses dedicated results component, and demo marker matches version
+  ---
+  duration_ms: 0.777684
+  type: 'test'
+  ...
+# Subtest: relevance prioritizes exact name in search and retains original order without query
+ok 57 - relevance prioritizes exact name in search and retains original order without query
+  ---
+  duration_ms: 0.740127
+  type: 'test'
+  ...
+# Subtest: category auto advance is one measured card at 3 seconds, stops at end before restarting
+ok 58 - category auto advance is one measured card at 3 seconds, stops at end before restarting
+  ---
+  duration_ms: 1.63042
+  type: 'test'
+  ...
+# Subtest: mobile-only rail keeps transparent artwork and uses measured viewport
+ok 59 - mobile-only rail keeps transparent artwork and uses measured viewport
+  ---
+  duration_ms: 3.296425
+  type: 'test'
+  ...
+# Subtest: category circle retains the original full-strength merchant accent
+ok 60 - category circle retains the original full-strength merchant accent
+  ---
+  duration_ms: 2.38643
+  type: 'test'
+  ...
+# Subtest: one rail includes all available categories once and labels retain gender
+ok 61 - one rail includes all available categories once and labels retain gender
+  ---
+  duration_ms: 6.140402
+  type: 'test'
+  ...
+# Subtest: empty and hidden categories stay hidden, duplicate ids omitted
+ok 62 - empty and hidden categories stay hidden, duplicate ids omitted
+  ---
+  duration_ms: 0.757806
+  type: 'test'
+  ...
+# Subtest: custom category names and configured order are preserved
+ok 63 - custom category names and configured order are preserved
+  ---
+  duration_ms: 0.669157
+  type: 'test'
+  ...
+# Subtest: default uploaded art is inherited and custom transparent artwork wins
+ok 64 - default uploaded art is inherited and custom transparent artwork wins
+  ---
+  duration_ms: 22.872098
+  type: 'test'
+  ...
+# Subtest: shared storefront uses independent theme circle and category navigation
+ok 65 - shared storefront uses independent theme circle and category navigation
+  ---
+  duration_ms: 10.216054
+  type: 'test'
+  ...
+# Subtest: optional art can be selected for demo without becoming global default
+ok 66 - optional art can be selected for demo without becoming global default
+  ---
+  duration_ms: 2.7559
+  type: 'test'
+  ...
+# Subtest: demo can mix personal uploads and ready-made banners, limit 6
+ok 67 - demo can mix personal uploads and ready-made banners, limit 6
+  ---
+  duration_ms: 0.789942
+  type: 'test'
+  ...
+# Subtest: promo choice enables demo promo only; archived art hidden
+ok 68 - promo choice enables demo promo only; archived art hidden
+  ---
+  duration_ms: 8.395309
+  type: 'test'
+  ...
+# Subtest: admin and merchant use common library picker with desktop and mobile preview
+ok 69 - admin and merchant use common library picker with desktop and mobile preview
+  ---
+  duration_ms: 7.664397
+  type: 'test'
+  ...
+# Subtest: demo exposes both collections even with empty library
+ok 70 - demo exposes both collections even with empty library
+  ---
+  duration_ms: 30.400067
+  type: 'test'
+  ...
+# Subtest: demo preserves all real collection items
+ok 71 - demo preserves all real collection items
+  ---
+  duration_ms: 20.287476
+  type: 'test'
+  ...
+# Subtest: demo custom banners and colors override library defaults only for demo
+ok 72 - demo custom banners and colors override library defaults only for demo
+  ---
+  duration_ms: 3.943701
+  type: 'test'
+  ...
+# Subtest: invalid demo images and colors rejected
+ok 73 - invalid demo images and colors rejected
+  ---
+  duration_ms: 0.487707
+  type: 'test'
+  ...
+# Subtest: same logo source, preserved details and smooth crossfade
+ok 74 - same logo source, preserved details and smooth crossfade
+  ---
+  duration_ms: 3.986374
+  type: 'test'
+  ...
+# Subtest: detail mode persists and can be disabled for white logos
+ok 75 - detail mode persists and can be disabled for white logos
+  ---
+  duration_ms: 3.60217
+  type: 'test'
+  ...
+# Subtest: folder valid, no imported price
+ok 76 - folder valid, no imported price
+  ---
+  duration_ms: 2.381238
+  type: 'test'
+  ...
+# Subtest: missing image
+ok 77 - missing image
+  ---
+  duration_ms: 0.487512
+  type: 'test'
+  ...
+# Subtest: invalid category
+ok 78 - invalid category
+  ---
+  duration_ms: 0.216321
+  type: 'test'
+  ...
+# Subtest: missing cover
+ok 79 - missing cover
+  ---
+  duration_ms: 3.725306
+  type: 'test'
+  ...
+# Subtest: original Epoca JSON works without conversion
+ok 80 - original Epoca JSON works without conversion
+  ---
+  duration_ms: 13.517557
+  type: 'test'
+  ...
+# Subtest: groups confirmed volumes, keeps concentrations separate
+ok 81 - groups confirmed volumes, keeps concentrations separate
+  ---
+  duration_ms: 1.872431
+  type: 'test'
+  ...
+# Subtest: missing volume or gender is not invented
+ok 82 - missing volume or gender is not invented
+  ---
+  duration_ms: 0.525231
+  type: 'test'
+  ...
+# Subtest: body splash and international categories
+ok 83 - body splash and international categories
+  ---
+  duration_ms: 0.97196
+  type: 'test'
+  ...
+# Subtest: modern JSON unchanged
+ok 84 - modern JSON unchanged
+  ---
+  duration_ms: 0.347242
+  type: 'test'
+  ...
+# Subtest: body splash without gender is accepted without inventing gender
+ok 85 - body splash without gender is accepted without inventing gender
+  ---
+  duration_ms: 0.399345
+  type: 'test'
+  ...
+# Subtest: Victoria’s Secret without gender uses both body categories
+ok 86 - Victoria’s Secret without gender uses both body categories
+  ---
+  duration_ms: 2.466677
+  type: 'test'
+  ...
+# Subtest: gender terms in title work when source gender is missing or unknown
+ok 87 - gender terms in title work when source gender is missing or unknown
+  ---
+  duration_ms: 1.653813
+  type: 'test'
+  ...
+# Subtest: unknown gender is confined to body-only categories
+ok 88 - unknown gender is confined to body-only categories
+  ---
+  duration_ms: 1.102583
+  type: 'test'
+  ...
+# Subtest: body volumes merge even when only one has a known gender
+ok 89 - body volumes merge even when only one has a known gender
+  ---
+  duration_ms: 1.111916
+  type: 'test'
+  ...
+# Subtest: ficha publicada sem notas visuais usa a pirâmide e aliases
+ok 90 - ficha publicada sem notas visuais usa a pirâmide e aliases
+  ---
+  duration_ms: 3.972482
+  type: 'test'
+  ...
+# Subtest: descrição pública existente recebe imagens sem mudar o texto
+ok 91 - descrição pública existente recebe imagens sem mudar o texto
+  ---
+  duration_ms: 1.45064
+  type: 'test'
+  ...
+# Subtest: não inventa imagens, não confunde parte de palavra e limita a seis
+ok 92 - não inventa imagens, não confunde parte de palavra e limita a seis
+  ---
+  duration_ms: 0.518586
+  type: 'test'
+  ...
+# Subtest: prioriza notas visuais existentes, completa com pirâmide
+ok 93 - prioriza notas visuais existentes, completa com pirâmide
+  ---
+  duration_ms: 0.250572
+  type: 'test'
+  ...
+# Subtest: rota pública mantém rascunhos privados e fallback separado da descrição
+ok 94 - rota pública mantém rascunhos privados e fallback separado da descrição
+  ---
+  duration_ms: 0.633351
+  type: 'test'
+  ...
+# Subtest: ficha com nota sem imagem completa com notas da descrição pública
+ok 95 - ficha com nota sem imagem completa com notas da descrição pública
+  ---
+  duration_ms: 0.305101
+  type: 'test'
+  ...
+# Subtest: Coconut Passion: separates pasted title, notes and facts without rewriting source
+ok 96 - Coconut Passion: separates pasted title, notes and facts without rewriting source
+  ---
+  duration_ms: 9.998825
+  type: 'test'
+  ...
+# Subtest: published profile wins, retains its notes and family
+ok 97 - published profile wins, retains its notes and family
+  ---
+  duration_ms: 1.290448
+  type: 'test'
+  ...
+# Subtest: no missing metadata invented; notes without pictures remain as labels; https only
+ok 98 - no missing metadata invented; notes without pictures remain as labels; https only
+  ---
+  duration_ms: 0.442767
+  type: 'test'
+  ...
+# Subtest: html stripped, empty fields omitted, and six note limit
+ok 99 - html stripped, empty fields omitted, and six note limit
+  ---
+  duration_ms: 0.40819
+  type: 'test'
+  ...
+# Subtest: selected volume is displayed rather than conflicting scraped volume
+ok 100 - selected volume is displayed rather than conflicting scraped volume
+  ---
+  duration_ms: 0.350744
+  type: 'test'
+  ...
+# Subtest: non-olfactory Tipo stays Tipo; different flankers are not silently deleted
+ok 101 - non-olfactory Tipo stays Tipo; different flankers are not silently deleted
+  ---
+  duration_ms: 0.806786
+  type: 'test'
+  ...
+# Subtest: demo and tenant product pages share the new description renderer
+ok 102 - demo and tenant product pages share the new description renderer
+  ---
+  duration_ms: 0.786992
+  type: 'test'
+  ...
+# Subtest: multiline explicit headings retain their values
+ok 103 - multiline explicit headings retain their values
+  ---
+  duration_ms: 0.271884
+  type: 'test'
+  ...
+# Subtest: notas usam imagens compartilhadas e não inventam imagens
+ok 104 - notas usam imagens compartilhadas e não inventam imagens
+  ---
+  duration_ms: 5.122062
+  type: 'test'
+  ...
+# Subtest: validação de campos e fontes
+ok 105 - validação de campos e fontes
+  ---
+  duration_ms: 0.569481
+  type: 'test'
+  ...
+# Subtest: 308 modelos, SQL de vínculo não sobrescreve fichas e não altera produtos
+ok 106 - 308 modelos, SQL de vínculo não sobrescreve fichas e não altera produtos
+  ---
+  duration_ms: 5.724682
+  type: 'test'
+  ...
+# Subtest: somente fichas publicadas são entregues às vitrines
+ok 107 - somente fichas publicadas são entregues às vitrines
+  ---
+  duration_ms: 0.566718
+  type: 'test'
+  ...
+# Subtest: all eligible products are retained in each gender tab, regardless of input order
+ok 108 - all eligible products are retained in each gender tab, regardless of input order
+  ---
+  duration_ms: 31.067189
+  type: 'test'
+  ...
+# Subtest: international tabs exclude arabian and body splash products
+ok 109 - international tabs exclude arabian and body splash products
+  ---
+  duration_ms: 0.793316
+  type: 'test'
+  ...
+# Subtest: a disabled or missing category never appears in its tab
+ok 110 - a disabled or missing category never appears in its tab
+  ---
+  duration_ms: 3.276587
+  type: 'test'
+  ...
+# Subtest: unisex catalog items retain one unique product across home collections
+ok 111 - unisex catalog items retain one unique product across home collections
+  ---
+  duration_ms: 2.262741
+  type: 'test'
+  ...
+# Subtest: all six gender tabs retain hundreds of products without a quota
+ok 112 - all six gender tabs retain hundreds of products without a quota
+  ---
+  duration_ms: 221.504875
+  type: 'test'
+  ...
+# Subtest: four categories retain all their products even when every product is featured
+ok 113 - four categories retain all their products even when every product is featured
+  ---
+  duration_ms: 11.731336
+  type: 'test'
+  ...
+# Subtest: switching tabs independently selects the exact category, including an empty tab
+ok 114 - switching tabs independently selects the exact category, including an empty tab
+  ---
+  duration_ms: 1.179604
+  type: 'test'
+  ...
+# Subtest: hidden categories cannot be selected or leak into another tab
+ok 115 - hidden categories cannot be selected or leak into another tab
+  ---
+  duration_ms: 1.101515
+  type: 'test'
+  ...
+# Subtest: unisex belongs exclusively to its own tab even with legacy dual assignments
+ok 116 - unisex belongs exclusively to its own tab even with legacy dual assignments
+  ---
+  duration_ms: 6.196855
+  type: 'test'
+  ...
+# Subtest: legacy women never match men; Arabic brands and unisex recognized; explicit assignments win
+ok 117 - legacy women never match men; Arabic brands and unisex recognized; explicit assignments win
+  ---
+  duration_ms: 5.119192
+  type: 'test'
+  ...
+# Subtest: shared storefront keeps section-scoped selection and links to the active category
+ok 118 - shared storefront keeps section-scoped selection and links to the active category
+  ---
+  duration_ms: 2.667587
+  type: 'test'
+  ...
+# Subtest: only the original is visible in solid header; only the white mask in transparent header
+ok 119 - only the original is visible in solid header; only the white mask in transparent header
+  ---
+  duration_ms: 2.85988
+  type: 'test'
+  ...
+# Subtest: demo admin and merchant admin use the same masked logo preview
+ok 120 - demo admin and merchant admin use the same masked logo preview
+  ---
+  duration_ms: 2.078348
+  type: 'test'
+  ...
+# Subtest: mobile overlay header adds breathing room above search without changing desktop
+ok 121 - mobile overlay header adds breathing room above search without changing desktop
+  ---
+  duration_ms: 1.059951
+  type: 'test'
+  ...
+# Subtest: short display name keeps Miss Dior and concentration
+ok 122 - short display name keeps Miss Dior and concentration
+  ---
+  duration_ms: 2.113889
+  type: 'test'
+  ...
+# Subtest: multiple volumes show actual lowest available price and route to selection
+ok 123 - multiple volumes show actual lowest available price and route to selection
+  ---
+  duration_ms: 2.414157
+  type: 'test'
+  ...
+# Subtest: unknown prices are not turned into false minimums
+ok 124 - unknown prices are not turned into false minimums
+  ---
+  duration_ms: 0.165584
+  type: 'test'
+  ...
+# Subtest: single volume can be added directly and unavailable stock remains unavailable
+ok 125 - single volume can be added directly and unavailable stock remains unavailable
+  ---
+  duration_ms: 0.182976
+  type: 'test'
+  ...
+# Subtest: featured products remain in their category and each shelf has unique products
+ok 126 - featured products remain in their category and each shelf has unique products
+  ---
+  duration_ms: 3.45535
+  type: 'test'
+  ...
+# Subtest: hidden category does not enter collection
+ok 127 - hidden category does not enter collection
+  ---
+  duration_ms: 0.228179
+  type: 'test'
+  ...
+# Subtest: feature disabled releases products for other shelves
+ok 128 - feature disabled releases products for other shelves
+  ---
+  duration_ms: 0.147964
+  type: 'test'
+  ...
+# Subtest: platform rebrand does not change authentication or ImageKit paths
+ok 129 - platform rebrand does not change authentication or ImageKit paths
+  ---
+  duration_ms: 3.25833
+  type: 'test'
+  ...
+# Subtest: live stores and demo use shared home and preserve store theme variables
+ok 130 - live stores and demo use shared home and preserve store theme variables
+  ---
+  duration_ms: 5.001444
+  type: 'test'
+  ...
+# Subtest: V21.3 purple theme is scoped to public platform and demo
+ok 131 - V21.3 purple theme is scoped to public platform and demo
+  ---
+  duration_ms: 5.891927
+  type: 'test'
+  ...
+# Subtest: landing defaults match existing plan prices and avoid invented clients or contact
+ok 132 - landing defaults match existing plan prices and avoid invented clients or contact
+  ---
+  duration_ms: 3.448555
+  type: 'test'
+  ...
+# Subtest: landing validates prices and contact, strips unknown fields and disallows unsafe URLs
+ok 133 - landing validates prices and contact, strips unknown fields and disallows unsafe URLs
+  ---
+  duration_ms: 2.849022
+  type: 'test'
+  ...
+# Subtest: settings and uploads are restricted to admin and separate from store settings
+ok 134 - settings and uploads are restricted to admin and separate from store settings
+  ---
+  duration_ms: 1.381898
+  type: 'test'
+  ...
+# Subtest: page links to real demo and only shows configured reviews and contact
+ok 135 - page links to real demo and only shows configured reviews and contact
+  ---
+  duration_ms: 0.916722
+  type: 'test'
+  ...
+# Subtest: platform logo uses default for legacy settings and persists valid custom logo
+ok 136 - platform logo uses default for legacy settings and persists valid custom logo
+  ---
+  duration_ms: 1.433967
+  type: 'test'
+  ...
+# Subtest: admin controls platform logo and only demo uses shared platform branding
+ok 137 - admin controls platform logo and only demo uses shared platform branding
+  ---
+  duration_ms: 3.958194
+  type: 'test'
+  ...
+# Subtest: demo shares platform brand, and header effect is persisted
+ok 138 - demo shares platform brand, and header effect is persisted
+  ---
+  duration_ms: 1.359154
+  type: 'test'
+  ...
+# Subtest: shared branding and white sales header keep uploaded logo readable
+ok 139 - shared branding and white sales header keep uploaded logo readable
+  ---
+  duration_ms: 6.358771
+  type: 'test'
+  ...
+# Subtest: sales page explicitly opts into light header with no obsolete dark overrides
+ok 140 - sales page explicitly opts into light header with no obsolete dark overrides
+  ---
+  duration_ms: 4.292638
+  type: 'test'
+  ...
+# [MV_LOGIN] CREDENCIAIS
+# [MV_LOGIN] CONEXAO_SUPABASE
+# [MV_DB] { resource: 'admins', method: 'GET', status: 403, pgCode: 'UNKNOWN' }
+# [MV_LOGIN] BANCO_403
+# Subtest: login admin e diagnósticos simulados
+ok 141 - login admin e diagnósticos simulados
+  ---
+  duration_ms: 59.329488
+  type: 'test'
+  ...
+# Subtest: benefícios são aceitos e validados pelo servidor
+ok 142 - benefícios são aceitos e validados pelo servidor
+  ---
+  duration_ms: 3.372029
+  type: 'test'
+  ...
+# Subtest: merchant header settings persist and reject unsafe logo URL
+ok 143 - merchant header settings persist and reject unsafe logo URL
+  ---
+  duration_ms: 0.317747
+  type: 'test'
+  ...
+# Subtest: merchant alias login and existing email both go through Supabase Auth
+ok 144 - merchant alias login and existing email both go through Supabase Auth
+  ---
+  duration_ms: 1.545738
+  type: 'test'
+  ...
+# Subtest: admin creates confirmed internal auth account with service role
+ok 145 - admin creates confirmed internal auth account with service role
+  ---
+  duration_ms: 2.510203
+  type: 'test'
+  ...
+# Subtest: password change reauthenticates the current user and sends only the new password to Auth
+ok 146 - password change reauthenticates the current user and sends only the new password to Auth
+  ---
+  duration_ms: 1.801804
+  type: 'test'
+  ...
+# Subtest: both storefronts persist independent logo sizes with unchanged defaults
+ok 147 - both storefronts persist independent logo sizes with unchanged defaults
+  ---
+  duration_ms: 2.637919
+  type: 'test'
+  ...
+# Subtest: both panels use the same visible range and preserve the setting in the live previews
+ok 148 - both panels use the same visible range and preserve the setting in the live previews
+  ---
+  duration_ms: 1.670881
+  type: 'test'
+  ...
+# Subtest: home includes the real merchant assistant only on the active merchant home, retaining the dedicated route
+ok 149 - home includes the real merchant assistant only on the active merchant home, retaining the dedicated route
+  ---
+  duration_ms: 15.062578
+  type: 'test'
+  ...
+# Subtest: compact assistant uses existing preview and explicit confirmation, refreshes storefront after applying
+ok 150 - compact assistant uses existing preview and explicit confirmation, refreshes storefront after applying
+  ---
+  duration_ms: 4.673687
+  type: 'test'
+  ...
+# Subtest: simple price lists with comma decimals and optional volume
+ok 151 - simple price lists with comma decimals and optional volume
+  ---
+  duration_ms: 43.071676
+  type: 'test'
+  ...
+# Subtest: direct parsing does not treat removal or price edits as add
+ok 152 - direct parsing does not treat removal or price edits as add
+  ---
+  duration_ms: 4.913898
+  type: 'test'
+  ...
+# Subtest: ambiguous volume requires clarification
+ok 153 - ambiguous volume requires clarification
+  ---
+  duration_ms: 3.880906
+  type: 'test'
+  ...
+# Subtest: remove only toggles visibility and preserves price and stock
+ok 154 - remove only toggles visibility and preserves price and stock
+  ---
+  duration_ms: 4.307642
+  type: 'test'
+  ...
+# Subtest: restore hidden variant
+ok 155 - restore hidden variant
+  ---
+  duration_ms: 0.505118
+  type: 'test'
+  ...
+# Subtest: percent change only active store listings
+ok 156 - percent change only active store listings
+  ---
+  duration_ms: 0.323022
+  type: 'test'
+  ...
+# Subtest: price and stock change combined without losing snapshot
+ok 157 - price and stock change combined without losing snapshot
+  ---
+  duration_ms: 2.94728
+  type: 'test'
+  ...
+# Subtest: no price is distinct from zero
+ok 158 - no price is distinct from zero
+  ---
+  duration_ms: 3.614018
+  type: 'test'
+  ...
+# Subtest: does not create unknown product or mutate missing store listing
+ok 159 - does not create unknown product or mutate missing store listing
+  ---
+  duration_ms: 4.627008
+  type: 'test'
+  ...
+# Subtest: invalid values and unsupported commands rejected
+ok 160 - invalid values and unsupported commands rejected
+  ---
+  duration_ms: 9.946384
+  type: 'test'
+  ...
+# Subtest: interpretação direta: Asad tradicional 100ml - R$ 189,90
+ok 161 - interpretação direta: Asad tradicional 100ml - R$ 189,90
+  ---
+  duration_ms: 6.575457
+  type: 'test'
+  ...
+# Subtest: interpretação direta: QUERO ASAD 100ML POR 189,90
+ok 162 - interpretação direta: QUERO ASAD 100ML POR 189,90
+  ---
+  duration_ms: 0.242106
+  type: 'test'
+  ...
+# Subtest: interpretação direta: Asad 100 ml: 189,90
+ok 163 - interpretação direta: Asad 100 ml: 189,90
+  ---
+  duration_ms: 0.16323
+  type: 'test'
+  ...
+# Subtest: interpretação direta: Asad 100ml R$ 189,90
+ok 164 - interpretação direta: Asad 100ml R$ 189,90
+  ---
+  duration_ms: 0.145243
+  type: 'test'
+  ...
+# Subtest: interpretação direta: Altere o preço do Asad 100 ml para R$ 189,90
+ok 165 - interpretação direta: Altere o preço do Asad 100 ml para R$ 189,90
+  ---
+  duration_ms: 2.166969
+  type: 'test'
+  ...
+# Subtest: tradicional never substitutes a flanker
+ok 166 - tradicional never substitutes a flanker
+  ---
+  duration_ms: 6.120343
+  type: 'test'
+  ...
+# Subtest: flanker-specific name is exact
+ok 167 - flanker-specific name is exact
+  ---
+  duration_ms: 0.186834
+  type: 'test'
+  ...
+# Subtest: typo suggests but never changes product
+ok 168 - typo suggests but never changes product
+  ---
+  duration_ms: 0.278809
+  type: 'test'
+  ...
+# Subtest: stock absolute, not additive; disabling does not hide
+ok 169 - stock absolute, not additive; disabling does not hide
+  ---
+  duration_ms: 1.777918
+  type: 'test'
+  ...
+# Subtest: brand includes active products only, with brand alias
+ok 170 - brand includes active products only, with brand alias
+  ---
+  duration_ms: 1.451912
+  type: 'test'
+  ...
+# Subtest: price adjustments and visibility in free mode
+ok 171 - price adjustments and visibility in free mode
+  ---
+  duration_ms: 0.856739
+  type: 'test'
+  ...
+# Subtest: ambiguous names are not silently selected
+ok 172 - ambiguous names are not silently selected
+  ---
+  duration_ms: 0.313668
+  type: 'test'
+  ...
+# Subtest: numbered names with no explicit price are not parsed as price
+ok 173 - numbered names with no explicit price are not parsed as price
+  ---
+  duration_ms: 7.644185
+  type: 'test'
+  ...
+# Subtest: 20 separate simulated shops, 100 commands each, no shared state
+ok 174 - 20 separate simulated shops, 100 commands each, no shared state
+  ---
+  duration_ms: 1223.172017
+  type: 'test'
+  ...
+# Subtest: gallery search ignores accents and case
+ok 175 - gallery search ignores accents and case
+  ---
+  duration_ms: 4.562233
+  type: 'test'
+  ...
+# Subtest: gallery selection ordered, removable and respects available slots
+ok 176 - gallery selection ordered, removable and respects available slots
+  ---
+  duration_ms: 0.317652
+  type: 'test'
+  ...
+# Subtest: full editor and home preview are connected to existing store data and do not post orders
+ok 177 - full editor and home preview are connected to existing store data and do not post orders
+  ---
+  duration_ms: 3.490914
+  type: 'test'
+  ...
+# Subtest: announcement settings remain safe and backwards compatible
+ok 178 - announcement settings remain safe and backwards compatible
+  ---
+  duration_ms: 1.710658
+  type: 'test'
+  ...
+# Subtest: banner board displays resolved shared default without changing settings
+ok 179 - banner board displays resolved shared default without changing settings
+  ---
+  duration_ms: 1.351288
+  type: 'test'
+  ...
+# Subtest: gallery appends paired assets without duplicate or exceeding six
+ok 180 - gallery appends paired assets without duplicate or exceeding six
+  ---
+  duration_ms: 0.451365
+  type: 'test'
+  ...
+# Subtest: reordering preserves desktop and mobile as a pair
+ok 181 - reordering preserves desktop and mobile as a pair
+  ---
+  duration_ms: 0.35149
+  type: 'test'
+  ...
+# Subtest: merchant uses visual board and conditional save bar; old admin editor stays available
+ok 182 - merchant uses visual board and conditional save bar; old admin editor stays available
+  ---
+  duration_ms: 1.289414
+  type: 'test'
+  ...
+# Subtest: home tools point to independent existing routes
+ok 183 - home tools point to independent existing routes
+  ---
+  duration_ms: 2.020831
+  type: 'test'
+  ...
+# Subtest: compact home preserves guide and status but removes duplicate preview actions
+ok 184 - compact home preserves guide and status but removes duplicate preview actions
+  ---
+  duration_ms: 3.789748
+  type: 'test'
+  ...
+# Subtest: central category identity and photos cannot be overridden, while order and visibility remain selectable
+ok 185 - central category identity and photos cannot be overridden, while order and visibility remain selectable
+  ---
+  duration_ms: 4.290588
+  type: 'test'
+  ...
+# Subtest: old local media overrides are suppressed at rendering, and only published global defaults are used
+ok 186 - old local media overrides are suppressed at rendering, and only published global defaults are used
+  ---
+  duration_ms: 25.45629
+  type: 'test'
+  ...
+# Subtest: merchant settings writes ignore forged category, brand and product placeholder images and retain own banners
+ok 187 - merchant settings writes ignore forged category, brand and product placeholder images and retain own banners
+  ---
+  duration_ms: 1.921812
+  type: 'test'
+  ...
+# Subtest: merchant uploads allow own branding and banners, not master product, category or brand art
+ok 188 - merchant uploads allow own branding and banners, not master product, category or brand art
+  ---
+  duration_ms: 0.673201
+  type: 'test'
+  ...
+# Subtest: category search matches storefront legacy unisex classification and pages after filtering
+ok 189 - category search matches storefront legacy unisex classification and pages after filtering
+  ---
+  duration_ms: 12.519746
+  type: 'test'
+  ...
+# Subtest: server routes and actual storefront enforce centralized images, not just client UI
+ok 190 - server routes and actual storefront enforce centralized images, not just client UI
+  ---
+  duration_ms: 1.563808
+  type: 'test'
+  ...
+# Subtest: identificador sem e-mail normalizado e compatível com conta antiga
+ok 191 - identificador sem e-mail normalizado e compatível com conta antiga
+  ---
+  duration_ms: 2.70776
+  type: 'test'
+  ...
+# Subtest: geradores seguros produzem formatos válidos e senhas fortes
+ok 192 - geradores seguros produzem formatos válidos e senhas fortes
+  ---
+  duration_ms: 87.604214
+  type: 'test'
+  ...
+# Subtest: cadastro com usuário tem alias interno sem e-mail do cliente
+ok 193 - cadastro com usuário tem alias interno sem e-mail do cliente
+  ---
+  duration_ms: 1.806164
+  type: 'test'
+  ...
+# Subtest: cadastro envia alias para Auth e não persiste credenciais em stores
+ok 194 - cadastro envia alias para Auth e não persiste credenciais em stores
+  ---
+  duration_ms: 1.307307
+  type: 'test'
+  ...
+# Subtest: formulário gera credenciais e login aceita usuário, admin continua protegido
+ok 195 - formulário gera credenciais e login aceita usuário, admin continua protegido
+  ---
+  duration_ms: 0.783089
+  type: 'test'
+  ...
+# Subtest: merchant direct routes roundtrip without resetting to home
+ok 196 - merchant direct routes roundtrip without resetting to home
+  ---
+  duration_ms: 2.66667
+  type: 'test'
+  ...
+# Subtest: every guide step has a dedicated direct URL
+ok 197 - every guide step has a dedicated direct URL
+  ---
+  duration_ms: 0.55997
+  type: 'test'
+  ...
+# Subtest: three-step setup resumes from first pending step, distinguishes skipped and complete
+ok 198 - three-step setup resumes from first pending step, distinguishes skipped and complete
+  ---
+  duration_ms: 1.508287
+  type: 'test'
+  ...
+# Subtest: six-step progress migrates without losing completed identity and contact steps
+ok 199 - six-step progress migrates without losing completed identity and contact steps
+  ---
+  duration_ms: 1.719991
+  type: 'test'
+  ...
+# Subtest: old direct URLs still open and prices stay in the product guide
+ok 200 - old direct URLs still open and prices stay in the product guide
+  ---
+  duration_ms: 0.987534
+  type: 'test'
+  ...
+# Subtest: the guide is optional and the home is never automatically replaced by setup
+ok 201 - the guide is optional and the home is never automatically replaced by setup
+  ---
+  duration_ms: 2.16305
+  type: 'test'
+  ...
+# Subtest: legacy shops are not forced into the guide
+ok 202 - legacy shops are not forced into the guide
+  ---
+  duration_ms: 0.515479
+  type: 'test'
+  ...
+# Subtest: session visual drafts survive refresh and cannot cross store or overwrite changed base
+ok 203 - session visual drafts survive refresh and cannot cross store or overwrite changed base
+  ---
+  duration_ms: 4.693934
+  type: 'test'
+  ...
+# Subtest: routes share persistent layout, navigation uses actual path and browser router
+ok 204 - routes share persistent layout, navigation uses actual path and browser router
+  ---
+  duration_ms: 2.989454
+  type: 'test'
+  ...
+# Subtest: progress, bulk prices and catalog publication are protected by existing store authorization
+ok 205 - progress, bulk prices and catalog publication are protected by existing store authorization
+  ---
+  duration_ms: 1.050282
+  type: 'test'
+  ...
+# Subtest: direct essential tools have individual pages including account
+ok 206 - direct essential tools have individual pages including account
+  ---
+  duration_ms: 3.849639
+  type: 'test'
+  ...
+# Subtest: price and visibility are independent and cannot overwrite stock or media
+ok 207 - price and visibility are independent and cannot overwrite stock or media
+  ---
+  duration_ms: 1.894577
+  type: 'test'
+  ...
+# Subtest: password validation rejects short, unchanged and overlong passwords
+ok 208 - password validation rejects short, unchanged and overlong passwords
+  ---
+  duration_ms: 0.778697
+  type: 'test'
+  ...
+# Subtest: merchant edit endpoint scopes visibility and price to authorized store
+ok 209 - merchant edit endpoint scopes visibility and price to authorized store
+  ---
+  duration_ms: 1.439738
+  type: 'test'
+  ...
+# [MV_UPLOAD] { stage: 'rate_limit', code: 'BANCO_403', pgCode: '42501' }
+# [MV_UPLOAD] { stage: 'auth', code: 'BANCO_403', pgCode: '42501' }
+# [MV_UPLOAD] { stage: 'store', code: 'BANCO_403', pgCode: '42501' }
+# Subtest: merchant logo upload checks owner and rate limit before ImageKit
+ok 210 - merchant logo upload checks owner and rate limit before ImageKit
+  ---
+  duration_ms: 63.181221
+  type: 'test'
+  ...
+# Subtest: missing permissions on rate limit produce identifiable 503 and never call ImageKit
+ok 211 - missing permissions on rate limit produce identifiable 503 and never call ImageKit
+  ---
+  duration_ms: 19.780567
+  type: 'test'
+  ...
+# Subtest: store query and auth errors remain distinguishable
+ok 212 - store query and auth errors remain distinguishable
+  ---
+  duration_ms: 28.58205
+  type: 'test'
+  ...
+# Subtest: rate limit, unauthorized store and forbidden merchant media stay enforced
+ok 213 - rate limit, unauthorized store and forbidden merchant media stay enforced
+  ---
+  duration_ms: 41.401919
+  type: 'test'
+  ...
+# Subtest: admin library upload retains its batch exception
+ok 214 - admin library upload retains its batch exception
+  ---
+  duration_ms: 10.008651
+  type: 'test'
+  ...
+# Subtest: editor does not report success during failed logo upload or unconfirmed publication
+ok 215 - editor does not report success during failed logo upload or unconfirmed publication
+  ---
+  duration_ms: 1.385743
+  type: 'test'
+  ...
+# Subtest: SQL repairs only rate-control privileges and preserves the limit
+ok 216 - SQL repairs only rate-control privileges and preserves the limit
+  ---
+  duration_ms: 0.831892
+  type: 'test'
+  ...
+# Subtest: V21.29 adjusts only mobile overlay artwork, retains original canvas and logo spacing
+ok 217 - V21.29 adjusts only mobile overlay artwork, retains original canvas and logo spacing
+  ---
+  duration_ms: 1.486767
+  type: 'test'
+  ...
+# Subtest: mobile hero preserves bottom-aligned original canvas and bounds crop by measured header
+ok 218 - mobile hero preserves bottom-aligned original canvas and bounds crop by measured header
+  ---
+  duration_ms: 2.416846
+  type: 'test'
+  ...
+# Subtest: mobile hero controls only apply to overlay home
+ok 219 - mobile hero controls only apply to overlay home
+  ---
+  duration_ms: 0.494323
+  type: 'test'
+  ...
+# Subtest: admin nav groups preserve every previous tool and are unique
+ok 220 - admin nav groups preserve every previous tool and are unique
+  ---
+  duration_ms: 2.928743
+  type: 'test'
+  ...
+# Subtest: merchant navigation retains tools and adds password, without admin actions
+ok 221 - merchant navigation retains tools and adds password, without admin actions
+  ---
+  duration_ms: 0.406326
+  type: 'test'
+  ...
+# Subtest: all eight visual library types have tiles
+ok 222 - all eight visual library types have tiles
+  ---
+  duration_ms: 0.84154
+  type: 'test'
+  ...
+# Subtest: export preserves IDs, escapes descriptions and guards spreadsheet formulas
+ok 223 - export preserves IDs, escapes descriptions and guards spreadsheet formulas
+  ---
+  duration_ms: 0.926664
+  type: 'test'
+  ...
+# Subtest: CSV export is inside admin authorization block, paginated without public API
+ok 224 - CSV export is inside admin authorization block, paginated without public API
+  ---
+  duration_ms: 0.95377
+  type: 'test'
+  ...
+# Subtest: friendly URL retains product identifier
+ok 225 - friendly URL retains product identifier
+  ---
+  duration_ms: 1.357623
+  type: 'test'
+  ...
+# Subtest: illustrative prices do not mutate catalog rows
+ok 226 - illustrative prices do not mutate catalog rows
+  ---
+  duration_ms: 1.345725
+  type: 'test'
+  ...
+# Subtest: descriptions preserve factual content and remove markup
+ok 227 - descriptions preserve factual content and remove markup
+  ---
+  duration_ms: 3.246599
+  type: 'test'
+  ...
+# Subtest: explicit description headings are separated without inventing fragrance notes
+ok 228 - explicit description headings are separated without inventing fragrance notes
+  ---
+  duration_ms: 4.903408
+  type: 'test'
+  ...
+# Subtest: home, catalog results and product recommendations use the same card without legacy selectors
+ok 229 - home, catalog results and product recommendations use the same card without legacy selectors
+  ---
+  duration_ms: 1.400472
+  type: 'test'
+  ...
+# Subtest: related products exclude current product and prioritize brand and category
+ok 230 - related products exclude current product and prioritize brand and category
+  ---
+  duration_ms: 1.555912
+  type: 'test'
+  ...
+# Subtest: centered headings and tabs apply only to merchandising, not functional results
+ok 231 - centered headings and tabs apply only to merchandising, not functional results
+  ---
+  duration_ms: 2.859809
+  type: 'test'
+  ...
+# Subtest: drawer typography is readable and scoped to storefront menu
+ok 232 - drawer typography is readable and scoped to storefront menu
+  ---
+  duration_ms: 2.876901
+  type: 'test'
+  ...
+# Subtest: the actual menu component loads and uses its dedicated stylesheet
+ok 233 - the actual menu component loads and uses its dedicated stylesheet
+  ---
+  duration_ms: 1.823822
+  type: 'test'
+  ...
+# Subtest: the drawer typography is independent of global button styling
+ok 234 - the drawer typography is independent of global button styling
+  ---
+  duration_ms: 1.96213
+  type: 'test'
+  ...
+# Subtest: typography is scoped to shared storefront, not just the home page
+ok 235 - typography is scoped to shared storefront, not just the home page
+  ---
+  duration_ms: 2.330962
+  type: 'test'
+  ...
+# Subtest: brand and gender tabs share sizing, active state and theme accent
+ok 236 - brand and gender tabs share sizing, active state and theme accent
+  ---
+  duration_ms: 1.752436
+  type: 'test'
+  ...
+# Subtest: transparent header only above first visible banner on home
+ok 237 - transparent header only above first visible banner on home
+  ---
+  duration_ms: 0.991235
+  type: 'test'
+  ...
+# Subtest: bag quantity cannot exceed stock or go below zero
+ok 238 - bag quantity cannot exceed stock or go below zero
+  ---
+  duration_ms: 0.151987
+  type: 'test'
+  ...
+# Subtest: subtotal preserves price on request
+ok 239 - subtotal preserves price on request
+  ---
+  duration_ms: 0.260842
+  type: 'test'
+  ...
+# Subtest: header uses stable scroll thresholds in both directions
+ok 240 - header uses stable scroll thresholds in both directions
+  ---
+  duration_ms: 0.271231
+  type: 'test'
+  ...
+# Subtest: header overlay can be disabled explicitly
+ok 241 - header overlay can be disabled explicitly
+  ---
+  duration_ms: 0.131832
+  type: 'test'
+  ...
+# Subtest: actual public route shares storefront for demo and real stores, including new brand component
+ok 242 - actual public route shares storefront for demo and real stores, including new brand component
+  ---
+  duration_ms: 1.800767
+  type: 'test'
+  ...
+# Subtest: collection tabs use title case while keeping category ids and accessibility
+ok 243 - collection tabs use title case while keeping category ids and accessibility
+  ---
+  duration_ms: 2.305007
+  type: 'test'
+  ...
+# Subtest: minimal tabs override the legacy accent-filled buttons and title ornament
+ok 244 - minimal tabs override the legacy accent-filled buttons and title ornament
+  ---
+  duration_ms: 4.330725
+  type: 'test'
+  ...
+# Subtest: product grouping preserves SKU IDs, price and stock, and separates product IDs
+ok 245 - product grouping preserves SKU IDs, price and stock, and separates product IDs
+  ---
+  duration_ms: 2.040439
+  type: 'test'
+  ...
+# Subtest: public title and accent-insensitive search
+ok 246 - public title and accent-insensitive search
+  ---
+  duration_ms: 0.790518
+  type: 'test'
+  ...
+# Subtest: variant gallery and in-stock fallback
+ok 247 - variant gallery and in-stock fallback
+  ---
+  duration_ms: 0.262358
+  type: 'test'
+  ...
+# Subtest: contrast on light and dark storefronts
+ok 248 - contrast on light and dark storefronts
+  ---
+  duration_ms: 0.336874
+  type: 'test'
+  ...
+# Subtest: saved visual preferences including hidden sections remain unchanged
+ok 249 - saved visual preferences including hidden sections remain unchanged
+  ---
+  duration_ms: 1.063375
+  type: 'test'
+  ...
+# Subtest: all seven presets have pale secondary surfaces and white main surfaces
+ok 250 - all seven presets have pale secondary surfaces and white main surfaces
+  ---
+  duration_ms: 2.068902
+  type: 'test'
+  ...
+# Subtest: legacy dark palettes are migrated without mutating unrelated store settings
+ok 251 - legacy dark palettes are migrated without mutating unrelated store settings
+  ---
+  duration_ms: 2.415421
+  type: 'test'
+  ...
+# Subtest: demo and store settings persist independently and legacy demo color remains usable
+ok 252 - demo and store settings persist independently and legacy demo color remains usable
+  ---
+  duration_ms: 1.519122
+  type: 'test'
+  ...
+# Subtest: both editors expose two-tone theme and shared storefront applies bands only to home
+ok 253 - both editors expose two-tone theme and shared storefront applies bands only to home
+  ---
+  duration_ms: 3.392524
+  type: 'test'
+  ...
+# Subtest: six exclusive perfume tabs preserve featured items and all product volumes
+ok 254 - six exclusive perfume tabs preserve featured items and all product volumes
+  ---
+  duration_ms: 4.330843
+  type: 'test'
+  ...
+# Subtest: legacy untagged and single-tag unisex classified by origin; body excluded
+ok 255 - legacy untagged and single-tag unisex classified by origin; body excluded
+  ---
+  duration_ms: 0.818794
+  type: 'test'
+  ...
+# Subtest: existing settings gain the two categories and keep custom images and hidden collections
+ok 256 - existing settings gain the two categories and keep custom images and hidden collections
+  ---
+  duration_ms: 0.890293
+  type: 'test'
+  ...
+# Subtest: unisex category search filters and brand tabs support new and old tags
+ok 257 - unisex category search filters and brand tabs support new and old tags
+  ---
+  duration_ms: 1.640779
+  type: 'test'
+  ...
+# Subtest: new folder imports use unisex category and API permits both new ids
+ok 258 - new folder imports use unisex category and API permits both new ids
+  ---
+  duration_ms: 3.03766
+  type: 'test'
+  ...
+# Subtest: pagination survives server caps and never truncates a full page
+ok 259 - pagination survives server caps and never truncates a full page
+  ---
+  duration_ms: 2.890569
+  type: 'test'
+  ...
+# Subtest: selected details preserve unrelated cart rows
+ok 260 - selected details preserve unrelated cart rows
+  ---
+  duration_ms: 0.42529
+  type: 'test'
+  ...
+# Subtest: ImageKit transformations leave signed, custom and local images unchanged
+ok 261 - ImageKit transformations leave signed, custom and local images unchanged
+  ---
+  duration_ms: 0.603817
+  type: 'test'
+  ...
+# Subtest: search allows small typos and multiple words without changing numbers
+ok 262 - search allows small typos and multiple words without changing numbers
+  ---
+  duration_ms: 0.647167
+  type: 'test'
+  ...
+# Subtest: commercial plan defaults independent of legacy settings
+ok 263 - commercial plan defaults independent of legacy settings
+  ---
+  duration_ms: 0.88662
+  type: 'test'
+  ...
+# Subtest: diagnostics is admin-only and SQL keeps order updates restricted
+ok 264 - diagnostics is admin-only and SQL keeps order updates restricted
+  ---
+  duration_ms: 1.112643
+  type: 'test'
+  ...
+# Subtest: matches filenames to actual catalog brands
+ok 265 - matches filenames to actual catalog brands
+  ---
+  duration_ms: 6.80247
+  type: 'test'
+  ...
+# Subtest: matches paired desktop and mobile filenames
+ok 266 - matches paired desktop and mobile filenames
+  ---
+  duration_ms: 0.551263
+  type: 'test'
+  ...
+# Subtest: file extension and size validation
+ok 267 - file extension and size validation
+  ---
+  duration_ms: 1.647994
+  type: 'test'
+  ...
+# Subtest: skip existing active brand or titled banner
+ok 268 - skip existing active brand or titled banner
+  ---
+  duration_ms: 0.232206
+  type: 'test'
+  ...
+# Subtest: default stores inherit only published default assets, with mobile version
+ok 269 - default stores inherit only published default assets, with mobile version
+  ---
+  duration_ms: 2.258807
+  type: 'test'
+  ...
+# Subtest: own upload replaces inherited selection, can mix with library art
+ok 270 - own upload replaces inherited selection, can mix with library art
+  ---
+  duration_ms: 0.795255
+  type: 'test'
+  ...
+# Subtest: legacy custom banners are preserved
+ok 271 - legacy custom banners are preserved
+  ---
+  duration_ms: 0.218309
+  type: 'test'
+  ...
+# Subtest: explicit empty selection is not overwritten
+ok 272 - explicit empty selection is not overwritten
+  ---
+  duration_ms: 0.152365
+  type: 'test'
+  ...
+# Subtest: six banner limit
+ok 273 - six banner limit
+  ---
+  duration_ms: 0.420107
+  type: 'test'
+  ...
+# Subtest: archived assets do not appear in default stores
+ok 274 - archived assets do not appear in default stores
+  ---
+  duration_ms: 0.165637
+  type: 'test'
+  ...
+# Subtest: asset validation enforces HTTPS and allowed type
+ok 275 - asset validation enforces HTTPS and allowed type
+  ---
+  duration_ms: 0.514807
+  type: 'test'
+  ...
+# Subtest: eight default categories have packaged WebP images
+ok 276 - eight default categories have packaged WebP images
+  ---
+  duration_ms: 1.346381
+  type: 'test'
+  ...
+# Subtest: legacy empty three categories upgrades to eight
+ok 277 - legacy empty three categories upgrades to eight
+  ---
+  duration_ms: 0.49766
+  type: 'test'
+  ...
+# Subtest: legacy custom images are preserved
+ok 278 - legacy custom images are preserved
+  ---
+  duration_ms: 0.220696
+  type: 'test'
+  ...
+# Subtest: hidden categories and section ordering persist
+ok 279 - hidden categories and section ordering persist
+  ---
+  duration_ms: 2.073728
+  type: 'test'
+  ...
+# Subtest: empty banner and categories lists are preserved
+ok 280 - empty banner and categories lists are preserved
+  ---
+  duration_ms: 3.674011
+  type: 'test'
+  ...
+# Subtest: expiration and manual block
+ok 281 - expiration and manual block
+  ---
+  duration_ms: 0.350248
+  type: 'test'
+  ...
+# Subtest: explicit categories take precedence; legacy Arabic products can be found
+ok 282 - explicit categories take precedence; legacy Arabic products can be found
+  ---
+  duration_ms: 1.491126
+  type: 'test'
+  ...
+# Subtest: logo size defaults and stays within supported bounds
+ok 283 - logo size defaults and stays within supported bounds
+  ---
+  duration_ms: 0.280528
+  type: 'test'
+  ...
+1..283
+# tests 283
+# suites 0
+# pass 283
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3735.181767

@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {readAllPages,mergeProductDetails} from '../lib/paged-rows.mjs';
+import {imageWidth} from '../lib/image-delivery.mjs';
+import {matchesSearch} from '../lib/storefront-view.mjs';
+import {validateLanding} from '../lib/landing-config.mjs';
+const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
+test('pagination survives server caps and never truncates a full page',async()=>{const source=Array.from({length:1201},(_,i)=>i);assert.deepEqual(await readAllPages((offset,limit)=>source.slice(offset,offset+Math.min(200,limit))),source);await assert.rejects(()=>readAllPages(()=>[1],{maxPages:2}));});
+test('selected details preserve unrelated cart rows',()=>{assert.deepEqual(mergeProductDetails([{variant_id:'a',price:1},{variant_id:'b',price:2}],[{variant_id:'a',price:1,detail:'x'}]),[{variant_id:'a',price:1,detail:'x'},{variant_id:'b',price:2}]);});
+test('ImageKit transformations leave signed, custom and local images unchanged',()=>{assert.match(imageWidth('https://ik.imagekit.io/foo/test.webp',400),/tr=w-400/);for(const x of ['https://ik.imagekit.io/foo/test.webp?ik-s=abc','https://example.org/image.webp','/categories/hero.webp'])assert.equal(imageWidth(x,400),x)});
+test('search allows small typos and multiple words without changing numbers',()=>{const p={name:'Sauvage',brand:'Dior',volumes:[{variants:{volume_ml:100}}]};assert.ok(matchesSearch(p,'dior sauvajge'));assert.ok(matchesSearch(p,'100 ml'));assert.equal(matchesSearch(p,'200 ml'),false)});
+test('commercial plan defaults independent of legacy settings',()=>{const s=validateLanding({essentialPrice:'15,00',professionalPrice:'20,00'});assert.equal(s.monthlyPrice,'29,90');assert.equal(s.lifetimePrice,'89,90');assert.throws(()=>validateLanding({lifetimePrice:'no'}));});
+test('diagnostics is admin-only and SQL keeps order updates restricted',()=>{const api=read('app/api/data/route.js');assert.match(api,/if\(b.action==='admin_diagnostics'\)\{\s*if\(!u.admin\)/);const sql=read('supabase/20261222_v22_pedidos.sql');assert.match(sql,/where id=p_order and store_id=p_store for update/);assert.match(sql,/grant execute .* to service_role/);assert.doesNotMatch(sql,/s.plan<>/)});

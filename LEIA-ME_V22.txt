@@ -1,0 +1,24 @@
+KATALOGOFÁCIL V22 — ATUALIZAÇÃO INCREMENTAL / MAIN 13
+
+INSTALAÇÃO
+1. Faça backup do repositório e do banco. Confirme em Vercel > Settings > Build and Deployment se Root Directory é minhavitrine. Este pacote foi preparado para essa pasta, que contém a versão mais recente do Main 13. Se a Vercel estiver na raiz, NÃO aplique às cegas: os dois projetos diferem.
+2. No Supabase do KatalogoFácil, execute apenas minhavitrine/supabase/20261222_v22_pedidos.sql antes do deploy. A migração atualiza a função de mudança de status para ambos os modos de pedidos, mantendo as restrições por loja e o acesso service_role. Não execute schema.sql em produção: foi atualizado apenas para instalações novas.
+3. Extraia o ZIP e envie ao GitHub mantendo a pasta minhavitrine e suas subpastas. Não apague a raiz nem faça alterações nas variáveis de ambiente.
+4. Aguarde o deploy e teste em uma loja de teste e /demo: login, logo, banners, busca, produtos, preço, sacola, pedidos, status, PDF, vencimentos, página comercial e admin. Teste também que um lojista não acessa dados de outro. Se o deploy falhar, reverta os arquivos; a migração pode ser revertida executando somente a definição anterior da função mv_update_order presente no SQL histórico (não reexecute a migração inteira sem revisão).
+
+IMPLEMENTADO
+- Cabeçalho fica sólido com menu aberto; editor dos anúncios preserva até seis mensagens e usa prévia compartilhada.
+- Banner 4:5 mobile sem recorte superior automático; primeiro banner com prioridade de imagem.
+- Cards e fotos de produto com dimensões adaptadas para URLs ImageKit padrão não assinadas. URLs externas, assinadas e personalizadas não são modificadas. Zoom conserva original.
+- Pesquisa tolerante a pequenos erros, com prioridade para correspondências exatas; botão de compra mobile aparece após rolar além do botão normal.
+- Paginação de listings e lojas; separação das buscas da biblioteca e de marcas para evitar recarregamentos por tecla; debounce na busca.
+- Página pública não carrega fichas olfativas na home; na página de produto, apenas o produto selecionado recebe descrição detalhada e notas. A lista resumida de todos os produtos continua disponível para sacola, busca e recomendações. A prévia do lojista mantém detalhes completos. Deduplicação de metadados/loja por renderização, não cache persistente.
+- Sessões expiradas, status de erros e timeout de comunicação com Supabase. Salvar e descartar no editor visual. Refinamentos de botões, cards e espaçamento; tema de cada loja preservado. A demo reutiliza a mesma vitrine.
+- Admin: diagnóstico de leitura e presença de configuração, qualidade da biblioteca (foto principal, descrição e preço sugerido). Não testa uploads ou envio real. Ações existentes preservadas.
+- Comercial: mensal R$ 29,90 e vitalício R$ 89,90, editáveis separadamente dos preços legados. Modos de pedidos independentes do prazo de assinatura; central e PDF acessíveis em ambos os modos, mas rastreamento/WhatsApp automático mantêm as regras legadas. Nenhum vencimento existente é modificado. SQL necessário para atualizar status de pedidos em ambos os modos.
+
+VALIDAÇÃO E LIMITES
+- npm test: 283 aprovados / 0 falhas (277 originais e 6 novos; 3 testes existentes adaptados à mudança intencional no carregamento/preview).
+- 179 arquivos JS/JSX analisados com TypeScript parser, sem erros sintáticos.
+- npm run build: não executou porque Next.js e dependências locais não estão instalados. Não houve teste de navegador, banco real, migração aplicada, upload ImageKit ou benchmark.
+- Ainda pendentes: paginação de busca e home no servidor com API de sacola independente, cache persistente com invalidação, refatoração integral do CSS legado e duplicação raiz/minhavitrine (depende da configuração de deploy), histórico/autocomplete, recomendações por notas, filtros avançados de banners e indicadores restantes, automações antiabuso distribuídas e melhorias adicionais de IA. Não considere a auditoria inteira concluída.

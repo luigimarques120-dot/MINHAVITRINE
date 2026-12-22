@@ -87,7 +87,7 @@ create or replace function public.mv_update_order(p_store uuid,p_order uuid,p_st
 declare o public.orders%rowtype; claim boolean:=false; s public.stores%rowtype;
 begin
  select * into s from public.stores where id=p_store;
- if not found or not s.active or s.plan<>'profissional' then raise exception 'Plano indisponível'; end if;
+ if not found or not s.active or (s.expires_at is not null and s.expires_at<=now()) then raise exception 'Plano indisponível'; end if;
  select * into o from public.orders where id=p_order and store_id=p_store for update;
  if not found then raise exception 'Pedido inexistente'; end if;
  if p_status=o.status then return jsonb_build_object('order',to_jsonb(o),'send',false); end if;
