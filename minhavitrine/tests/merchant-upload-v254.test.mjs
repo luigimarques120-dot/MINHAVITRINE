@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const id='12345678-1234-1234-1234-123456789012';
+const source=read('app/api/upload/route.js').replace(/^import .*;\r?\n/gm,'');
+const {merchantMayUpload}=await import('../lib/merchant-library-policy.mjs');
+const {available}=await import('../lib/vitrine-config.mjs');
+const make=async({admin=false,owner='user',allowed=true,failStage,active=true}={})=>{
+ const calls=[];const err=Object.assign(new Error('Falha no banco de dados'),{code:'BANCO_403',pgCode:'42501',status:503});
+ globalThis.__uploadMock={auth:async()=>{if(failStage==='auth')throw err;return {id:'user',admin}},db:async(path,method,body)=>{calls.push({path,method,body});if(path.startsWith('stores?')){if(failStage==='store')throw err;return [{id,owner_id:owner,active,expires_at:null}]}if(failStage==='rate')throw err;return allowed},q:encodeURIComponent,available,merchantMayUpload,uploadImage:async(file,folder)=>{calls.push({folder});return {url:'https://example.test/logo.webp'}}};
+ const mod=await import('data:text/javascript;base64,'+Buffer.from('const {auth,db,q,available,merchantMayUpload,uploadImage}=globalThis.__uploadMock;\n'+source+'\n// '+Math.random()).toString('base64'));
+ const request=(kind='logo',scope='store')=>{const f=new FormData();f.append('file',new Blob(['test'],{type:'image/png'}),'logo.png');f.append('store_id',id);f.append('kind',kind);f.append('scope',scope);return new Request('https://example.test/api/upload',{method:'POST',headers:{Authorization:'Bearer token'},body:f})};
+ return {calls,request,POST:mod.POST};
+};
+test('merchant logo upload checks owner and rate limit before ImageKit',async()=>{const {POST,request,calls}=await make();const r=await POST(request());assert.equal(r.status,200);assert.equal((await r.json()).url,'https://example.test/logo.webp');assert.equal(calls[1].path,'rpc/mv_upload_allow');assert.deepEqual(calls[1].body,{p_user:'user'});assert.equal(calls[2].folder,`/MINHAVITRINE/LOJISTAS/${id}/LOGO`)});
+test('missing permissions on rate limit produce identifiable 503 and never call ImageKit',async()=>{const {POST,request,calls}=await make({failStage:'rate'});const r=await POST(request());assert.equal(r.status,503);assert.equal((await r.json()).code,'MV_UPLOAD_RATE');assert.equal(calls.length,2)});
+test('store query and auth errors remain distinguishable',async()=>{for(const [failStage,code] of [['auth','MV_UPLOAD_AUTH'],['store','MV_UPLOAD_STORE']]){const {POST,request}=await make({failStage});const r=await POST(request());assert.equal(r.status,503);assert.equal((await r.json()).code,code)}});
+test('rate limit, unauthorized store and forbidden merchant media stay enforced',async()=>{for(const [opts,status,kind] of [[{allowed:false},429,'logo'],[{owner:'other'},403,'logo'],[{active:false},403,'logo'],[{},403,'categorias']]){const {POST,request,calls}=await make(opts);assert.equal((await POST(request(kind))).status,status);assert.ok(!calls.some(c=>c.folder))}});
+test('admin library upload retains its batch exception',async()=>{const {POST,request,calls}=await make({admin:true,allowed:false});assert.equal((await POST(request('logo','visual'))).status,200);assert.deepEqual(calls,[{folder:'/MINHAVITRINE/IDENTIDADE_PADRAO/LOGO'}])});
+test('editor does not report success during failed logo upload or unconfirmed publication',()=>{const s=read('lib/visual-editor.js');assert.match(s,/onUploadState\?\.\('failed'\)/);assert.match(s,/if\(logoBlocked\)/);assert.match(s,/LU\(state\);M\(''\)/);assert.match(s,/r\[0\]\?\.id!==store.id/);assert.match(s,/Cancelar envio e manter logo anterior/);assert.match(read('app/api/data/route.js'),/updated\[0\]\?\.id!==s.id/)});
+test('SQL repairs only rate-control privileges and preserves the limit',()=>{const s=read('supabase/20261222_upload_lojista.sql');assert.match(s,/grant select, insert, delete on table public.mv_upload_events to service_role/i);assert.match(s,/revoke all on function public.mv_upload_allow\(uuid\) from public, anon, authenticated/i);assert.match(s,/>=30/);assert.match(s,/10 minutes/);assert.doesNotMatch(s,/drop table|truncate/i)});
