@@ -37,3 +37,8 @@ test('admin creates confirmed internal auth account with service role',async()=>
 });
 
 test('password change reauthenticates the current user and sends only the new password to Auth',async()=>{const old=globalThis.fetch;let calls=[];try{globalThis.fetch=async(url,options)=>{calls.push({url,options});if(calls.length===1)return response(200,{id:'owner',email:'loja@acesso.katalogofacil.com'});if(calls.length===2)return response(200,{user:{id:'owner'},access_token:'fresh'});return response(200,{id:'owner'})};await changeOwnPassword('current-token','old-password','new-password');assert.equal(calls.length,3);assert.equal(calls[2].options.method,'PUT');assert.equal(calls[2].options.headers.Authorization,'Bearer fresh');assert.deepEqual(JSON.parse(calls[2].options.body),{password:'new-password'});calls=[];globalThis.fetch=async()=>{calls.push(1);return calls.length===1?response(200,{id:'owner',email:'loja@acesso.katalogofacil.com'}):response(400,{error_code:'invalid_credentials'})};await assert.rejects(changeOwnPassword('token','wrong','new-password'),/Senha atual incorreta/);assert.equal(calls.length,2);}finally{globalThis.fetch=old}});
+
+test('V23: server persists both product layouts and header switch, rejects invalid layout',()=>{
+ for(const product_layout of ['grid','carousel'])assert.deepEqual(safeSettings({product_layout,header_transparent:false}),{product_layout,header_transparent:false});
+ for(const product_layout of ['other',null,{},true])assert.throws(()=>safeSettings({product_layout}),/Layout de produtos inválido/);
+});

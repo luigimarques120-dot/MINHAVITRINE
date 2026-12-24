@@ -1,0 +1,19 @@
+KATALOGOFÁCIL — V23 | GRADE OU CARROSSEL
+Base: MINHAVITRINE-main (14).zip
+
+INSTALAÇÃO
+1. Confirme em Vercel > Settings > Build and Deployment que o Root Directory é minhavitrine (a versão mais recente deste main está nessa pasta, conforme documentação V22).
+2. Extraia este ZIP incremental no repositório, mantendo os caminhos minhavitrine/app, minhavitrine/lib e minhavitrine/tests. Substitua apenas os arquivos fornecidos e adicione os novos. Faça commit e deploy.
+3. Não é necessário executar SQL. As opções são armazenadas nos campos JSON já existentes: stores.settings e kf_landing_settings.config.
+
+LOJISTA
+Painel > Sua Logo e Cores > Visual do catálogo: escolha Grade ou Carrossel e ligue/desligue Cabeçalho transparente. A prévia ao vivo usa as escolhas antes de salvar. Publique para aplicar à loja.
+Grade: celular 2 colunas/até 4 produtos; tablet 3/até 6; desktop 4/até 8 por seção ou aba. Ver todos abre a listagem existente. As lojas anteriores continuam em carrossel e mantêm o estado do cabeçalho. Categorias em círculos, banners, marcas, benefícios, preços, sacola, pedidos e recomendações permanecem como antes.
+
+ADMIN
+Loja de demonstração: em Identidade visual da demo, escolha Grade ou Carrossel. A demo inicia em grade para avaliação, salvo se houver escolha explícita pelo carrossel. A configuração de cabeçalho da demo continua independente.
+
+VALIDAÇÃO
+288 testes automatizados passaram (283 existentes + 5 novos). Os sete arquivos JS/JSX/MJS modificados tiveram zero erros de sintaxe no parser TypeScript. Build Next.js indisponível porque as dependências não estão instaladas no ambiente. Não testado em navegador, Supabase ou Vercel reais. Confira os dois modos em uma loja de teste e na demo, inclusive após salvar/recarregar, antes de distribuir.
+
+A árvore legada na raiz do repositório não foi alterada. Se a Vercel usa a raiz, não aplique o pacote sem conferir a estrutura de deploy.
