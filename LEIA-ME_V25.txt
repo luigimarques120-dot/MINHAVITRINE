@@ -1,0 +1,7 @@
+KATALOGOFACIL V25 — SOFT PREMIUM
+
+Requer Main 14 com V23 e V24 instaladas. Extraia e substitua os dois arquivos dentro de minhavitrine, mantendo os caminhos. Não requer SQL.
+
+Botão Comprar: altura mínima 38px, formato arredondado, fundo suave e texto derivado do tema, ícone de 16px, espaçamento de aproximadamente 10px, sem sombra. Somente cards em grade; home, demo, prévia e resultados que usam o componente V24. Carrossel e comportamento do botão preservados.
+
+Validação: npm test — 293 aprovados, 0 falhas. Build Next.js e conferência visual em navegador não concluídos neste ambiente.

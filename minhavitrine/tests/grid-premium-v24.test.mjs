@@ -23,8 +23,17 @@ test('home grid and results use new card, existing rail stays unchanged',()=>{
 });
 test('new grid has full-width theme-aware button and responsive catalog columns',()=>{
  const css=read('app/premium-v22.css').split('/* V24')[1];
- assert.match(css,/\.kf24-grid-buy\{[^}]*width:100%[^}]*min-height:44px[^}]*background:var\(--accent\);color:var\(--accent-text\)/s);
+ assert.match(css,/\.kf24-grid-buy\{[^}]*width:100%[^}]*min-height:38px[^}]*background:color-mix\(in srgb,var\(--accent,#96764e\) 18%,#fff\)[^}]*color:color-mix\(in srgb,var\(--accent,#96764e\) 45%,#000\)/s);
  assert.match(css,/\.mv191-grid\.kf-product-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
  assert.match(css,/\.mv191-grid\.kf-product-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.doesNotMatch(css,/\.kf-product-rail/);
+});
+
+test('V25 soft premium button preserves full width and accessible states',()=>{
+ const css=read('app/premium-v22.css').split('/* V24')[1];
+ assert.match(css,/\.kf24-grid-buy\{[^}]*border-radius:999px[^}]*text-transform:none[^}]*box-shadow:none/s);
+ assert.match(css,/\.kf24-grid-buy:disabled\{[^}]*cursor:not-allowed/);
+ assert.match(css,/\.kf24-grid-buy:focus-visible\{[^}]*outline:2px solid currentColor/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(grid,/<span>Comprar<\/span>/);
 });

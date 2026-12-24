@@ -62,11 +62,11 @@
   display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;transform:none;
 }
 .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-card .kf24-grid-copy{
-  display:grid;grid-template-rows:16px 2.7em minmax(37px,1fr) auto;gap:4px;
+  display:grid;grid-template-rows:16px 2.7em minmax(32px,1fr) auto;gap:4px;
   flex:1;min-width:0;padding:7px 9px 9px;text-align:left;font-size:14px;background:#fff;
 }
 .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-card .card-brand{
-  font-size:11px;line-height:16px;font-weight:700!important;letter-spacing:.025em;
+  font-size:11px;line-height:16px;font-weight:750!important;letter-spacing:.025em;
   text-transform:uppercase;color:#252525;opacity:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-card .card-name{
@@ -82,13 +82,21 @@
 .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-card .mv184-card-price strong.mv184-price-query{font-size:13px;letter-spacing:0!important}
 .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy{
   display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;
-  width:100%;min-width:0;min-height:44px;padding:7px 5px;border:0;border-radius:9px;
-  background:var(--accent);color:var(--accent-text);font-family:var(--kf-font-body);font-size:13px;
-  font-weight:600;line-height:1.2;text-decoration:none;text-transform:uppercase;cursor:pointer;
+  width:100%;min-width:0;min-height:38px;margin-top:6px;padding:6px 8px;border:0;border-radius:999px;
+  /* V25 — Soft Premium. The grid cards have a white background. */
+  background:#f0ebe3;color:#4f3c24;
+  background:color-mix(in srgb,var(--accent,#96764e) 18%,#fff);
+  color:color-mix(in srgb,var(--accent,#96764e) 45%,#000);
+  font-family:var(--kf-font-body);font-size:13px;font-weight:600;line-height:1.2;
+  text-decoration:none;text-transform:none;cursor:pointer;box-shadow:none;
+  transition:background-color .15s ease,transform .12s ease;
 }
-.store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy svg{width:18px;height:18px;flex:none}
+.store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy svg{width:16px;height:16px;flex:none;stroke-width:1.5}
+@media(hover:hover){.store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy:not(:disabled):hover{background:color-mix(in srgb,var(--accent,#96764e) 24%,#fff)}}
+.store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy:not(:disabled):active{transform:scale(.98)}
 .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy:disabled{background:#eee;color:#555;cursor:not-allowed}
-.store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy:focus-visible{outline:2px solid #222;outline-offset:-3px}
+.store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy{transition:none}.store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy:not(:disabled):active{transform:none}}
 .store.kf-v20.retail-v184 .mv191-grid.kf-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @container (max-width:1000px){.store.kf-v20.retail-v184 .mv191-grid.kf-product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @container (max-width:700px){
@@ -97,5 +105,5 @@
  .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-card .card-name{font-size:13px}
  .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-card .mv184-card-price strong{font-size:16px}
  .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-card .mv184-card-price strong.mv184-price-query{font-size:12px}
- .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy{font-size:12px}
+ .store.kf-v20.retail-v184 .kf-product-grid .kf24-grid-buy{font-size:12px;margin-top:7px}
 }
