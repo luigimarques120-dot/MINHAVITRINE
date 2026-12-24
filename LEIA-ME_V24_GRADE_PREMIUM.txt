@@ -1,0 +1,8 @@
+KATALOGO FACIL — V24 GRADE PREMIUM
+Base: Main 14 com a atualização V23 aplicada.
+
+Instalação: extraia o ZIP na raiz do repositório GitHub, mantendo a pasta minhavitrine e substituindo os quatro arquivos correspondentes. O teste novo é opcional para deploy, recomendado para manutenção. Não é necessário SQL, alterar variáveis de ambiente ou reinstalar o banco.
+
+Mudanças: cards em grade da home, categorias, coleções e pesquisa com fotos maiores sem recorte, bordas suaves, marca em destaque, nome em duas linhas, preço e botão Comprar na largura do card. A cor e o contraste seguem o tema. Comprar abre os detalhes do produto (também na prévia). Itens esgotados não podem ser comprados. Mantém valores sob consulta e múltiplos volumes. Carrossel de produtos mantém o comportamento anterior, categorias em bolinhas e configuração de transparência permanecem intactas. Demo e prévia usam o componente compartilhado.
+
+Verificação local: 292 testes Node aprovados, sintaxe JSX e CSS validada. Build Next.js e verificação visual em navegador não executados (dependências do projeto não instaladas). Após deploy, conferir /demo, uma loja real e a prévia do painel em mobile e desktop, incluindo botão Comprar, estoque, volume e mudança de tema.
