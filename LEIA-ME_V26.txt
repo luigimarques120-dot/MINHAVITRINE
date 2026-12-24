@@ -1,0 +1,17 @@
+KATALOGO FÁCIL — V26 PREMIUM EXPERIENCE
+Base: Main 14 + V23 + V24 + V25, nessa ordem.
+Instalação: extraia na raiz do repositório, substituindo os arquivos de minhavitrine/.
+Não execute SQL. Não altera tabelas nem configurações salvas.
+
+Inclui:
+- Grade premium, título compacto, concentração e volume em uma linha quando aplicável;
+- Capa preferencial apenas quando a identificação do arquivo indica explicitamente frasco sem caixa; imagens opacas permanecem na ordem anterior. Nenhuma foto original é alterada.
+- Tipografia e busca refinadas, títulos de seção sem caixa alta forçada; mantém a pilha de fontes já existente (Montserrat/Inter se disponíveis, fallback local).
+- Navegação inferior móvel, incluindo prévia de celular; contato WhatsApp ou Instagram quando configurado. Sacola e contato não operam na prévia.
+- Detalhes do produto: CTA Adicionar à sacola e seções expansíveis para pirâmide, características e informações adicionais.
+- Redução de chamadas repetidas para explorar coleções, sem ocultar produtos de categorias.
+- Limpeza conservadora de linhas comerciais explícitas na exibição da descrição, sem alterar os registros.
+- Admin > Biblioteca global > Auditar biblioteca (CSV): identifica possíveis duplicidades e trechos comerciais para revisão. Não mescla, exclui ou modifica produtos, preços e estoque. O relatório é heurístico, não uma auditoria de todas as fotos/descrições publicadas.
+- Categorias em bolinhas, banners, marcas com logo, controle grade/carrossel, transparência do cabeçalho e pedidos permanecem. Demo e lojas reais compartilham Storefront.
+
+Validação: 297 testes Node aprovados (inclui 4 novos testes; 2 arquivos de testes antigos ajustados apenas para o marcador V26). JSX e CSS analisados sem erro de sintaxe. Chromium: teste isolado com HTML representativo e CSS real, 390px (2 colunas, barra inferior permanece visível durante rolagem) e 1280px (4 colunas, barra inferior oculta). Não equivale a um teste da aplicação Next.js completa. Dependências não instaladas; build Vercel e validação de dados reais pendentes.

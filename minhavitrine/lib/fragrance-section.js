@@ -14,8 +14,8 @@ export default function FragranceSection({fragrance,product={},visuals=[],volume
   {copy.length>0&&<div className={styles.copy}>{copy.map((p,i)=><p key={i}>{p}</p>)}</div>}
   {!hasDescription&&!notes.length&&!pyramid.length&&<p className={styles.additional}>Descrição detalhada ainda não disponível.</p>}
   <NoteGallery notes={notes}/>
-  {pyramid.length>0&&<section className={styles.block}><h3>Pirâmide olfativa</h3><dl className={styles.pyramid}>{pyramid.map(({label,value})=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>}
-  {sections.map(({label,paragraphs})=><section className={styles.block} key={label}><h3>{label}</h3><div className={styles.copy}>{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div></section>)}
-  {facts.length>0&&<section className={styles.block}><h3>Características</h3><dl className={styles.facts}>{facts.map(({label,value})=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>}
+  {pyramid.length>0&&<details className={styles.block}><summary>Pirâmide olfativa</summary><dl className={styles.pyramid}>{pyramid.map(({label,value})=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details>}
+  {sections.map(({label,paragraphs})=><details className={styles.block} key={label}><summary>{label}</summary><div className={styles.copy}>{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div></details>)}
+  {facts.length>0&&<details className={styles.block}><summary>Características</summary><dl className={styles.facts}>{facts.map(({label,value})=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details>}
  </div>;
 }

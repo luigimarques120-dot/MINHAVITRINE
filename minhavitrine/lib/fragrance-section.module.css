@@ -16,3 +16,8 @@
 .layout .facts dd,.layout .pyramid dd{margin:0;color:inherit;font-weight:500;overflow-wrap:anywhere}
 .layout .facts dd{text-align:right}
 @media(max-width:480px){.layout{gap:15px}.layout .block{padding-top:12px}.layout .grid{gap:9px 7px}.layout .grid figcaption{font-size:11px}.layout .facts>div,.layout .pyramid>div{gap:8px}.layout .copy p{line-height:1.65}}
+.layout details.block>summary{font-size:15px;font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;min-height:32px}
+.layout details.block>summary::-webkit-details-marker{display:none}
+.layout details.block>summary:after{content:'+';font-size:19px;font-weight:400}
+.layout details.block[open]>summary{margin-bottom:10px}
+.layout details.block[open]>summary:after{content:'−'}

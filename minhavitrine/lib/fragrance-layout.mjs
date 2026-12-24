@@ -1,3 +1,4 @@
+import {commercialLine} from './premium-catalog.mjs';
 // Pure display-only formatter. Never writes to the catalogue or invents scent data.
 const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',ndash:'–',mdash:'—'};
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -35,7 +36,7 @@ export function fragranceLayout({product={},fragrance=null,visuals=[],volume=nul
  function pushSection(label,value){if(!valueOk(value))return;let item=sections.find(x=>x.label===label);if(!item){item={label,paragraphs:[]};sections.push(item);}for(const p of splitParagraphs(value))if(!item.paragraphs.some(x=>norm(x)===norm(p)))item.paragraphs.push(p);}
  for(let line of cleanText(raw)){
   // Separate a title repeated directly before the explicit description heading.
-  if(isRepeatedTitle(line,product,volume))continue;
+  if(isRepeatedTitle(line,product,volume)||commercialLine(line))continue;
   const heading=line.match(/^([^:]{1,45}):\s*(.*)$/u);let key=heading?norm(heading[1]):'',value=heading?heading[2].trim():line;
   if(pending&&!heading){pending(line);pending=null;continue;}
   pending=null;

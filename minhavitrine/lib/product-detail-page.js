@@ -35,7 +35,7 @@ export default function ProductDetailPage({p,r,pick,add,demo,preview,home,onPrev
     {demo&&<small className="mv185-demo-note">Loja de demonstração · preços de exemplo</small>}
     <div className="mv18-volume"><div className="mv185-volume-label"><strong>Volume:</strong> <span>{r.variants.volume_ml} ml</span></div><div role="group" aria-label="Selecionar volume">{p.volumes.map(v=><button type="button" key={v.variant_id} aria-pressed={r.variant_id===v.variant_id} onClick={()=>{pick(p,v.variant_id);selectPhoto(0)}}>{v.variants.volume_ml} ml{v.stock===0&&<small>Esgotado</small>}</button>)}</div></div>
     {!demo&&r.stock!=null&&<small className="mv185-stock">{r.stock===0?'Esgotado':`${r.stock} disponíveis`}</small>}
-    <button ref={buyRef} type="button" className="storebutton mv18-buy-button" disabled={preview||r.stock===0} onClick={()=>add(r)}>{r.stock===0?'Indisponível':'Comprar'}</button>
+    <button ref={buyRef} type="button" className="storebutton mv18-buy-button" disabled={preview||r.stock===0} onClick={()=>add(r)}>{r.stock===0?'Indisponível':'Adicionar à sacola'}</button>
     <div className="mv185-under-buy"><span>{preview?'Prévia · pedidos desativados':demo?'Experimente a sacola da demonstração':'Revise seus produtos na sacola'}</span><a href={onPreviewHome?"#":home} onClick={onPreviewHome?e=>{e.preventDefault();onPreviewHome()}:undefined}>Continuar comprando</a></div>
     {shareStatus&&<p role="status" className="mv185-share-status">{shareStatus}</p>}
    </div>
@@ -44,7 +44,7 @@ export default function ProductDetailPage({p,r,pick,add,demo,preview,home,onPrev
    <details className="mv185-accordion" open><summary>Sobre a fragrância <span aria-hidden="true"/></summary><div className="mv185-accordion-body"><FragranceSection product={p} fragrance={p.fragrance} visuals={p.fragrance_visual} volume={r.variants.volume_ml}/></div></details>
   </section>
   {related}
-  {!preview&&buyPassed&&<div className="kf22-sticky-buy"><div><small>{r.variants.volume_ml} ml</small><strong>{price(r.price)}</strong></div><button type="button" className="storebutton" disabled={r.stock===0} onClick={()=>add(r)}>{r.stock===0?'Indisponível':'Comprar'}</button></div>}
+  {!preview&&buyPassed&&<div className="kf22-sticky-buy"><div><small>{r.variants.volume_ml} ml</small><strong>{price(r.price)}</strong></div><button type="button" className="storebutton" disabled={r.stock===0} onClick={()=>add(r)}>{r.stock===0?'Indisponível':'Adicionar à sacola'}</button></div>}
   <dialog ref={dialog} className="mv185-photo-dialog" aria-label="Galeria ampliada" onClose={()=>Z(false)} onClick={e=>{if(e.target===e.currentTarget)closeZoom()}}>
    <div className="mv185-dialog-inner"><div className="mv185-dialog-toolbar"><span>{current+1} / {pics.length}</span><button type="button" aria-pressed={zoom} onClick={()=>Z(!zoom)}>{zoom?'Reduzir':'Ampliar'}</button><button type="button" aria-label="Fechar galeria" onClick={closeZoom}><Icon name="close"/></button></div><div className={'mv185-dialog-image '+(zoom?'is-zoomed':'')}>{pics.length>0&&<img src={pics[current]} alt={name}/>}</div>{multiple&&<div className="mv185-dialog-nav"><button type="button" onClick={()=>move(-1)} aria-label="Foto anterior"><Icon name="left"/></button><button type="button" onClick={()=>move(1)} aria-label="Próxima foto"><Icon name="right"/></button></div>}</div>
   </dialog>
