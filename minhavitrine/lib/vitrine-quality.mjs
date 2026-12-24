@@ -1,0 +1,5 @@
+import {cartQuantity} from './storefront-v12.mjs';
+export function checkoutInputError(customer,phone){if(!String(customer??'').trim())return 'Informe seu nome para continuar.';if(!/^\d{10,15}$/.test(String(phone??'').replace(/\D/g,'')))return 'Informe um WhatsApp válido com DDD e, se necessário, DDI.';return '';}
+export function preferredVariant(product,volume){const ml=Number(Array.isArray(volume)?volume[0]:volume);if(!Number.isFinite(ml)||ml<=0)return null;return product?.volumes?.find(v=>Number(v.variants?.volume_ml)===ml)||null;}
+export function validCart(rows,saved){if(!saved||typeof saved!=='object'||Array.isArray(saved))return {};return Object.fromEntries((rows||[]).map(r=>{const n=Number(Object.hasOwn(saved,r.variant_id)?saved[r.variant_id]:0);return [r.variant_id,Number.isFinite(n)?cartQuantity(0,n,r.stock):0]}).filter(([,q])=>q>0).slice(0,30));}
+export function swipeDirection(start,end){if(!start||!end)return 0;const dx=end[0]-start[0],dy=end[1]-start[1];return Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3?(dx<0?1:-1):0;}

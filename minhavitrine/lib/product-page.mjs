@@ -1,5 +1,5 @@
 import {publicName} from './storefront-view.mjs';
-export function productPath(slug,p){const title=publicName(p.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,75)||'perfume';return `/${encodeURIComponent(slug)}/produto/${title}--${encodeURIComponent(p.id)}`;}
+export function productPath(slug,p,volume){const title=publicName(p.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,75)||'perfume';return `/${encodeURIComponent(slug)}/produto/${title}--${encodeURIComponent(p.id)}`+(volume!=null&&Number.isFinite(Number(volume))&&Number(volume)>0?`?volume=${encodeURIComponent(volume)}`:'');}
 export function productId(segment){return String(segment||'').split('--').pop();}
 export function demoPrice(volume){const ml=Number(volume);return !Number.isFinite(ml)||ml<=0?149.90:Math.max(49,Math.round((69+ml*1.9)/10)*10-1)+.9;}
 export function demoRows(rows){return rows.map(r=>({...r,price:demoPrice(r.variants?.volume_ml)}));}

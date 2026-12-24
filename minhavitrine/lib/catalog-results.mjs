@@ -14,7 +14,7 @@ export function catalogResults(products,cats,f=emptyFilters(),sort='default',sea
   const volumes=p.volumes.filter(v=>{const price=numeric(v.price);return (!f.volume||String(v.variants.volume_ml)===f.volume)&&(!hasRange||(price!==null&&(min===null||price>=min)&&(max===null||price<=max)));});
   if(!volumes.length)continue;
   const offer=homeCardOffer({...p,volumes});
-  result.push({p,...offer,chooseVolume:p.volumes.length>1});
+  result.push({p,...offer,chooseVolume:p.volumes.length>1,preferredVolume:volumes.length===1&&p.volumes.length>1?volumes[0].variants.volume_ml:null});
  }
  const price=x=>numeric(x.row?.price);
  if(sort==='price-asc'||sort==='price-desc')result.sort((a,b)=>{const x=price(a),y=price(b);if(x===null)return y===null?0:1;if(y===null)return -1;return sort==='price-asc'?x-y:y-x;});

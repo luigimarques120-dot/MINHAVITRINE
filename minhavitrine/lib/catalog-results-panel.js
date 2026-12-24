@@ -7,7 +7,7 @@ const filterIcon=<svg width="20" height="20" viewBox="0 0 24 24" fill="none" str
 export default function CatalogResults({items,cats,title,search,slug,placeholder,preview,onPreviewProduct,add,reset,price,view,onViewChange}){
  const {filters:f,sort,page}=view;const [open,O]=useState(false);
  const results=useMemo(()=>catalogResults(items,cats,f,sort,search),[items,cats,f,sort,search]);
- const count=activeFilters(f);
+ const count=activeFilters(f);const shown=Math.min(results.length,page*24);
  function clear(){onViewChange({filters:emptyFilters(),page:1})}
  return <section className="store-section results mv191-results">
   <div className="mv191-heading"><button type="button" onClick={reset} className="mv191-back">‹ Início</button><h2>{title}</h2>{search.trim()&&<p>Resultados para “{search.trim()}”</p>}</div>
@@ -15,6 +15,6 @@ export default function CatalogResults({items,cats,title,search,slug,placeholder
   {open&&<CatalogFilterDrawer items={items} cats={cats} filters={f} sort={sort} search={search} onClose={()=>O(false)} onApply={filters=>{onViewChange({filters,page:1});O(false)}}/>}
   <div className="mv191-count"><p role="status">{results.length} {results.length===1?'produto':'produtos'}</p>{count>0&&!open&&<button type="button" onClick={clear}>Limpar filtros ×</button>}</div>
   {results.length===0?<div className="mv191-empty"><strong>Nenhum perfume encontrado</strong><p>Tente outro termo ou ajuste os filtros.</p>{count>0&&<button type="button" onClick={clear}>Limpar filtros</button>}</div>:<div className="mv191-grid mv184-home-rail kf-product-grid">{results.slice(0,page*24).map(offer=><StoreProductCard key={offer.p.id} p={offer.p} offer={offer} grid slug={slug} placeholder={placeholder} preview={preview} onPreviewProduct={onPreviewProduct} add={add} price={price}/>)}</div>}
-  {results.length>page*24&&<button type="button" className="load-more" onClick={()=>onViewChange({page:page+1},'replace')}>Carregar mais produtos</button>}
+  {results.length>0&&<p className="kf-v27-results-progress" role="status">Exibindo {shown} de {results.length} produtos</p>}{results.length>page*24&&<button type="button" className="load-more" onClick={()=>onViewChange({page:page+1},'replace')}>Carregar mais produtos</button>}
  </section>
 }

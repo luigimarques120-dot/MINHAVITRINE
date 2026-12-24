@@ -1,0 +1,25 @@
+KATALOGO FÁCIL — V27 | AUDITORIA DA VITRINE
+Data: 24/12/2026
+
+BASE E INSTALAÇÃO
+ZIP cumulativo V26 + V27 para Main 14 com V23, V24 e V25 instaladas. Também pode ser aplicado se V26 já estiver instalada. Extrair na raiz do repositório, substituir os arquivos dentro de minhavitrine e fazer deploy. Não apagar arquivos existentes. Não é necessário executar SQL. Nenhum dado do Supabase foi alterado.
+
+CORREÇÕES V27
+1. Filtros de volume e preço: quando a busca produz uma única variante de um perfume com vários volumes, o link abre esse volume; a prévia utiliza a mesma escolha. O usuário ainda pode trocar o volume.
+2. Sacola: validação de nome e telefone antes do POST, trava síncrona de envio no cliente, limite de 99 unidades por variante e 30 variantes por pedido, restauração com descarte de itens inválidos e respeito ao estoque. O servidor permanece responsável pela validação final. A trava não substitui idempotência no servidor em caso de falha de rede ou de múltiplas abas.
+3. Imagens: tentativa de URL otimizada, URL original, placeholder e estado amigável se a imagem falhar. Lazy loading preservado. Não altera as fotos cadastradas.
+4. Banner: só muda por gesto predominantemente horizontal, evitando trocas acidentais ao rolar verticalmente.
+5. Navegação: prévia volta ao topo ao mudar coleção; Enter/lupa concluem busca; filtros reiniciam a rolagem; foco da sacola retorna sem saltos.
+6. Desempenho: memoização de configurações, categorias, agrupamentos, resultados, marcas e vitrines; limita a 20 itens por aba de carrossel da home, com acesso à coleção inteira. Sem prometer redução de consultas ao Supabase.
+7. Estado de erro: mensagem amigável se carregamento das listagens falhar; mensagem para catálogo vazio.
+8. Visual: cards com espaçamento refinado e sombra sutil, botão Soft Premium com alvo de toque de 44 px, contagem de resultados, grade também nas recomendações, barra inferior mais compacta e ajuste de área segura.
+
+PRESERVADO
+Categorias em bolinhas, banners, logos de marcas, cores por loja, escolha grade/carrossel, transparência opcional, pedidos WhatsApp, configurações e preços existentes. A vitrine, a /demo e a prévia usam Storefront compartilhado.
+
+VALIDAÇÃO
+305 testes Node aprovados (297 anteriores e 8 novos), incluindo testes de lógica pura e verificações de código. JSX alterado e CSS parseados. CSS testado no Chromium com estrutura HTML simulada nas larguras 320, 390, 700, 768, 1024 e 1440 px: grades de 2/3/4 colunas conforme largura, 4/6/8 cards da home, sem overflow horizontal no cenário de teste, botões com 44 px, navegação inferior visível somente no mobile. Não é um teste ponta a ponta da aplicação.
+
+LIMITAÇÕES E PRÓXIMOS PASSOS
+Não foi possível realizar build completo: Next, React e demais dependências locais não instaladas. Não houve acesso ao Supabase de produção, nem teste de envio de pedido real ou Safari/iPhone. Validar em deploy de prévia antes de produção. Testar busca, filtros, estoque, pedido, links WhatsApp, banners desktop/mobile e configurações de duas lojas distintas.
+A auditoria V26 identifica possíveis duplicidades e descrições comerciais, mas não exclui ou edita produtos automaticamente. Uniformização real das capas depende de examinar as fotos. Recomenda-se próxima etapa: revisão da biblioteca e medição de LCP/CLS/INP com dados reais, paginação no servidor e idempotência de pedidos.

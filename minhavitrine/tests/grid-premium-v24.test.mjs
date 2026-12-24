@@ -6,7 +6,7 @@ const card=read('lib/store-product-card.js');
 const grid=card.split('if(grid)return')[1].split(' return <article className="shelfcard mv184-home-card kf-product-card">')[0];
 test('premium grid opens the product detail, including preview, instead of quick-add',()=>{
  assert.match(grid,/className="kf24-grid-buy" aria-label=\{`Comprar \$\{name\} — ver detalhes`\} \{\.\.\.previewLink\}/);
- assert.match(card,/onPreviewProduct\(p.id\)/);
+ assert.match(card,/onPreviewProduct\(p.id,offer/);
  assert.doesNotMatch(grid,/add\(r\)/);
  assert.match(card,/onClick=\{\(\)=>add\(r\)\}/);
 });
